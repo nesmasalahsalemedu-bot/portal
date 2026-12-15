@@ -348,6 +348,47 @@ function logout(){
 
  
 function openAssign(id){
+  api('apiExamState', S.token, id).then(function(ex){
+    var e = (ex && ex.ok && ex.exam) ? ex.exam : null;
+    if(e && e.status !== 'open' && e.status !== 'running'){
+      var msg = e.status === 'locked' ? 'الامتحان هيفتح لك أول ما تخلّص الواجبين.' :
+                e.status === 'closed' ? 'وقت الامتحان قفل.' :
+                e.status === 'done' ? 'إنت سلّمت الامتحان ده خلاص — محاولة واحدة بس.' :
+                e.status === 'expired' ? 'الوقت خلص.' : 'الامتحان مش متاح دلوقتي.';
+      render('<div class="card"><div style="font-weight:800">امتحان</div><div class="muted" style="margin-top:8px">' + esc(msg) + '</div><div style="height:12px"></div><button class="btn ghost" onclick="screenList()">رجوع</button></div>');
+      return;
+    }
+    if(e && e.status === 'open'){
+      render('<div class="card"><div style="font-weight:800">امتحان الوحدة ١</div><div class="muted" style="margin-top:6px">عندك ' + e.minutes + ' دقيقة من أول ما تدوس «ابدأ». محاولة واحدة بس، والوقت مش بيقف.</div><div style="height:12px"></div><button class="btn" onclick="startExam(\'' + id + '\')">ابدأ الامتحان</button><button class="btn ghost" style="margin-inline-start:8px" onclick="screenList()">رجوع</button></div>');
+      return;
+    }
+    loadAssign(id, e);
+  }).catch(function(){ loadAssign(id, null); });
+}
+function startExam(id){
+  api('apiExamStart', S.token, id).then(function(r){
+    if(!r || !r.ok){ alert((r && r.error) || ''); return; }
+    loadAssign(id, r.exam);
+  }).catch(function(){ alert('مشكلة في الاتصال. جرب تاني.'); });
+}
+function startCountdown(sec){
+  S.examMode = true;
+  var left = sec;
+  var bar = document.createElement('div');
+  bar.id = 'exambar';
+  bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:999;background:#6C3AA6;color:#fff;text-align:center;padding:9px;font-weight:800;font-size:15px';
+  document.body.appendChild(bar);
+  function tick(){
+    var m = Math.floor(left / 60), s = left % 60;
+    bar.textContent = 'الوقت الباقي ' + m + ':' + (s < 10 ? '0' : '') + s;
+    if(left <= 0){ clearInterval(S.examTimer); bar.textContent = 'الوقت خلص — بنسلّم إجاباتك'; submitAll(true); return; }
+    left--;
+  }
+  tick();
+  S.examTimer = setInterval(tick, 1000);
+}
+function loadAssign(id, exam){
+  S.examMode = !!exam;
   api('apiGetAssignment', S.token, id).then(function(r){
     if(!r || !r.ok){ alert((r&&r.error)||'مش موجود'); return; }
     S.assign = r.assignment; S.answers = {};
@@ -378,6 +419,7 @@ function openAssign(id){
     html += '<div style="height:6px"></div><button class="btn" id="subBtn" onclick="submitAll()">تسليم الواجب</button>' +
       '<div id="msg2"></div><div class="foot">راجع إجاباتك قبل التسليم، التسليم مرة واحدة.</div>';
     render(html);
+    if(exam && exam.remaining > 0) startCountdown(exam.remaining);
   });
 }
 function setAns(qid, v){ S.answers[qid] = v; }
@@ -390,19 +432,25 @@ function pick(node, qid, j){
   S.answers[qid] = node.querySelector('div').textContent;
 }
 
-function submitAll(){
+function submitAll(auto){
   var qs = S.assign.questions;
   var missing = 0;
   qs.forEach(function(q){
     if(!S.answers[q.id] || !String(S.answers[q.id]).trim()) missing++;
   });
-  if(missing){ if(!confirm('فيه ' + missing + ' سؤال من غير إجابة. تسلم برضو؟')) return; }
+  if(!auto && missing){ if(!confirm('فيه ' + missing + ' سؤال من غير إجابة. تسلم برضو؟')) return; }
   el('subBtn').disabled = true;
   el('msg2').innerHTML = '<div class="muted">بنتصحح...</div>';
   api('apiSubmit', S.token, S.assign.id, S.answers).then(function(r){
     if(!r || !r.ok){
       el('subBtn').disabled = false;
       el('msg2').innerHTML = '<div class="err">' + esc((r&&r.error)||'مش عارف أسلم') + '</div>';
+      return;
+    }
+    if(S.examTimer){ clearInterval(S.examTimer); S.examTimer = null; }
+    var bar = document.getElementById('exambar'); if(bar) bar.parentNode.removeChild(bar);
+    if(S.examMode){
+      render('<div class="card" style="text-align:center"><div style="font-size:34px">✅</div><div style="font-weight:800;margin-top:8px">تم التسليم</div><div class="muted" style="margin-top:6px">إجاباتك وصلت. النتيجة عند مس نسمة.</div><div style="height:12px"></div><button class="btn" onclick="screenList()">رجوع</button></div>');
       return;
     }
     screenResult(r.submissionId);
