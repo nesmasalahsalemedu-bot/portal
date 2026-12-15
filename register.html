@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>تسجيل طالب جديد — Nesma's Math Corner</title>
+<style>
+  :root{ --p:#6C3AA6; --p2:#8E5BC8; --bg:#F6F3FB; --ink:#241B35; --mut:#6E6480; --ok:#1E9E6A; --bad:#D94A4A; --card:#fff; --line:#E7E0F2; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  .top{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:18px 16px 22px;border-radius:0 0 22px 22px}
+  .top h1{margin:0;font-size:20px}
+  .top .sub{opacity:.9;font-size:13px;margin-top:4px}
+  .wrap{max-width:520px;margin:0 auto;padding:16px 14px 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 6px 18px rgba(36,27,53,.05)}
+  label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+  input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid var(--p2);border-color:var(--p2)}
+  .btn{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;background:var(--p);color:#fff;font-size:17px;font-weight:800}
+  .btn[disabled]{opacity:.6}
+  .muted{color:var(--mut);font-size:13px;line-height:1.7}
+  .err{background:#FDECEC;color:var(--bad);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
+  .codebox{background:#F3EDFB;border:2px dashed var(--p2);border-radius:16px;padding:18px;text-align:center;margin-top:12px}
+  .codebox .lbl{font-size:14px;color:var(--mut)}
+  .codebox .code{font-size:44px;font-weight:900;letter-spacing:6px;color:var(--p);margin:6px 0 2px}
+  .ok{background:#E9F7F0;color:#166B49;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+  .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Nesma's Math Corner</h1>
+  <div class="sub">تسجيل طالب جديد · مس نسمة · ماث</div>
+</div>
+<div class="wrap">
+  <div id="formCard" class="card">
+    <div style="font-weight:800;font-size:18px">سجّل بياناتك وهات كودك على طول</div>
+    <div class="muted" style="margin-top:6px">املا البيانات اللي تحت، وفي آخر الصفحة هتلاقي كودك جاهز — بكودك ده بتدخل المنصة.</div>
+    <label for="f_name">اسم الطالب</label>
+    <input id="f_name" autocomplete="name" placeholder="اكتب الاسم بالكامل زي ما تحب يظهر">
+    <label for="f_grade">الصف</label>
+    <select id="f_grade">
+      <option value="الصف السادس الابتدائي">جريد ٦</option>
+      <option value="بريب ١">بريب ١</option>
+      <option value="بريب ٢">بريب ٢</option>
+      <option value="أولى ثانوي — بكالوريا (عربي)">أولى ثانوي بكالوريا</option>
+    </select>
+    <label for="f_cur">المنهج</label>
+    <select id="f_cur">
+      <option value="ناشيونال">ناشيونال</option>
+      <option value="إنترناشونال">إنترناشونال</option>
+      <option value="خاص — الرياضة بالعربي">خاص — الرياضة بالعربي</option>
+    </select>
+    <label for="f_school">اسم المدرسة</label>
+    <input id="f_school" placeholder="مثال: خطاب">
+    <label for="f_phone">رقم ولي الأمر (واتساب)</label>
+    <input id="f_phone" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx">
+    <label for="f_sphone">رقم الطالب (اختياري)</label>
+    <input id="f_sphone" inputmode="numeric" placeholder="لو مش موجود سيبها فاضية">
+    <button class="btn" id="go" onclick="submitForm()">سجّل وهات كودي</button>
+    <div id="out"></div>
+  </div>
+
+  <div id="doneCard" class="card" style="display:none">
+    <div style="font-weight:800;font-size:18px" id="doneTitle">تم التسجيل ✅</div>
+    <div class="codebox">
+      <div class="lbl">كودك</div>
+      <div class="code" id="codeTxt">----</div>
+      <div class="lbl" id="nameTxt"></div>
+    </div>
+    <div class="muted" style="margin-top:12px">احفظ الكود ده — هو اللي بتدخل بيه المنصة. لو نسيته، تقدر تطلبه تاني من صفحة الدخول بـ«مش لاقي الكود؟».</div>
+    <button class="btn" onclick="location.href='/'">ادخل المنصة</button>
+  </div>
+
+  <div class="foot">Nesma's Math Corner · الرياضيات</div>
+</div>
+
+<script>
+var API_URL = 'https://script.google.com/macros/s/AKfycbxrmm772R-kZeGX0eSv2x513tkWIL3PB8KyxY6jkTic3FHibQqHmcQxhyQtzw9KnW7pHA/exec';
+function callApi(fn, args){
+  return fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:fn, args:args}), redirect:'follow'})
+    .then(function(r){ return r.text(); })
+    .then(function(t){ return JSON.parse(t); });
+}
+function submitForm(){
+  var out = document.getElementById('out');
+  var btn = document.getElementById('go');
+  var data = {
+    name: document.getElementById('f_name').value.trim(),
+    grade: document.getElementById('f_grade').value,
+    curriculum: document.getElementById('f_cur').value,
+    school: document.getElementById('f_school').value.trim(),
+    phone: document.getElementById('f_phone').value.trim(),
+    studentPhone: document.getElementById('f_sphone').value.trim()
+  };
+  if(data.name.length < 3){ out.innerHTML = '<div class="err">اكتب اسمك بالكامل.</div>'; return; }
+  if(data.phone.replace(/\D/g,'').length < 8){ out.innerHTML = '<div class="err">اكتب رقم ولي الأمر صح.</div>'; return; }
+  btn.disabled = true;
+  out.innerHTML = '<div class="muted" style="margin-top:12px">بنجهز كودك...</div>';
+  callApi('apiRegister', [data]).then(function(r){
+    btn.disabled = false;
+    if(!r || !r.ok){ out.innerHTML = '<div class="err">' + (r && r.error ? r.error : 'حصل خطأ، جرب تاني.') + '</div>'; return; }
+    document.getElementById('codeTxt').textContent = r.code;
+    document.getElementById('nameTxt').textContent = r.name + ' · ' + r.gradeLabel;
+    document.getElementById('doneTitle').textContent = r.already ? 'انت مسجل عندنا بالفعل ✅' : 'تم التسجيل ✅';
+    document.getElementById('formCard').style.display = 'none';
+    document.getElementById('doneCard').style.display = 'block';
+    window.scrollTo(0,0);
+  }).catch(function(){
+    btn.disabled = false;
+    out.innerHTML = '<div class="err">النت مش راضي يشتغل. جرب تاني بعد لحظة.</div>';
+  });
+}
+</script>
+</body>
+</html>
