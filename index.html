@@ -62,8 +62,9 @@
   .revbody .warn{background:#FDECEC;border-radius:12px;padding:10px;margin:8px 0}
   .codes{background:#F3EDFB;border-radius:12px;padding:12px;white-space:pre-wrap;font-size:15px;line-height:1.9;margin-top:12px;user-select:all}
   .hide{display:none}
-sup,sub{font-size:0.72em;line-height:0}
-.fr{white-space:nowrap}
+.fr{display:inline-block;vertical-align:-0.45em;text-align:center;font-size:0.8em;line-height:1.05;margin:0 1px}
+.fr .n{display:block;border-bottom:1px solid currentColor;padding:0 2px}
+.fr .d{display:block;padding:0 2px}
   .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
 </style>
 <title>Nesma's Math Corner</title>
@@ -112,6 +113,15 @@ function api(fn){
   }).catch(function(){
     return apiJsonp(fn, args);
   });
+}
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function mfr(t){
+  var s = esc(t);
+  function frac(n,d){ return '<span class="fr"><span class="n">' + n + '</span><span class="d">' + d + '</span></span>'; }
+  s = s.replace(/(\d+)\s+(\d+)\/(\d+)/g, function(_,w,n,d){ return w + '&nbsp;' + frac(n,d); });
+  s = s.replace(/(^|[^\d/])(\d+)\/(\d+)(?![\d/])/g, function(_,pre,n,d){ return pre + frac(n,d); });
+  return s;
 }
 function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
