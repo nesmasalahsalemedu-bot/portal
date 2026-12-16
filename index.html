@@ -397,6 +397,7 @@ function startCountdown(sec){
   bar.id = 'exambar';
   bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:999;background:#6C3AA6;color:#fff;text-align:center;padding:9px;font-weight:800;font-size:15px';
   document.body.appendChild(bar);
+  document.body.style.paddingTop = '42px';
   function tick(){
     var m = Math.floor(left / 60), s = left % 60;
     bar.textContent = 'الوقت الباقي ' + m + ':' + (s < 10 ? '0' : '') + s;
@@ -468,6 +469,7 @@ function submitAll(auto){
     }
     if(S.examTimer){ clearInterval(S.examTimer); S.examTimer = null; }
     var bar = document.getElementById('exambar'); if(bar) bar.parentNode.removeChild(bar);
+    document.body.style.paddingTop = '';
     if(S.examMode){
       render('<div class="card" style="text-align:center"><div style="font-size:34px">✅</div><div style="font-weight:800;margin-top:8px">تم التسليم</div><div class="muted" style="margin-top:6px">إجاباتك وصلت. النتيجة عند مس نسمة.</div><div style="height:12px"></div><button class="btn" onclick="screenList()">رجوع</button></div>');
       return;
