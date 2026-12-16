@@ -62,6 +62,8 @@
   .revbody .warn{background:#FDECEC;border-radius:12px;padding:10px;margin:8px 0}
   .codes{background:#F3EDFB;border-radius:12px;padding:12px;white-space:pre-wrap;font-size:15px;line-height:1.9;margin-top:12px;user-select:all}
   .hide{display:none}
+sup,sub{font-size:0.72em;line-height:0}
+.fr{white-space:nowrap}
   .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
 </style>
 <title>Nesma's Math Corner</title>
@@ -113,6 +115,12 @@ function api(fn){
 }
 function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function mfr(t){
+  var s = esc(t);
+  s = s.replace(/(\d+)\s+(\d+)\/(\d+)/g, function(_,w,n,d){ return w + '&nbsp;<sup>' + n + '</sup>/<sub>' + d + '</sub>'; });
+  s = s.replace(/(^|[^\d/])(\d+)\/(\d+)(?![\d/])/g, function(_,pre,n,d){ return pre + '<span class="fr">' + n + '/' + d + '</span>'; });
+  return s;
+}
 function render(html){ el('app').innerHTML = html; window.scrollTo(0,0); }
 function who(){ el('who').textContent = S.student ? (S.student.name + ' · ' + (S.student.gradeLabel||'')) : ''; }
 
@@ -412,13 +420,13 @@ function loadAssign(id, exam){
     }
     S.assign.questions.forEach(function(q, i){
       html += '<div class="card q" data-qid="' + q.id + '">';
-      html += '<div class="txt" dir="auto">' + (i+1) + '. ' + esc(q.text) + '</div>';
+      html += '<div class="txt" dir="auto">' + (i+1) + '. ' + mfr(q.text) + '</div>';
       if(q.type === 'numeric'){
         html += '<input inputmode="decimal" autocomplete="off" placeholder="اكتب الرقم" oninput="setAns(\'' + q.id + '\', this.value)">';
       } else {
         q.choices.forEach(function(c, j){
           html += '<div class="opt" onclick="pick(this,\'' + q.id + '\',\'' + j + '\')">' +
-            '<input type="radio" name="q_' + q.id + '" value="' + j + '"><div dir="auto">' + esc(c) + '</div></div>';
+            '<input type="radio" name="q_' + q.id + '" value="' + j + '"><div dir="auto">' + mfr(c) + '</div></div>';
         });
       }
       html += '</div>';
