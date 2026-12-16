@@ -383,7 +383,7 @@ function openAssign(id){
                 e.status === 'done' ? 'إنت سلّمت الامتحان ده خلاص — محاولة واحدة بس.' :
                 e.status === 'expired' ? 'الوقت خلص.' : 'الامتحان مش متاح دلوقتي.';
       render('<div class="card"><div style="font-weight:800">امتحان</div><div class="muted" style="margin-top:8px">' + esc(msg) + '</div>' +
-        (e.reason === 'score' ? '<div style="height:12px"></div><button class="btn" onclick="startPractice(\'' + id + '\')">ابدأ تمرين على اللي غلطت فيه</button>' : '') +
+        '' +
         '<div style="height:8px"></div><button class="btn ghost" onclick="screenList()">رجوع</button></div>');
       return;
     }
