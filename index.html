@@ -83,7 +83,7 @@
 <script>
 var S = { token: localStorage.getItem('np_token') || '', student: JSON.parse(localStorage.getItem('np_student') || 'null'), assign: null, answers: {}, admin: localStorage.getItem('np_admin') || '' };
 
-var API_URL = 'https://script.google.com/macros/s/AKfycby5OVbZqASrxG-B2s35N8gkMgDVFCNpCcEoC8viCNu2Z90IsZ5rOccQweAQ_JZ6RVeZKQ/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbxKh-0beKn-byEb0VRwTF77xa5olwKU1juJDJFbh4vNX9SGtl1GSVoxLNsSWlKxzlVAWw/exec';
 function apiJsonp(fn, args){
   return new Promise(function(res, rej){
     window.__jpn = window.__jpn || 0;
@@ -382,7 +382,9 @@ function openAssign(id){
                 e.status === 'closed' ? 'وقت الامتحان قفل.' :
                 e.status === 'done' ? 'إنت سلّمت الامتحان ده خلاص — محاولة واحدة بس.' :
                 e.status === 'expired' ? 'الوقت خلص.' : 'الامتحان مش متاح دلوقتي.';
-      render('<div class="card"><div style="font-weight:800">امتحان</div><div class="muted" style="margin-top:8px">' + esc(msg) + '</div><div style="height:12px"></div><button class="btn ghost" onclick="screenList()">رجوع</button></div>');
+      render('<div class="card"><div style="font-weight:800">امتحان</div><div class="muted" style="margin-top:8px">' + esc(msg) + '</div>' +
+        (e.reason === 'score' ? '<div style="height:12px"></div><button class="btn" onclick="startPractice(\'' + id + '\')">ابدأ تمرين على اللي غلطت فيه</button>' : '') +
+        '<div style="height:8px"></div><button class="btn ghost" onclick="screenList()">رجوع</button></div>');
       return;
     }
     if(e && e.status === 'open'){
@@ -391,6 +393,13 @@ function openAssign(id){
     }
     loadAssign(id, e);
   }).catch(function(){ loadAssign(id, null); });
+}
+function startPractice(id){
+  render('<div class="card muted">بنجهز التمرين...</div>');
+  api('apiExamPractice', S.token, id).then(function(r){
+    if(!r || !r.ok){ render('<div class="card"><div class="err">' + esc((r&&r.error)||'مش عارف أجهز التمرين') + '</div><div style="height:10px"></div><button class="btn ghost" onclick="screenList()">رجوع</button></div>'); return; }
+    loadAssign(r.assignmentId, null);
+  }).catch(function(){ render('<div class="card"><div class="err">مشكلة في الاتصال. جرب تاني.</div></div>'); });
 }
 function startExam(id){
   api('apiExamStart', S.token, id).then(function(r){
@@ -726,7 +735,8 @@ function adminStudents(){
       html += '<div class="card"><div class="row"><div><div style="font-weight:700">' + esc(s.name) + '</div>' +
         '<div class="muted">' + esc(s.gradeLabel) + ' · الكود: <b>' + esc(s.code) + '</b></div>' +
         '<div class="muted">' + (s.lastLogin ? 'آخر دخول ' + esc(s.lastLogin) : 'لسه ما دخلش') + '</div></div>' +
-        '<button class="btn ghost small" onclick="resetCode(\'' + s.id + '\',this)">كود جديد</button></div>' +
+        '<button class="btn ghost small" onclick="resetCode(\'' + s.id + '\',this)">كود جديد</button>' +
+        '<button class="btn ghost small" style="margin-inline-start:6px" onclick="adminErrors(\'' + s.id + '\')">تقرير الأخطاء</button></div>' +
         '<div style="margin-top:8px"><select onchange="setTrack(\'' + s.id + '\', this.value, this)">' +
         '<option value="national"' + (s.track==='national'?' selected':'') + '>ناشيونال</option>' +
         '<option value="international"' + (s.track==='international'?' selected':'') + '>إنترناشونال</option>' +
@@ -735,6 +745,32 @@ function adminStudents(){
     el('pane').innerHTML = html;
   });
 }
+function adminErrors(id){
+  el('pane').innerHTML = '<div class="card muted">بجيب الأخطاء...</div>';
+  api('apiAdminStudentReport', S.admin, id).then(function(r){
+    if(!r || !r.ok){ el('pane').innerHTML = '<div class="card"><div class="err">' + esc((r&&r.error)||'') + '</div></div>'; return; }
+    var h = '<div class="card"><div class="row"><div><div style="font-weight:800;font-size:18px">' + esc(r.name) + '</div>' +
+      '<div class="muted">' + esc(r.gradeLabel) + (r.trackLabel ? ' · ' + esc(r.trackLabel) : '') + '</div></div>' +
+      '<button class="btn ghost small" onclick="adminTab(2)">رجوع</button></div>' +
+      (r.summary ? '<div style="margin-top:10px;background:#F3EDFB;border-radius:10px;padding:10px;font-weight:700;color:#6C3AA6">' + esc(r.summary) + '</div>' : '') + '</div>';
+    if(!r.detail || !r.detail.length){ h += '<div class="card muted">مفيش تسليمات لسه.</div>'; }
+    (r.detail || []).forEach(function(d){
+      h += '<div class="card"><div style="font-weight:700">' + esc(d.title) + '</div>' +
+        '<div class="muted">' + d.percent + '% · ' + d.wrongCount + ' غلط · ' + esc(d.ts) + '</div>';
+      (d.skills || []).forEach(function(sk){
+        h += '<div style="margin-top:14px"><div style="font-weight:800;color:#6C3AA6">' + esc(sk.skill) + ' <span class="muted" style="font-weight:400">(' + sk.n + ')</span></div>';
+        sk.wrong.forEach(function(w){
+          h += '<div class="item"><div dir="auto" style="font-weight:600">' + esc(w.text) + '</div>' +
+            '<div class="muted" style="margin-top:4px">كتب: ' + esc(w.given || '—') + ' · الصح: ' + esc(w.answer) + '</div></div>';
+        });
+        h += '</div>';
+      });
+      h += '</div>';
+    });
+    el('pane').innerHTML = h;
+  });
+}
+
 function setTrack(id, track, sel){
   sel.disabled = true;
   api('apiAdminSetTrack', S.admin, id, track).then(function(r){
