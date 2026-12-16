@@ -38,9 +38,13 @@
   .q{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
   .q:first-child{border-top:0;padding-top:0;margin-top:0}
   .q .txt{font-weight:600;margin-bottom:10px}
-  .opt{display:flex;align-items:flex-start;gap:9px;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;margin:8px 0;cursor:pointer;background:#fff}
-  .opt.sel{border-color:var(--p);background:#F3EDFB}
-  .opt input{width:auto;margin-top:4px}
+  .opt{display:flex;align-items:center;gap:11px;border:2px solid var(--line);border-radius:14px;padding:12px 13px;margin:9px 0;cursor:pointer;background:#fff;-webkit-tap-highlight-color:transparent;user-select:none;transition:border-color .12s,background .12s}
+  .opt:active{background:#F7F3FD}
+  .opt input{appearance:none;-webkit-appearance:none;width:22px;height:22px;min-width:22px;padding:0;margin:0;border:2px solid #C9BEE0;border-radius:50%;background:#fff;position:relative;flex:0 0 auto}
+  .opt input:checked{border-color:var(--p);background:var(--p)}
+  .opt input:checked::after{content:'';position:absolute;left:4px;top:4px;width:10px;height:10px;border-radius:50%;background:#fff}
+  .opt .otxt{flex:1;text-align:right;font-weight:700;font-size:16.5px;line-height:1.5}
+  .opt.sel,.opt:has(input:checked){border-color:var(--p);background:#F3EDFB;box-shadow:inset 0 0 0 1px var(--p)}
   .pill{display:inline-block;background:#F3EDFB;color:var(--p);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:700}
   .ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;color:var(--p);font-weight:800;font-size:23px}
   .item{border-top:1px solid var(--line);padding:11px 0;font-size:14.5px}
@@ -430,8 +434,8 @@ function loadAssign(id, exam){
         html += '<input inputmode="decimal" autocomplete="off" placeholder="اكتب الرقم" oninput="setAns(\'' + q.id + '\', this.value)">';
       } else {
         q.choices.forEach(function(c, j){
-          html += '<div class="opt" onclick="pick(this,\'' + q.id + '\',\'' + j + '\')">' +
-            '<input type="radio" name="q_' + q.id + '" value="' + j + '"><div dir="auto">' + mfr(c) + '</div></div>';
+          html += '<label class="opt" data-txt="' + esc(c) + '" onclick="pick(this,\'' + q.id + '\',' + j + ')">' +
+            '<input type="radio" name="q_' + q.id + '" value="' + j + '"><span class="otxt" dir="auto">' + mfr(c) + '</span></label>';
         });
       }
       html += '</div>';
@@ -439,44 +443,75 @@ function loadAssign(id, exam){
     html += '<div style="height:6px"></div><button class="btn" id="subBtn" onclick="submitAll()">تسليم الواجب</button>' +
       '<div id="msg2"></div><div class="foot">راجع إجاباتك قبل التسليم، التسليم مرة واحدة.</div>';
     render(html);
+    restoreAns();
     if(exam && exam.remaining > 0) startCountdown(exam.remaining);
   });
 }
-function setAns(qid, v){ S.answers[qid] = v; }
+function setAns(qid, v){ S.answers[qid] = v; saveAns(); }
 function pick(node, qid, j){
   var opts = node.parentNode.querySelectorAll('.opt');
   for(var i=0;i<opts.length;i++) opts[i].classList.remove('sel');
   node.classList.add('sel');
   var radio = node.querySelector('input');
   if(radio) radio.checked = true;
-  S.answers[qid] = node.querySelector('div').textContent;
+  S.answers[qid] = node.getAttribute('data-txt');
+  saveAns();
+}
+function saveAns(){
+  try{ if(S.assign) localStorage.setItem('ans_' + S.assign.id, JSON.stringify(S.answers)); }catch(e){}
+}
+function restoreAns(){
+  var raw=null;
+  try{ raw = localStorage.getItem('ans_' + S.assign.id); }catch(e){}
+  if(!raw) return;
+  try{ var saved = JSON.parse(raw); }catch(e){ return; }
+  Object.keys(saved).forEach(function(qid){
+    var card = document.querySelector('.card.q[data-qid="' + qid + '"]');
+    if(!card) return;
+    var v = saved[qid]; S.answers[qid] = v;
+    var opts = card.querySelectorAll('.opt');
+    for(var i=0;i<opts.length;i++){
+      if(opts[i].getAttribute('data-txt') === v){
+        opts[i].classList.add('sel');
+        var r = opts[i].querySelector('input'); if(r) r.checked = true;
+      }
+    }
+    var inp = card.querySelector('input[inputmode]');
+    if(inp && !inp.value) inp.value = v;
+  });
 }
 
 function submitAll(auto){
+  if(S.submitting) return;
   var qs = S.assign.questions;
   var missing = 0;
   qs.forEach(function(q){
     if(!S.answers[q.id] || !String(S.answers[q.id]).trim()) missing++;
   });
   if(!auto && missing){ if(!confirm('فيه ' + missing + ' سؤال من غير إجابة. تسلم برضو؟')) return; }
-  el('subBtn').disabled = true;
-  el('msg2').innerHTML = '<div class="muted">بنتصحح...</div>';
-  api('apiSubmit', S.token, S.assign.id, S.answers).then(function(r){
-    if(!r || !r.ok){
-      el('subBtn').disabled = false;
-      el('msg2').innerHTML = '<div class="err">' + esc((r&&r.error)||'مش عارف أسلم') + '</div>';
-      return;
-    }
-    if(S.examTimer){ clearInterval(S.examTimer); S.examTimer = null; }
-    var bar = document.getElementById('exambar'); if(bar) bar.parentNode.removeChild(bar);
-    document.body.style.paddingTop = '';
+  S.submitting = true;
+  saveAns();
+  if(S.examTimer){ clearInterval(S.examTimer); S.examTimer = null; }
+  var bar = document.getElementById('exambar'); if(bar) bar.parentNode.removeChild(bar);
+  document.body.style.paddingTop = '';
+  var asg = S.assign.id;
+  render('<div class="card" style="text-align:center"><div style="font-size:34px">⏳</div><div style="font-weight:800;margin-top:8px">بنسجل تسليمك…</div><div class="muted" style="margin-top:6px">إجاباتك محفوظة على جهازك، مش لازم تستنى.</div></div>');
+  api('apiSubmit', S.token, asg, S.answers).then(function(r){
+    if(!r || !r.ok){ submitFailed((r&&r.error)||'مش عارف أسلم'); return; }
+    try{ localStorage.removeItem('ans_' + asg); }catch(e){}
+    S.submitting = false;
     if(S.examMode){
       render('<div class="card" style="text-align:center"><div style="font-size:34px">✅</div><div style="font-weight:800;margin-top:8px">تم التسليم</div><div class="muted" style="margin-top:6px">إجاباتك وصلت. النتيجة عند مس نسمة.</div><div style="height:12px"></div><button class="btn" onclick="screenList()">رجوع</button></div>');
       return;
     }
     screenResult(r.submissionId);
-  }).catch(function(){ el('subBtn').disabled = false; el('msg2').innerHTML = '<div class="err">مشكلة في الاتصال. جرب تاني.</div>'; });
+  }).catch(function(){ submitFailed('مشكلة في الاتصال'); });
 }
+function submitFailed(msg){
+  S.submitting = false;
+  render('<div class="card" style="text-align:center"><div style="font-size:34px">⚠️</div><div style="font-weight:800;margin-top:8px">التسليم ماحصلش</div><div class="muted" style="margin-top:6px">' + esc(msg) + '</div><div class="muted" style="margin-top:6px">إجاباتك محفوظة على جهازك — جرب تاني.</div><div style="height:12px"></div><button class="btn" onclick="retrySubmit()">جرب تاني</button><div style="height:8px"></div><button class="btn ghost" onclick="screenList()">رجوع</button></div>');
+}
+function retrySubmit(){ loadAssign(S.assign.id, S.examMode); }
 
  
 function screenResult(subId){
