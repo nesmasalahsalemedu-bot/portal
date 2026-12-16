@@ -125,12 +125,6 @@ function mfr(t){
 }
 function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function mfr(t){
-  var s = esc(t);
-  s = s.replace(/(\d+)\s+(\d+)\/(\d+)/g, function(_,w,n,d){ return w + '&nbsp;<sup>' + n + '</sup>/<sub>' + d + '</sub>'; });
-  s = s.replace(/(^|[^\d/])(\d+)\/(\d+)(?![\d/])/g, function(_,pre,n,d){ return pre + '<span class="fr">' + n + '/' + d + '</span>'; });
-  return s;
-}
 function render(html){ el('app').innerHTML = html; window.scrollTo(0,0); }
 function who(){ el('who').textContent = S.student ? (S.student.name + ' · ' + (S.student.gradeLabel||'')) : ''; }
 
