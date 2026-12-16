@@ -374,7 +374,11 @@ function openAssign(id){
   api('apiExamState', S.token, id).then(function(ex){
     var e = (ex && ex.ok && ex.exam) ? ex.exam : null;
     if(e && e.status !== 'open' && e.status !== 'running'){
-      var msg = e.status === 'locked' ? 'الامتحان هيفتح بعد ما تخلّص الواجبين كاملين (٧٢ سؤال).' :
+      var msg = e.status === 'locked'
+                  ? (e.reason === 'unanswered'
+                      ? 'لسه فيه أسئلة من غير إجابة في الواجبين. كمّلهم كلهم (٧٢ سؤال) والامتحان يفتح.'
+                      : 'درجتك في الواجبين ' + (e.correct||0) + ' من ' + (e.totalQ||72) + '. الامتحان بيفتح من ' + (e.minCorrect||60) + ' صح. ذاكر الحاجات اللي غلطت فيها وحاول تاني في الواجب.')
+                  :
                 e.status === 'closed' ? 'وقت الامتحان قفل.' :
                 e.status === 'done' ? 'إنت سلّمت الامتحان ده خلاص — محاولة واحدة بس.' :
                 e.status === 'expired' ? 'الوقت خلص.' : 'الامتحان مش متاح دلوقتي.';
@@ -603,7 +607,16 @@ function adminExams(){
   api('apiAdminExamBoard', S.admin).then(function(r){
     if(!r || !r.ok){ el('pane').innerHTML = '<div class="card"><div class="err">' + esc((r&&r.error)||'') + '</div></div>'; return; }
     var html = '<div class="card"><div style="font-weight:700">امتحانات الطلبة</div>' +
-      '<div class="muted">الوقت من لحظة ما الطالب يفتح الامتحان لحد ما يسلّم. الترتيب: الدرجة، وبعدين الأسرع، وبعدين اللي سلّم الأول.</div></div>';
+      '<div class="muted">الوقت من لحظة ما الطالب يفتح الامتحان لحد ما يسلّم. الترتيب: الدرجة، وبعدين الأسرع، وبعدين اللي سلّم الأول.</div></div>' +
+      '<div class="card"><div style="font-weight:700">افتح الامتحان لطالب واحد</div>' +
+      '<div class="muted">استثناء لطالب معيّن، مش تغيير للقاعدة. كود الطالب موجود في تاب «الطلبة».</div>' +
+      '<input id="ovSid" placeholder="كود الطالب — مثال st_ab12cd" style="margin-top:8px">' +
+      '<input id="ovAid" value="as_u1_exam" placeholder="كود الامتحان" style="margin-top:8px">' +
+      '<div style="height:8px"></div>' +
+      '<button class="btn" onclick="adminExamOpen(1)">افتح الامتحان للطالب ده</button>' +
+      '<div style="height:6px"></div>' +
+      '<button class="btn ghost" onclick="adminExamOpen(0)">اقفل الاستثناء</button>' +
+      '<div id="ovMsg"></div></div>';
     if(!r.exams.length){ html += '<div class="card muted">مفيش امتحانات اتسلّمت لسه.</div>'; }
     r.exams.forEach(function(e){
       html += '<div class="card"><div class="row"><div><div style="font-weight:700">' + esc(e.title) + '</div>' +
@@ -618,6 +631,17 @@ function adminExams(){
     });
     el('pane').innerHTML = html;
   });
+}
+
+function adminExamOpen(on){
+  var sid = (el('ovSid').value || '').trim();
+  var aid = (el('ovAid').value || '').trim() || 'as_u1_exam';
+  if(!sid){ el('ovMsg').innerHTML = '<div class="err">اكتب كود الطالب الأول.</div>'; return; }
+  el('ovMsg').innerHTML = '<div class="muted">بشتغل...</div>';
+  api('apiAdminExamUnlock', S.admin, sid, aid, on ? 1 : 0).then(function(r){
+    if(!r || !r.ok){ el('ovMsg').innerHTML = '<div class="err">' + esc((r&&r.error)||'مش عارف') + '</div>'; return; }
+    el('ovMsg').innerHTML = '<div class="muted">' + (r.override ? 'اتفتح للطالب ' + esc(r.studentId) + ' — حالته دلوقتي: ' + esc(r.status) : 'الاستثناء اتقفل للطالب ' + esc(r.studentId)) + '</div>';
+  }).catch(function(){ el('ovMsg').innerHTML = '<div class="err">مشكلة في الاتصال. جرب تاني.</div>'; });
 }
 
 function adminTab(n){
