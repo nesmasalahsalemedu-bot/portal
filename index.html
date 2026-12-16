@@ -230,13 +230,17 @@ function screenList(){
     r.list.forEach(function(a){
       S.kinds[a.id] = String(a.kind || '');
       html += '<div class="card"><div class="row"><div style="font-weight:700">' + esc(a.title) + '</div>' +
-        (a.done ? '<span class="pill">حليت · ' + a.percent + '%</span>' :
-          (a.late ? '<span class="pill" style="background:#FDECEC;color:#9B2C2C">متأخر</span>' : '<span class="pill">لسه</span>')) + '</div>' +
+        (String(a.kind||'') === 'exam'
+          ? (a.done ? '<span class="pill">سلّمت</span>' : '<span class="pill">لسه</span>')
+          : (a.done ? '<span class="pill">حليت · ' + a.percent + '%</span>' :
+            (a.late ? '<span class="pill" style="background:#FDECEC;color:#9B2C2C">متأخر</span>' : '<span class="pill">لسه</span>'))) + '</div>' +
         (a.due ? '<div class="muted" style="margin-top:6px">آخر ميعاد: ' + esc(a.due) + '</div>' : '') +
         '<div style="height:12px"></div>' +
-        (a.done
-          ? '<button class="btn ghost" onclick="screenResult(\'' + a.submissionId + '\')">شوف نتيجتك</button>'
-          : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الواجب</button>') +
+        (String(a.kind||'') === 'exam'
+          ? (a.done ? '<div class="muted">النتيجة عند مس نسمة.</div>' : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الامتحان</button>')
+          : (a.done
+            ? '<button class="btn ghost" onclick="screenResult(\'' + a.submissionId + '\')">شوف نتيجتك</button>'
+            : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الواجب</button>')) +
         '</div>';
     });
     var doneList = r.list.filter(function(a){ return a.done; });
