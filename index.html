@@ -245,21 +245,23 @@ function screenList(){
     S.kinds = {};
     r.list.forEach(function(a){
       S.kinds[a.id] = String(a.kind || '');
+      var hid = !!a.resultHidden || a.percent == null;
       html += '<div class="card"><div class="row"><div style="font-weight:700">' + esc(a.title) + '</div>' +
         (String(a.kind||'') === 'exam'
           ? (a.done ? '<span class="pill">سلّمت</span>' : '<span class="pill">لسه</span>')
-          : (a.done ? '<span class="pill">حليت · ' + a.percent + '%</span>' :
+          : (a.done ? (hid ? '<span class="pill">سلّمت</span>' : '<span class="pill">حليت · ' + a.percent + '%</span>') :
             (a.late ? '<span class="pill" style="background:#FDECEC;color:#9B2C2C">متأخر</span>' : '<span class="pill">لسه</span>'))) + '</div>' +
         (a.due ? '<div class="muted" style="margin-top:6px">آخر ميعاد: ' + esc(a.due) + '</div>' : '') +
         '<div style="height:12px"></div>' +
         (String(a.kind||'') === 'exam'
           ? (a.done ? '<div class="muted">النتيجة عند مس نسمة.</div>' : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الامتحان</button>')
           : (a.done
-            ? '<button class="btn ghost" onclick="screenResult(\'' + a.submissionId + '\')">شوف نتيجتك</button>'
+            ? (hid ? '<div class="muted">تم التسليم · النتيجة عند مس نسمة.</div>'
+                   : '<button class="btn ghost" onclick="screenResult(\'' + a.submissionId + '\')">شوف نتيجتك</button>')
             : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الواجب</button>')) +
         '</div>';
     });
-    var doneList = r.list.filter(function(a){ return a.done; });
+    var doneList = r.list.filter(function(a){ return a.done && !a.resultHidden && a.percent != null; });
     if(doneList.length){
       html += '<div class="card"><div style="font-weight:700;margin-bottom:10px">تقدمك</div>' +
         '<div style="display:flex;align-items:flex-end;gap:10px;height:130px;overflow-x:auto">';
@@ -494,6 +496,14 @@ function restoreAns(){
   });
 }
 
+function screenSubmitted(){
+  who();
+  render('<div class="card" style="text-align:center"><div style="font-size:34px">✅</div>' +
+    '<div style="font-weight:800;margin-top:8px">تم التسليم</div>' +
+    '<div class="muted" style="margin-top:6px">إجاباتك وصلت. النتيجة عند مس نسمة.</div>' +
+    '<div style="height:12px"></div><button class="btn" onclick="screenList()">رجوع</button></div>');
+}
+
 function submitAll(auto){
   if(S.submitting) return;
   var qs = S.assign.questions;
@@ -517,6 +527,7 @@ function submitAll(auto){
       render('<div class="card" style="text-align:center"><div style="font-size:34px">✅</div><div style="font-weight:800;margin-top:8px">تم التسليم</div><div class="muted" style="margin-top:6px">إجاباتك وصلت. النتيجة عند مس نسمة.</div><div style="height:12px"></div><button class="btn" onclick="screenList()">رجوع</button></div>');
       return;
     }
+    if(r.hidden){ screenSubmitted(); return; }
     screenResult(r.submissionId);
   }).catch(function(){ submitFailed('مشكلة في الاتصال'); });
 }
@@ -530,6 +541,7 @@ function retrySubmit(){ loadAssign(S.assign.id, S.examMode); }
 function screenResult(subId){
   api('apiResult', S.token, subId).then(function(r){
     if(!r || !r.ok){ alert((r&&r.error)||''); screenList(); return; }
+    if(r.hidden){ screenSubmitted(); return; }
     var color = r.percent >= 80 ? '#1E9E6A' : (r.percent >= 50 ? '#C48A00' : '#D94A4A');
     var html = '<div class="card" style="text-align:center">' +
       '<div class="ring" style="border:10px solid ' + color + '">' + r.percent + '%</div>' +
