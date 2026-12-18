@@ -77,7 +77,7 @@
 </div>
 
 <script>
-var API_URL = 'https://script.google.com/macros/s/AKfycbxBlgs9jBCamGKwA8gglijEz6Mn5yBBSx66CSMu_kpOgLuiR5x7h3kbIMSS_PCSwrEzag/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbx9U2egLb6JeVsgwBGmpJF0m_7R4DNrt0OZfPhqxKwTZ5PpCnmXHDQeZkt4lZEw1SHpiQ/exec';
 function callApi(fn, args){
   return fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:fn, args:args}), redirect:'follow'})
     .then(function(r){ return r.text(); })
