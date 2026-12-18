@@ -83,7 +83,7 @@
 <script>
 var S = { token: localStorage.getItem('np_token') || '', student: JSON.parse(localStorage.getItem('np_student') || 'null'), assign: null, answers: {}, admin: localStorage.getItem('np_admin') || '' };
 
-var API_URL = 'https://script.google.com/macros/s/AKfycbwV6SZAtukQm7s80ymo98fl4bjI4hDRr35jEG1NpmgKXWH_PowYRtLFzwW6LlMHSNjo-A/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbxBlgs9jBCamGKwA8gglijEz6Mn5yBBSx66CSMu_kpOgLuiR5x7h3kbIMSS_PCSwrEzag/exec';
 function apiJsonp(fn, args){
   return new Promise(function(res, rej){
     window.__jpn = window.__jpn || 0;
@@ -256,8 +256,7 @@ function screenList(){
         (String(a.kind||'') === 'exam'
           ? (a.done ? '<div class="muted">النتيجة عند مس نسمة.</div>' : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الامتحان</button>')
           : (a.done
-            ? (hid ? '<div class="muted">تم التسليم · النتيجة عند مس نسمة.</div>'
-                   : '<button class="btn ghost" onclick="screenResult(\'' + a.submissionId + '\')">شوف نتيجتك</button>')
+            ? ((hid ? '<div class="muted">تم التسليم · النتيجة عند مس نسمة.</div>' : '<button class="btn ghost" onclick="screenResult(\'' + a.submissionId + '\')">شوف نتيجتك</button>') + (a.retake ? '<div style="height:8px"></div><button class="btn" onclick="openAssign(\'' + a.id + '\')">حل تاني</button>' : ''))
             : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الواجب</button>')) +
         '</div>';
     });
