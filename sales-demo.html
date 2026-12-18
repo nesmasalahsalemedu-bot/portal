@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>متابعة فريق السيلز</title>
+<style>
+  :root{
+    --p:#6C3AA6; --p2:#8E5BC8; --bg:#F6F3FB; --ink:#241B35; --mut:#6E6480;
+    --ok:#1E9E6A; --bad:#D94A4A; --warn:#C9760A; --card:#fff; --line:#E7E0F2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+  .wrap{max-width:560px;margin:0 auto;padding:0 14px 96px}
+  header{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:16px 14px;border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(108,58,166,.22);position:sticky;top:0;z-index:20}
+  header .inner{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  header h1{margin:0;font-size:18px;font-weight:700}
+  header .sub{font-size:12.5px;opacity:.92}
+  .ava{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:800;font-size:16px;border:1.5px solid rgba(255,255,255,.5)}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:700;background:var(--p);color:#fff;cursor:pointer;font-family:inherit}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+  .btn.small{padding:8px 12px;font-size:13.5px;width:auto;border-radius:11px}
+  .btn.gray{background:#F3EDFB;color:var(--p)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 8px rgba(36,27,53,.04)}
+  .muted{color:var(--mut);font-size:13px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .row.start{align-items:flex-start}
+  .pill{display:inline-block;background:#F3EDFB;color:var(--p);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+  .pill.late{background:#FDECEC;color:#9B2C2C}
+  .pill.done{background:#E9F7F0;color:#166B49}
+  .pill.warn{background:#FDF3E3;color:#8A5300}
+  .pill.gray{background:#EFEBF6;color:#5B4B78}
+  .h2{font-size:15px;font-weight:800;margin:22px 0 6px;display:flex;align-items:center;justify-content:space-between}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 2px 8px rgba(36,27,53,.04)}
+  .kpi b{display:block;font-size:26px;line-height:1.2}
+  .kpi span{font-size:12.5px;color:var(--mut)}
+  .kpi.bad b{color:var(--bad)} .kpi.ok b{color:var(--ok)} .kpi.p b{color:var(--p)}
+  .task{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+  .task.late{border-color:#F3C9C9;background:#FFFBFB}
+  .t-title{font-weight:700;font-size:15px}
+  .bar{height:8px;border-radius:99px;background:#EFEAF7;overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--p2));border-radius:99px}
+  .member{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .member:first-child{border-top:0}
+  .m-ava{width:36px;height:36px;border-radius:50%;background:#F3EDFB;color:var(--p);display:grid;place-items:center;font-weight:800;font-size:14px;flex:0 0 36px}
+  nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:30;box-shadow:0 -4px 16px rgba(36,27,53,.06)}
+  nav .inner{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+  nav button{border:0;background:none;padding:8px 3px 10px;font-family:inherit;font-size:11px;line-height:1.6;color:var(--mut);cursor:pointer;display:grid;gap:1px;justify-items:center}
+  nav button .ic{line-height:0}
+  nav button.on{color:var(--p);font-weight:800}
+  nav button.on .ic{filter:saturate(1.4)}
+  .chips{display:flex;gap:8px;overflow:auto;padding:10px 0 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap;cursor:pointer;font-family:inherit}
+  .chip.on{background:var(--p);border-color:var(--p);color:#fff}
+  .note{background:#F3EDFB;border:1px solid #E2D6F5;border-radius:14px;padding:11px 12px;font-size:13px;color:#4A3A6B}
+  .note.warn{background:#FDF3E3;border-color:#F3DFBC;color:#7A4A00}
+  label{display:block;font-size:13.5px;font-weight:700;margin:12px 0 6px;color:var(--mut)}
+  input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p2)}
+  .login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px 16px;background:linear-gradient(160deg,#6C3AA6,#8E5BC8 60%,#B08BE0)}
+  .login .card{width:100%;max-width:400px;padding:22px;border-radius:22px;margin:0}
+  .login h1{font-size:21px;margin:0 0 2px}
+  .logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;display:grid;place-items:center;font-size:26px;margin-bottom:14px}
+  .err{background:#FDECEC;color:#9B2C2C;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+  .modal{position:fixed;inset:0;background:rgba(36,27,53,.45);display:none;align-items:flex-end;z-index:50}
+  .modal.on{display:flex}
+  .sheet{background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:20px 20px 0 0;padding:16px 16px 26px;max-height:92vh;overflow:auto}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat-line{display:flex;justify-content:space-between;font-size:13.5px;padding:3px 0}
+  .inline-ic{display:inline-block;vertical-align:-3px;margin-inline-end:5px;opacity:.75}
+  .ic-svg{display:block}
+  .badge{position:absolute;top:-4px;left:-4px;background:#D94A4A;color:#fff;border-radius:999px;font-size:10.5px;font-weight:800;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px;border:2px solid #fff}
+  .ava{position:relative}
+  .empty{text-align:center;color:var(--mut);font-size:13.5px;padding:18px 6px}
+  .esc{border-right:4px solid var(--bad);background:#FFFBFB;border-radius:12px;padding:10px 12px;margin:9px 0}
+  .org-node{position:relative}
+  .org-row{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 9px;margin:8px 0;cursor:default}
+  .m-ava.empty{background:#fff;border:1.5px dashed #CDBBE6;color:var(--p);font-size:13px}
+  .org-row.empty{background:#FBF9FE;border-style:dashed;border-color:#DCCFF0}
+  .org-row.tap{cursor:pointer}
+  .org-kids{margin-right:9px;border-right:2px solid #E7E0F2;padding-right:9px}
+  .org-toggle{width:16px;flex:0 0 16px;color:var(--mut);display:grid;place-items:center;transition:transform .15s}
+  .org-toggle.open{transform:rotate(90deg)}
+  .org-name{font-weight:700;font-size:14px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;line-height:1.35}
+  .org-name .pill{font-size:11px;padding:1px 8px}
+  .mini{border:1.5px solid var(--line);background:#fff;border-radius:10px;width:28px;height:28px;display:grid;place-items:center;color:var(--p);flex:0 0 28px;padding:0;cursor:pointer}
+  /* ---------- الهيكل (مايند ماب) ---------- */
+  .maptools{display:flex;gap:6px;align-items:center;margin:8px 0 6px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
+  .maptools::-webkit-scrollbar{display:none}
+  .maptools .btn.small{flex:0 0 auto}
+  .maptools .btn.small{background:#fff;border:1.5px solid var(--line);color:var(--p);font-weight:800;padding:6px 9px;font-size:12.5px;border-radius:11px}
+  .maptools{gap:6px}
+  .mapwrap{position:relative;height:calc(100vh - 232px);min-height:240px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 2px 8px rgba(36,27,53,.04)}
+  .mapwrap svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+  .mapwrap svg:active{cursor:grabbing}
+  .mhint{position:absolute;bottom:8px;left:8px;right:8px;text-align:center;font-size:11px;color:var(--mut);background:rgba(255,255,255,.9);border-radius:10px;padding:4px 6px;pointer-events:none}
+  .mapbar{position:fixed;left:0;right:0;bottom:60px;z-index:25;display:none}
+  .mapbar.on{display:block}
+  .mapbar .in{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px 16px 0 0;padding:10px 12px;box-shadow:0 -4px 18px rgba(36,27,53,.10);display:flex;gap:8px;align-items:center}
+  .mapbar .nm{flex:1;min-width:0;font-weight:800;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mapbar .btn.small{background:#F3EDFB;color:var(--p)}
+  .nrect{fill:#fff;stroke:#CDBBE6;stroke-width:1.4}
+  .nrect.block{fill:#F8F5FD;stroke:#C9B6E6;stroke-dasharray:5 4}
+  .nrect.person{fill:#fff;stroke:#8E5BC8;stroke-width:1.8}
+  .nrect.branch{fill:#F3EDFB;stroke:#8E5BC8;stroke-width:2}
+  .nrect.root{fill:url(#rootGrad);stroke:#5B2E90;stroke-width:0}
+  .nrect.sel{stroke:#6C3AA6;stroke-width:2.6}
+  .ntxt{font-size:11px;font-weight:700;fill:#241B35}
+  .ntxt.root{fill:#fff}
+  .nsub{font-size:9px;fill:#6E6480}
+  .nsub.root{fill:#EFE7FA}
+  .nbadge{fill:#fff;stroke:#CDBBE6;stroke-width:1.2}
+  .nchev{fill:#6C3AA6}
+  .nchev.root{fill:#fff}
+  .nlink{fill:none;stroke:#D9C9F0;stroke-width:1.6}
+  .btn.red{background:#FDECEC;color:#9B2C2C}
+  .mapbar .in2{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;padding:8px 12px;display:flex;gap:8px;overflow-x:auto;box-shadow:0 6px 14px rgba(36,27,53,.08);scrollbar-width:none}
+  .mapbar .in2::-webkit-scrollbar{display:none}
+  .mapbar .in2 .btn.small{flex:0 0 auto;background:#F3EDFB;color:var(--p)}
+  .mapbar .in2 .btn.small.red{background:#FDECEC;color:#9B2C2C}
+  .sector{padding:9px 0;border-top:1px solid var(--line)}
+  .sector:first-child{border-top:0;padding-top:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ============================================================
+   Sales Tracker — واجهة واحدة تشتغل داخل Apps Script
+   في وضع المعاينة (بدون Apps Script) بتشتغل ببيانات تجريبية.
+   ============================================================ */
+
+var ROLE_LABEL = { exec:'مدير تنفيذي', branch:'مدير فرع', manager:'سيلز مانجر', leader:'تيم ليدر', sales:'سيلز', block:'بلوك فاضي' };
+var ROLE_RANK  = { exec:4, branch:3, manager:2, leader:1, block:1, sales:0 };
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+var STATUS_LABEL = { open:'جديدة', in_progress:'شغال عليها', done:'خلصت', cancelled:'ملغية' };
+var APPT_LABEL = { booked:'محجوز', done:'تم', cancelled:'ملغي', no_show:'متغيب' };
+
+var GAS = (typeof google !== 'undefined' && google.script && google.script.run);
+var params = new URLSearchParams(location.search);
+var DEMO = !GAS || params.get('demo') === '1';
+
+/* ---------------------- بيانات تجريبية ---------------------- */
+function d(off){
+  var x = new Date(); x.setDate(x.getDate() + off);
+  var m = String(x.getMonth()+1).padStart(2,'0'), day = String(x.getDate()).padStart(2,'0');
+  return x.getFullYear() + '-' + m + '-' + day;
+}
+var DEMO_USERS = (function(){
+  var table = [
+    { id:'U1', name:'محمود مجدي', role:'exec', title:'المدير التنفيذي', code:'EX1001', manager_id:'' },
+    { id:'U2', name:'سوهاج', role:'branch', title:'فرع سوهاج', code:'BR5001', manager_id:'U1' },
+    { id:'U3', name:'الشرقية', role:'branch', title:'فرع الشرقية', code:'BR5002', manager_id:'U1' },
+    { id:'U4', name:'القاهرة', role:'branch', title:'فرع القاهرة', code:'BR5003', manager_id:'U1' },
+    { id:'U5', name:'رانيا مصطفى', role:'manager', title:'سيلز مانجر', code:'MG2001', manager_id:'U2' },
+    { id:'U6', name:'عمرو خالد', role:'manager', title:'سيلز مانجر', code:'MG2002', manager_id:'U2' },
+    { id:'U7', name:'هشام عبد العزيز', role:'leader', title:'تيم ليدر', code:'TL3001', manager_id:'U5' },
+    { id:'U8', name:'داليا فتحي', role:'leader', title:'تيم ليدر', code:'TL3002', manager_id:'U5' },
+    { id:'U9', name:'أحمد سامي', role:'sales', title:'سيلز', code:'SL4001', manager_id:'U7' },
+    { id:'U10', name:'منى عبد الله', role:'sales', title:'سيلز', code:'SL4002', manager_id:'U7' },
+    { id:'U11', name:'كريم فؤاد', role:'sales', title:'سيلز', code:'SL4003', manager_id:'U7' },
+    { id:'U12', name:'سارة حسن', role:'sales', title:'سيلز', code:'SL4004', manager_id:'U8' },
+    { id:'U13', name:'طارق إبراهيم', role:'sales', title:'سيلز', code:'SL4005', manager_id:'U8' },
+    { id:'U14', name:'ياسمين كمال', role:'sales', title:'سيلز', code:'SL4006', manager_id:'U8' },
+    { id:'U15', name:'مصطفى عادل', role:'leader', title:'تيم ليدر', code:'TL3003', manager_id:'U6' },
+    { id:'U16', name:'محمد فوزي', role:'sales', title:'سيلز', code:'SL4007', manager_id:'U15' },
+    { id:'U17', name:'هالة مجدي', role:'sales', title:'سيلز', code:'SL4008', manager_id:'U15' },
+    { id:'U18', name:'نيفين سمير', role:'manager', title:'سيلز مانجر', code:'MG2003', manager_id:'U3' },
+    { id:'U19', name:'', role:'block', title:'سيلز مانجر (فاضي)', code:'', manager_id:'U3' },
+    { id:'U20', name:'وليد رشاد', role:'leader', title:'تيم ليدر', code:'TL3004', manager_id:'U18' },
+    { id:'U21', name:'أيمن جابر', role:'sales', title:'سيلز', code:'SL4009', manager_id:'U20' },
+    { id:'U22', name:'رنا سمير', role:'sales', title:'سيلز', code:'SL4010', manager_id:'U20' },
+    { id:'U23', name:'إيمان صلاح', role:'manager', title:'سيلز مانجر', code:'MG2004', manager_id:'U4' },
+    { id:'U24', name:'شريف عاطف', role:'leader', title:'تيم ليدر', code:'TL3005', manager_id:'U23' },
+    { id:'U25', name:'ندى حسام', role:'sales', title:'سيلز', code:'SL4011', manager_id:'U24' },
+    { id:'U26', name:'باسم صبري', role:'sales', title:'سيلز', code:'SL4012', manager_id:'U24' },
+    { id:'U27', name:'منال رؤوف', role:'leader', title:'تيم ليدر', code:'TL3006', manager_id:'U23' },
+    { id:'U28', name:'عمر شعبان', role:'sales', title:'سيلز', code:'SL4013', manager_id:'U27' },
+    { id:'U29', name:'سلمى راضي', role:'sales', title:'سيلز', code:'SL4014', manager_id:'U27' }
+  ];
+  return table.map(function(r, i){
+    return { id:r.id, name:r.name, role:r.role, title:r.title, code:r.code, manager_id:r.manager_id,
+      email: r.code ? r.code.toLowerCase() + '@example.com' : '', phone: '',
+      active: r.role === 'block' ? 0 : 1, sort_order: i };
+  });
+})();
+var DEMO_TASKS = [
+  { id:'T1', title:'زيارة عميل — شركة النيل للتجارة', details:'تسليم عرض السعر ومراجعة وثيقة التأمين الجماعي', owner_id:'U10', created_by:'U7', due_date:d(-2), due_time:'10:00', priority:'عاجل', status:'open', client_id:'C1' },
+  { id:'T2', title:'متابعة تجديد بوليصة مستشفى الرحمة', details:'العميل طلب مقارنة بالتجديد السابق', owner_id:'U9', created_by:'U7', due_date:d(-1), due_time:'12:30', priority:'مهم', status:'in_progress', client_id:'C2' },
+  { id:'T3', title:'إرسال عرض سعر — مجموعة الدلتا', details:'', owner_id:'U11', created_by:'U7', due_date:d(-3), due_time:'09:00', priority:'مهم', status:'open', client_id:'C3' },
+  { id:'T4', title:'كول سيت مع عميل جديد — م. هاني', details:'ترشيح من عميل قديم', owner_id:'U12', created_by:'U8', due_date:d(0), due_time:'11:00', priority:'عادي', status:'open', client_id:'C4' },
+  { id:'T5', title:'تجميع أوراق الكشف الطبي — شركة الأمل', details:'', owner_id:'U13', created_by:'U8', due_date:d(0), due_time:'16:00', priority:'عادي', status:'in_progress', client_id:'C5' },
+  { id:'T6', title:'مراجعة تقرير الأسبوع مع التيم', details:'', owner_id:'U7', created_by:'U5', due_date:d(0), due_time:'18:00', priority:'مهم', status:'open', client_id:'' },
+  { id:'T7', title:'زيارة شركة النور — تجديد سنوي', details:'', owner_id:'U10', created_by:'U7', due_date:d(1), due_time:'10:30', priority:'مهم', status:'open', client_id:'C6' },
+  { id:'T8', title:'إرسال العرض النهائي — م. شريف', details:'', owner_id:'U9', created_by:'U7', due_date:d(1), due_time:'13:00', priority:'عادي', status:'open', client_id:'C7' },
+  { id:'T9', title:'متابعة عميل محتمل — صيدلية العائلة', details:'', owner_id:'U21', created_by:'U20', due_date:d(2), due_time:'09:30', priority:'عادي', status:'open', client_id:'C8' },
+  { id:'T10', title:'اجتماع فريق السيلز الأسبوعي', details:'مراجعة الأهداف', owner_id:'U5', created_by:'U2', due_date:d(2), due_time:'17:00', priority:'مهم', status:'open', client_id:'' },
+  { id:'T11', title:'تحديث بيانات العملاء على الشيت', details:'', owner_id:'U12', created_by:'U8', due_date:d(-1), due_time:'15:00', priority:'عادي', status:'done', done_date:d(-1), client_id:'' },
+  { id:'T12', title:'تسليم مستندات عميل — شركة الرياض', details:'', owner_id:'U13', created_by:'U8', due_date:d(0), due_time:'09:00', priority:'عادي', status:'done', done_date:d(0), client_id:'' },
+  { id:'T13', title:'مراجعة أداء التيم — تقرير شهري', details:'', owner_id:'U7', created_by:'U5', due_date:d(3), due_time:'12:00', priority:'مهم', status:'open', client_id:'' },
+  { id:'T14', title:'تقرير المدير التنفيذي — ملخص الشهر', details:'', owner_id:'U5', created_by:'U2', due_date:d(4), due_time:'10:00', priority:'عاجل', status:'open', client_id:'' }
+];
+var DEMO_CLIENTS = [
+  { id:'C1', name:'شركة النيل للتجارة', phone:'0223456789', company:'النيل', product:'تأمين جماعي', stage:'عرض سعر', owner_id:'U9', notes:'مهتم بخطة 30 فرد' },
+  { id:'C2', name:'مستشفى الرحمة', phone:'0223451122', company:'الرحمة', product:'تجديد بوليصة', stage:'اجتماع', owner_id:'U9', notes:'' },
+  { id:'C3', name:'مجموعة الدلتا', phone:'0223453344', company:'الدلتا', product:'تأمين حياة', stage:'عرض سعر', owner_id:'U10', notes:'' },
+  { id:'C4', name:'م. هاني عبد الرحمن', phone:'01001234567', company:'—', product:'تأمين فردي', stage:'عميل محتمل', owner_id:'U11', notes:'' },
+  { id:'C5', name:'شركة الأمل للمقاولات', phone:'0223455566', company:'الأمل', product:'تأمين جماعي', stage:'اجتماع', owner_id:'U12', notes:'محتاج كشف طبي' },
+  { id:'C6', name:'شركة النور', phone:'0223457788', company:'النور', product:'تجديد سنوي', stage:'عميل محتمل', owner_id:'U13', notes:'' },
+  { id:'C7', name:'م. شريف فتحي', phone:'01112223344', company:'—', product:'تأمين فردي', stage:'عرض سعر', owner_id:'U16', notes:'' },
+  { id:'C8', name:'صيدلية العائلة', phone:'0223459900', company:'العائلة', product:'تأمين طبي', stage:'عميل محتمل', owner_id:'U21', notes:'' }
+];
+var DEMO_APPTS = [
+  { id:'A1', client_id:'C1', owner_id:'U10', title:'زيارة — شركة النيل', date:d(0), time:'10:00', duration_min:45, place:'مقر الشركة', type:'زيارة', status:'booked' },
+  { id:'A2', client_id:'C4', owner_id:'U12', title:'كول سيت — م. هاني', date:d(0), time:'11:00', duration_min:30, place:'تليفون', type:'مكالمة', status:'booked' },
+  { id:'A3', client_id:'C2', owner_id:'U9', title:'مراجعة تجديد — مستشفى الرحمة', date:d(1), time:'12:30', duration_min:60, place:'أونلاين', type:'أونلاين', status:'booked' },
+  { id:'A4', client_id:'C3', owner_id:'U11', title:'تسليم عرض سعر — الدلتا', date:d(2), time:'09:00', duration_min:45, place:'مقر العميل', type:'زيارة', status:'booked' },
+  { id:'A5', client_id:'C5', owner_id:'U13', title:'استلام أوراق — شركة الأمل', date:d(-1), time:'16:00', duration_min:30, place:'مقر الشركة', type:'زيارة', status:'done' }
+];
+var DEMO_ESC = [
+  { id:'E1', task_id:'T1', from_user_id:'U10', to_user_id:'U7', level:1, reason:'المهمة متأخرة يومين', created_at:d(-1)+' 09:00', status:'open' },
+  { id:'E2', task_id:'T3', from_user_id:'U11', to_user_id:'U7', level:1, reason:'المهمة متأخرة 3 أيام', created_at:d(-1)+' 09:00', status:'open' },
+  { id:'E3', task_id:'T3', from_user_id:'U7', to_user_id:'U5', level:2, reason:'التأخير وصل 3 أيام من غير حل', created_at:d(0)+' 09:00', status:'open' }
+];
+var DEMO_NOTIFS = [
+  { id:'N1', user_id:'U1', type:'escalation', title:'تصعيد: عرض سعر — مجموعة الدلتا', body:'التأخير وصل 3 أيام وطلع لسيلز مانجر', ref_id:'E3', created_at:d(0)+' 09:00', read:0 },
+  { id:'N2', user_id:'U1', type:'summary', title:'ملخص النهاردة', body:'3 مهام متأخرة في التيم · 2 خلصوا', ref_id:'', created_at:d(0)+' 08:00', read:0 }
+];
+var DEMO_REPORTS = [
+  { id:'R1', user_id:'U9', date:d(0), met:'شركة النيل للتجارة — م. طارق (مدير المشتريات)', work:'راجعت وثيقة التأمين الجماعي وسلّمت عرض السعر، اتفقنا على مراجعة الخطة الأسبوع الجاي', notes:'العميل طلب خصم على 30 فرد', created_at:d(0)+' 17:10', updated_at:d(0)+' 17:10' },
+  { id:'R2', user_id:'U10', date:d(0), met:'مستشفى الرحمة — د. سلمى', work:'كلمت العميل على التجديد، طلب مقارنة بالتجديد السابق ووعد يرد بكرة', notes:'', created_at:d(0)+' 17:40', updated_at:d(0)+' 17:40' },
+  { id:'R3', user_id:'U11', date:d(0), met:'مجموعة الدلتا — م. هشام', work:'اجتماع 40 دقيقة، عرضت التأمين الجماعي، طلب عرض سعر مكتوب', notes:'محتاج موافقة المالية عندهم', created_at:d(0)+' 18:05', updated_at:d(0)+' 18:05' },
+  { id:'R4', user_id:'U7', date:d(0), met:'—', work:'مراجعة مهام التيم الثلاثة، ومتابعة التصعيدين المفتوحين', notes:'', created_at:d(0)+' 19:00', updated_at:d(0)+' 19:00' },
+  { id:'R5', user_id:'U12', date:d(-1), met:'م. هاني عبد الرحمن', work:'كول سيت 20 دقيقة، مهتم بتأمين فردي وطلب شرح التغطية', notes:'', created_at:d(-1)+' 16:30', updated_at:d(-1)+' 16:30' },
+  { id:'R6', user_id:'U13', date:d(-1), met:'شركة الأمل للمقاولات — أ. مجدي', work:'استلمت أوراق الكشف الطبي لـ 12 موظف', notes:'', created_at:d(-1)+' 15:20', updated_at:d(-1)+' 15:20' }
+];
+var DEMO_DOCS = [
+  { id:'D1', client_id:'C1', owner_id:'U9', type:'وثيقة تأمين جماعي', number:'NG-2026-118', value:'250000', date:'2026-11-02', status:'سارية', notes:'خطة 30 فرد — تجديد سنوي', app_file_id:'', card_file_id:'', created_at:d(-30) },
+  { id:'D2', client_id:'C1', owner_id:'U9', type:'إضافة مستفيدين', number:'NG-2026-118-A', value:'—', date:'2026-11-20', status:'تحت المراجعة', notes:'إضافة 5 أفراد جدد', app_file_id:'', card_file_id:'', created_at:d(-20) },
+  { id:'D3', client_id:'C2', owner_id:'U9', type:'بوليصة تأمين طبي', number:'RH-2025-045', value:'480000', date:'2025-12-01', status:'منتهية', notes:'في انتظار التجديد', app_file_id:'', card_file_id:'', created_at:d(-40) },
+  { id:'D4', client_id:'C3', owner_id:'U10', type:'عرض سعر تأمين حياة', number:'DL-Q-2026-07', value:'120000', date:'2026-12-10', status:'عرض', notes:'صالح 15 يوم', app_file_id:'', card_file_id:'', created_at:d(-8) },
+  { id:'D5', client_id:'C5', owner_id:'U12', type:'وثيقة تأمين جماعي', number:'AM-2026-030', value:'300000', date:'2026-10-15', status:'سارية', notes:'12 موظف', app_file_id:'', card_file_id:'', created_at:d(-50) }
+];
+var demoDB = { users: DEMO_USERS, tasks: DEMO_TASKS, clients: DEMO_CLIENTS, appts: DEMO_APPTS, esc: DEMO_ESC, notifs: DEMO_NOTIFS, reports: DEMO_REPORTS, docs: DEMO_DOCS };
+
+function descendants(me){
+  var out = [me.id], changed = true;
+  while (changed){
+    changed = false;
+    demoDB.users.forEach(function(u){
+      if (out.indexOf(u.id) < 0 && out.indexOf(u.manager_id) >= 0){ out.push(u.id); changed = true; }
+    });
+  }
+  return out;
+}
+function demoBootstrap(uid){
+  var me = demoDB.users.filter(function(u){return u.id===uid;})[0];
+  var ids = (ROLE_RANK[me.role] >= 1) ? descendants(me) : [me.id];
+  var keep = function(x){ return ids.indexOf(x.owner_id) >= 0; };
+  return {
+    user: me,
+    tasks: demoDB.tasks.filter(keep),
+    clients: demoDB.clients.filter(keep),
+    appts: demoDB.appts.filter(keep),
+    escalations: demoDB.esc.filter(function(e){ return ids.indexOf(e.to_user_id) >= 0 || ids.indexOf(e.from_user_id) >= 0; }),
+    notifications: demoDB.notifs.filter(function(n){ return n.user_id === me.id; }),
+    reports: demoDB.reports.filter(function(r){ return ids.indexOf(r.user_id) >= 0; }),
+    docs: demoDB.docs.filter(function(d){ return ids.indexOf(d.owner_id) >= 0; }),
+    team: demoDB.users.filter(function(u){ return ids.indexOf(u.id) >= 0; })
+  };
+}
+var demoApi = {
+  login: function(code){
+    var u = demoDB.users.filter(function(x){ return x.code === String(code).trim().toUpperCase(); })[0];
+    return u ? { ok:true, token:u.id, user:u } : { ok:false, error:'الكود غلط. راجع الكود اللي مستر محمود بعته لك.' };
+  },
+  bootstrap: function(uid){ return demoBootstrap(uid); },
+  setTaskStatus: function(uid, taskId, status){
+    demoDB.tasks.forEach(function(t){ if (t.id===taskId) t.status = status; });
+    return demoBootstrap(uid);
+  },
+  saveTask: function(uid, task){
+    if (!task.id) task.id = 'T' + (demoDB.tasks.length + 1);
+    task.created_by = uid; task.status = task.status || 'open';
+    demoDB.tasks.unshift(task);
+    return demoBootstrap(uid);
+  },
+  ackEscalation: function(uid, id){
+    demoDB.esc.forEach(function(e){ if (e.id===id) e.status = 'seen'; });
+    return demoBootstrap(uid);
+  },
+  addBlock: function(uid, parentId, payload){
+    var maxId = 0;
+    demoDB.users.forEach(function(u){ var n = parseInt(String(u.id).replace(/[^0-9]/g,''),10); if (n > maxId) maxId = n; });
+    var id = 'U' + (maxId + 1);
+    var siblings = demoDB.users.filter(function(u){ return u.manager_id === parentId; });
+    demoDB.users.push({ id:id, name:(payload.name||''), role:'block', title:(payload.title||''), code:'',
+      manager_id:parentId, email:'', phone:'', active:0, sort_order:siblings.length });
+    return demoBootstrap(uid);
+  },
+  renameBlock: function(uid, id, payload){
+    demoDB.users.forEach(function(u){
+      if (u.id === id){ if (payload.name !== undefined) u.name = payload.name; if (payload.title !== undefined) u.title = payload.title; }
+    });
+    return demoBootstrap(uid);
+  },
+  deleteBlock: function(uid, id){
+    var t = demoDB.users.filter(function(u){ return u.id === id; })[0];
+    if (!t) throw new Error('البلوك مش موجود');
+    if (t.role === 'exec') throw new Error('مينفعش تمسح المدير التنفيذي');
+    var kids = demoDB.users.filter(function(u){ return u.manager_id === id; });
+    if (kids.length) throw new Error('تحته ' + kids.length + ' بلوك. انقلهم تحت بلوك تاني الأول وبعدين امسحه.');
+    var tk = demoDB.tasks.filter(function(x){ return x.owner_id === id; });
+    if (tk.length) throw new Error('عليه ' + tk.length + ' مهمة. انقل المهام الأول.');
+    var cl = demoDB.clients.filter(function(x){ return x.owner_id === id; });
+    if (cl.length) throw new Error('عليه ' + cl.length + ' عميل. انقل العملاء الأول.');
+    demoDB.users = demoDB.users.filter(function(u){ return u.id !== id; });
+    return demoBootstrap(uid);
+  },
+  moveBlock: function(uid, id, pid){
+    var t = demoDB.users.filter(function(u){ return u.id === id; })[0];
+    var p = demoDB.users.filter(function(u){ return u.id === pid; })[0];
+    if (!t) throw new Error('البلوك مش موجود');
+    if (!p) throw new Error('البلوك الجديد مش موجود');
+    if (t.role === 'exec') throw new Error('مينفعش تنقل المدير التنفيذي');
+    if (id === pid) throw new Error('مينفعش تنقل البلوك تحت نفسه');
+    if (ROLE_RANK[p.role] < 1) throw new Error('البلوك ده مش بيشرف على حد');
+    var kids = {}, stack = [id], cur;
+    while (stack.length){
+      cur = stack.pop();
+      demoDB.users.forEach(function(u){ if (u.manager_id === cur && !kids[u.id]){ kids[u.id] = true; stack.push(u.id); } });
+    }
+    if (kids[pid]) throw new Error('مينفعش تنقل بلوك تحت حد من اللي تحته.');
+    t.manager_id = pid;
+    return demoBootstrap(uid);
+  },
+  saveAppointment: function(uid, a){
+    if (a.id){
+      var cur = demoDB.appts.filter(function(x){ return x.id === a.id; })[0];
+      if (!cur) throw new Error('الموعد مش موجود');
+      Object.keys(a).forEach(function(k){ if (a[k] !== '' && a[k] !== undefined) cur[k] = a[k]; });
+      return demoBootstrap(uid);
+    }
+    var maxA = 0;
+    demoDB.appts.forEach(function(x){ var n = parseInt(String(x.id).replace(/[^0-9]/g,''),10); if (n > maxA) maxA = n; });
+    a.id = 'A' + (maxA + 1);
+    a.created_at = nowStamp();
+    demoDB.appts.push(a);
+    return demoBootstrap(uid);
+  },
+  saveClient: function(uid, c){
+    if (c.id){
+      var cur = demoDB.clients.filter(function(x){ return x.id === c.id; })[0];
+      if (!cur) throw new Error('العميل مش موجود');
+      Object.keys(c).forEach(function(k){ if (c[k] !== undefined) cur[k] = c[k]; });
+      return demoBootstrap(uid);
+    }
+    if (!String(c.name||'').trim()) throw new Error('اكتب اسم العميل');
+    var maxC = 0;
+    demoDB.clients.forEach(function(x){ var n = parseInt(String(x.id).replace(/[^0-9]/g,''),10); if (n > maxC) maxC = n; });
+    c.id = 'C' + (maxC + 1);
+    c.created_at = nowStamp();
+    demoDB.clients.push(c);
+    return demoBootstrap(uid);
+  },
+  saveReport: function(uid, rep){
+    var date = rep.date || todayStr();
+    var mine = demoDB.reports.filter(function(r){ return r.user_id === uid && r.date === date; })[0];
+    if (mine){ mine.met = rep.met || ''; mine.work = rep.work || ''; mine.notes = rep.notes || ''; mine.updated_at = nowStamp(); }
+    else demoDB.reports.push({ id:'R' + (demoDB.reports.length + 1), user_id:uid, date:date,
+      met:rep.met || '', work:rep.work || '', notes:rep.notes || '', created_at:nowStamp(), updated_at:nowStamp() });
+    return demoBootstrap(uid);
+  },
+  saveDoc: function(uid, doc){
+    if (!doc.client_id) throw new Error('اختار العميل الأول');
+    if (doc.id){
+      var cur = demoDB.docs.filter(function(x){ return x.id === doc.id; })[0];
+      if (!cur) throw new Error('الوثيقة مش موجودة');
+      Object.keys(doc).forEach(function(k){
+        if (k !== 'app_img' && k !== 'card_img' && doc[k] !== undefined) cur[k] = doc[k];
+      });
+      if (doc.app_img) cur.app_file_id = doc.app_img.preview;
+      if (doc.card_img) cur.card_file_id = doc.card_img.preview;
+      return demoBootstrap(uid);
+    }
+    demoDB.docs.push({
+      id:'D' + (demoDB.docs.length + 1), client_id:doc.client_id, owner_id:doc.owner_id || uid,
+      type:doc.type || '', number:doc.number || '', value:doc.value || '', date:doc.date || '',
+      status:doc.status || 'جديدة', notes:doc.notes || '',
+      app_file_id: doc.app_img ? doc.app_img.preview : '',
+      card_file_id: doc.card_img ? doc.card_img.preview : '',
+      created_at: nowStamp()
+    });
+    return demoBootstrap(uid);
+  },
+  getDocImage: function(uid, docId, slot){
+    var d = demoDB.docs.filter(function(x){ return x.id === docId; })[0];
+    if (!d) throw new Error('الوثيقة مش موجودة');
+    var v = slot === 'card' ? d.card_file_id : d.app_file_id;
+    if (!v) throw new Error('مفيش صورة مرفوعة على الوثيقة دي');
+    return { data_url: v };
+  },
+  markNotifsRead: function(uid){
+    demoDB.notifs.forEach(function(n){ if (n.user_id===uid) n.read = 1; });
+    return demoBootstrap(uid);
+  }
+};
+function gasCall(fn, args){
+  return new Promise(function(resolve, reject){
+    google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fn].apply(null, args);
+  });
+}
+var API = {
+  login: function(code){ return DEMO ? Promise.resolve(demoApi.login(code)) : gasCall('api_login',[code]); },
+  bootstrap: function(tk){ return DEMO ? Promise.resolve(demoApi.bootstrap(tk)) : gasCall('api_bootstrap',[tk]); },
+  setTaskStatus: function(tk,id,st){ return DEMO ? Promise.resolve(demoApi.setTaskStatus(tk,id,st)) : gasCall('api_setTaskStatus',[tk,id,st]); },
+  saveTask: function(tk,t){ return DEMO ? Promise.resolve(demoApi.saveTask(tk,t)) : gasCall('api_saveTask',[tk,t]); },
+  ackEscalation: function(tk,id){ return DEMO ? Promise.resolve(demoApi.ackEscalation(tk,id)) : gasCall('api_ackEscalation',[tk,id]); },
+  addBlock: function(tk,pid,payload){ return DEMO ? Promise.resolve(demoApi.addBlock(tk,pid,payload)) : gasCall('api_addBlock',[tk,pid,payload]); },
+  renameBlock: function(tk,id,payload){ return DEMO ? Promise.resolve(demoApi.renameBlock(tk,id,payload)) : gasCall('api_renameBlock',[tk,id,payload]); },
+  markNotifsRead: function(tk){ return DEMO ? Promise.resolve(demoApi.markNotifsRead(tk)) : gasCall('api_markNotifsRead',[tk]); },
+  deleteBlock: function(tk,id){ return DEMO ? Promise.resolve(demoApi.deleteBlock(tk,id)) : gasCall('api_deleteBlock',[tk,id]); },
+  moveBlock: function(tk,id,pid){ return DEMO ? Promise.resolve(demoApi.moveBlock(tk,id,pid)) : gasCall('api_moveBlock',[tk,id,pid]); },
+  saveAppointment: function(tk,a){ return DEMO ? Promise.resolve(demoApi.saveAppointment(tk,a)) : gasCall('api_saveAppointment',[tk,a]); },
+  saveClient: function(tk,c){ return DEMO ? Promise.resolve(demoApi.saveClient(tk,c)) : gasCall('api_saveClient',[tk,c]); },
+  saveReport: function(tk,r){ return DEMO ? Promise.resolve(demoApi.saveReport(tk,r)) : gasCall('api_saveReport',[tk,r]); },
+  saveDoc: function(tk,d){ return DEMO ? Promise.resolve(demoApi.saveDoc(tk,d)) : gasCall('api_saveDoc',[tk,d]); },
+  getDocImage: function(tk,id,slot){ return DEMO ? Promise.resolve(demoApi.getDocImage(tk,id,slot)) : gasCall('api_getDocImage',[tk,id,slot]); }
+};
+
+/* ---------------------- أدوات ---------------------- */
+var state = { me:null, token:null, data:null, tab:'home', filter:'all', loading:false };
+
+function icon(n, size){
+  var paths = {
+    home:'<path d="M3 10.6 12 3.4l9 7.2"/><path d="M5.2 9.6V20.5h13.6V9.6"/>',
+    tasks:'<rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8.5 9.5h7M8.5 14h7"/>',
+    calendar:'<rect x="3.2" y="5" width="17.6" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.2 10h17.6"/>',
+    users:'<circle cx="9.2" cy="8" r="3.3"/><path d="M2.8 20c.7-3.7 3.4-5.6 6.4-5.6s5.7 1.9 6.4 5.6"/><path d="M16.8 8.4a2.9 2.9 0 0 1 0 5.4"/><path d="M18 19.9c-.2-1.4-.6-2.6-1.2-3.6"/>',
+    bell:'<path d="M6.2 9.4a5.8 5.8 0 1 1 11.6 0c0 3.8 1.4 5.2 1.4 5.2H4.8s1.4-1.4 1.4-5.2Z"/><path d="M10 18.6a2.2 2.2 0 0 0 4 0"/>',
+    clock:'<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/>',
+    user:'<circle cx="12" cy="8.2" r="3.4"/><path d="M4.6 20c.9-4 4-6 7.4-6s6.5 2 7.4 6"/>',
+    plus:'<path d="M12 5.5v13M5.5 12h13"/>',
+    chart:'<path d="M4 19V5"/><path d="M4 19h16"/><path d="M7.5 15.5l4-4.5 3 2.5 4.5-5.5"/>',
+    building:'<rect x="4.5" y="3.2" width="15" height="17.6" rx="2.4"/><path d="M9.5 8h2M13 8h2M9.5 12h2M13 12h2M9.5 16.5h5"/>',
+    handshake:'<path d="M3 12.5 7 8.5l3.5 3 2-2 3 3"/><path d="M12.5 9.5 16 6l5 5-4 4-2-1.5-2.5 2.5L9 12"/>',
+    sitemap:'<rect x="9" y="3" width="6" height="5" rx="1.3"/><rect x="3" y="16" width="6" height="5" rx="1.3"/><rect x="15" y="16" width="6" height="5" rx="1.3"/><path d="M12 8v4M6 16v-2h12v2"/>',
+    chevron:'<path d="M9 5.5 15.5 12 9 18.5"/>',
+    edit:'<path d="M4 20h4l10-10-4-4L4 16v4Z"/><path d="M14 6l4 4"/>',
+    folder:'<path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2.5h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/>',
+    camera:'<rect x="3.5" y="7" width="17" height="12.5" rx="3"/><circle cx="12" cy="13.2" r="3.4"/><path d="M8.5 7 10 4.6h4L15.5 7"/>'
+  };
+  var sz = size || 20;
+  return '<svg class="ic-svg" width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths[n]+'</svg>';
+}
+function ic(n, size){ return '<span class="inline-ic">'+icon(n, size||15)+'</span>'; }
+function daysAr(n){
+  if (n === 1) return 'يوم';
+  if (n === 2) return 'يومين';
+  if (n <= 10) return n + ' أيام';
+  return n + ' يوم';
+}
+
+var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var WEEKDAYS = ['الأحد','الاتنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function dateLabel(ds){
+  if (!ds) return '';
+  var diff = Math.round((new Date(ds+'T00:00:00') - new Date(todayStr()+'T00:00:00')) / 86400000);
+  if (diff === 0) return 'النهاردة';
+  if (diff === 1) return 'بكرة';
+  if (diff === -1) return 'امبارح';
+  var x = new Date(ds+'T00:00:00');
+  return WEEKDAYS[x.getDay()] + ' ' + x.getDate() + ' ' + MONTHS[x.getMonth()];
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function todayStr(){ var x=new Date(); return d(0); }
+function nowStamp(){ var x=new Date(); return d(0)+' '+String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0'); }
+function isLate(t){ return t.status!=='done' && t.status!=='cancelled' && (t.due_date||'') < todayStr(); }
+function dueLabel(t){
+  var diff = null;
+  var a = new Date(t.due_date+'T00:00:00'), b = new Date(todayStr()+'T00:00:00');
+  diff = Math.round((a-b)/86400000);
+  var day = diff===0 ? 'النهاردة' : diff===1 ? 'بكرة' : diff===-1 ? 'امبارح' : (diff<0 ? 'متأخرة '+daysAr(Math.abs(diff)) : 'بعد '+daysAr(diff));
+  return day + (t.due_time ? ' · ' + t.due_time : '');
+}
+function userName(id){ var u = (state.data.team||[]).filter(function(x){return x.id===id;})[0]; return u ? u.name : '—'; }
+function clientName(id){ var c = (state.data.clients||[]).filter(function(x){return x.id===id;})[0]; return c ? c.name : ''; }
+function initials(n){ return (n||'').trim().charAt(0); }
+function canManage(){ return state.me && ROLE_RANK[state.me.role] >= 1; }
+function isExec(){ return state.me && state.me.role === 'exec'; }
+function statusPill(t){
+  if (t.status==='done') return '<span class="pill done">خلصت</span>';
+  if (isLate(t)) return '<span class="pill late">متأخرة</span>';
+  if (t.status==='in_progress') return '<span class="pill warn">شغال عليها</span>';
+  return '<span class="pill">جديدة</span>';
+}
+
+/* ---------------------- الشاشات ---------------------- */
+function renderLogin(err){
+  document.getElementById('app').innerHTML =
+  '<div class="login"><div class="card">' +
+    '<div class="logo">'+icon('chart',28)+'</div>' +
+    '<h1>متابعة فريق السيلز</h1>' +
+    '<div class="muted">فريق مستر محمود مجدي · مصر لتأمينات الحياة</div>' +
+    '<label for="code">الكود بتاعك</label>' +
+    '<input id="code" inputmode="text" autocapitalize="characters" placeholder="مثال: SL4001" autocomplete="off">' +
+    '<div style="height:12px"></div>' +
+    '<button class="btn" onclick="doLogin()">دخول</button>' +
+    (err ? '<div class="err">'+esc(err)+'</div>' : '') +
+    (DEMO ? demoLoginBox() : '<div class="muted" style="margin-top:14px;text-align:center">الكود من مستر محمود. لو مش معاك، كلّمه.</div>') +
+  '</div></div>';
+  var el = document.getElementById('code');
+  el.focus();
+  el.addEventListener('keydown', function(e){ if (e.key === 'Enter') doLogin(); });
+}
+function demoLoginBox(){
+  var codes = [
+    ['EX1001', 'المدير التنفيذي (محمود)'],
+    ['BR5001', 'مدير فرع سوهاج'],
+    ['MG2001', 'سيلز مانجر'],
+    ['TL3001', 'تيم ليدر'],
+    ['SL4001', 'سيلز']
+  ];
+  return '<div class="note" style="margin-top:14px">' +
+    '<b>ده ديمو ببيانات وهمية</b> — مش التطبيق الحقيقي، والتعديلات مش بتتحفظ.<br>دوس على أي دور تدخل بيه:' +
+    '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">' +
+    codes.map(function(c){
+      return '<button class="chip" onclick="quickLogin(\'' + c[0] + '\')">' + esc(c[1]) + '</button>';
+    }).join('') +
+    '</div>' +
+    '<div class="muted" style="margin-top:8px;font-size:12px">أو اكتب أي كود من دول فوق.</div>' +
+  '</div>';
+}
+function quickLogin(code){
+  var el = document.getElementById('code');
+  if (el){ el.value = code; return doLogin(); }
+  API.login(code).then(function(r){
+    if (!r.ok) return;
+    state.token = r.token; state.me = r.user; state.tab = 'home';
+    state.orgInit = false; state.open = {}; MAP.sel = null; MAP.needFit = true;
+    API.bootstrap(state.token).then(function(d){ state.data = d; render(); window.scrollTo(0, 0); });
+  });
+}
+function doLogin(){
+  var code = (document.getElementById('code').value||'').trim();
+  if (!code) return renderLogin('اكتب الكود الأول');
+  API.login(code).then(function(res){
+    if (!res || !res.ok){ renderLogin((res && res.error) || 'الكود غلط'); return; }
+    state.token = res.token; state.me = res.user;
+    try { localStorage.setItem('st_token', res.token); } catch(e){}
+    load();
+  }).catch(function(e){ renderLogin('مشكلة في الاتصال، جرّب تاني'); });
+}
+function load(){
+  return API.bootstrap(state.token).then(function(data){
+    state.data = data; state.me = data.user; render();
+  });
+}
+function logout(){
+  state.me = null; state.token = null; state.data = null;
+  try { localStorage.removeItem('st_token'); } catch(e){}
+  renderLogin();
+}
+
+function tabs(){
+  var t = [{id:'home', ic:'home', label:'الرئيسية'}, {id:'report', ic:'edit', label:'الريبورت'}, {id:'tasks', ic:'tasks', label:'المهام'}];
+  if (canManage()){
+    t.push({id:'team', ic:'users', label:'الفريق'});
+    t.push({id:'org', ic:'sitemap', label:'الهيكل'});
+  } else {
+    t.push({id:'appts', ic:'calendar', label:'المواعيد'});
+    t.push({id:'clients', ic:'handshake', label:'عملائي'});
+  }
+  return t;
+}
+function render(){
+  var me = state.me, data = state.data;
+  var unread = (data.notifications||[]).filter(function(n){ return !n.read; }).length;
+  var html = '';
+  html += '<header><div class="inner">' +
+      '<div><h1>متابعة فريق السيلز</h1><div class="sub">'+esc(ROLE_LABEL[me.role])+' · '+esc(me.name)+'</div></div>' +
+      '<div class="row" style="gap:8px">' +
+        '<div class="ava" onclick="readNotifs()" title="'+(unread?unread+' تنبيه جديد':'مفيش تنبيهات')+'">'+ icon(unread ? 'bell' : 'user', 20) + (unread ? '<span class="badge">'+unread+'</span>' : '') +'</div>' +
+      '</div>' +
+    '</div></header>';
+  html += '<div class="wrap">';
+  if (state.tab==='home') html += viewHome();
+  if (state.tab==='tasks') html += viewTasks();
+  if (state.tab==='appts') html += viewAppts();
+  if (state.tab==='team') html += viewTeam();
+  if (state.tab==='clients') html += viewClients();
+  if (state.tab==='org') html += viewOrg();
+  if (state.tab==='report') html += viewReport();
+  if (state.tab==='docs') html += viewDocs();
+  html += '</div>';
+  html += '<nav><div class="inner" style="grid-template-columns:repeat('+tabs().length+',1fr)">' + tabs().map(function(t){
+      return '<button class="'+(state.tab===t.id?'on':'')+'" onclick="go(\''+t.id+'\')"><span class="ic">'+icon(t.ic,21)+'</span>'+t.label+'</button>';
+    }).join('') + '</div></nav>';
+  html += '<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>';
+  document.getElementById('app').innerHTML = html;
+}
+function go(tab){ state.tab = tab; render(); window.scrollTo(0,0); }
+
+function kpis(list){
+  var late = list.filter(isLate).length;
+  var doneToday = list.filter(function(t){ return t.status==='done' && t.done_date === todayStr(); }).length;
+  var open = list.filter(function(t){ return t.status!=='done' && t.status!=='cancelled'; }).length;
+  var done = list.filter(function(t){ return t.status==='done'; }).length;
+  var rate = (done+late) ? Math.round(done*100/(done+late)) : 100;
+  return {late:late, open:open, done:done, doneToday:doneToday, rate:rate};
+}
+function kpiCards(k){
+  return '<div class="kpis">' +
+    '<div class="kpi p"><b>'+k.open+'</b><span>مهام مفتوحة</span></div>' +
+    '<div class="kpi bad"><b>'+k.late+'</b><span>متأخرة</span></div>' +
+    '<div class="kpi ok"><b>'+k.doneToday+'</b><span>خلصت النهاردة</span></div>' +
+    '<div class="kpi"><b>'+k.rate+'%</b><span>نسبة الالتزام</span></div>' +
+  '</div>';
+}
+
+function subtreeIds(rootId, nodes){
+  var out = [rootId], changed = true;
+  while (changed){
+    changed = false;
+    nodes.forEach(function(u){ if (out.indexOf(u.id) < 0 && out.indexOf(u.manager_id) >= 0){ out.push(u.id); changed = true; } });
+  }
+  return out;
+}
+function commitment(list){
+  var done = list.filter(function(t){ return t.status === 'done'; }).length;
+  var late = list.filter(isLate).length;
+  var open = list.filter(function(t){ return t.status !== 'done' && t.status !== 'cancelled'; }).length;
+  return { done: done, late: late, open: open, rate: (done + late) ? Math.round(done * 100 / (done + late)) : 100 };
+}
+function execBoard(){
+  var me = state.me, nodes = state.data.team || [], tasks = state.data.tasks || [];
+  var h = '<div class="h2"><span>مؤشرات الفريق</span><span class="pill gray">لحظي</span></div>';
+
+  // نسبة الالتزام لكل قطاع
+  var sectors = nodes.filter(function(n){ return n.manager_id === me.id; });
+  h += '<div class="card">';
+  if (!sectors.length){
+    h += '<div class="empty">مفيش قطاعات تحته لسه</div>';
+  } else {
+    sectors.forEach(function(s){
+      var ids = subtreeIds(s.id, nodes);
+      var list = tasks.filter(function(t){ return ids.indexOf(t.owner_id) >= 0; });
+      var k = commitment(list);
+      var people = nodes.filter(function(n){ return ids.indexOf(n.id) >= 0 && n.active !== 0 && n.role !== 'block'; }).length;
+      var empty = !list.length;
+      h += '<div class="sector">' +
+        '<div class="row"><div style="font-weight:800;font-size:14.5px">' + esc(s.name || s.title || s.id) + '</div>' +
+        (empty ? '<span class="pill gray">مفيش مهام</span>'
+               : '<span class="pill ' + (k.late ? 'late' : 'done') + '">' + k.rate + '% التزام</span>') + '</div>' +
+        '<div class="muted" style="font-size:12.5px">' + people + ' شخص · ' + list.length + ' مهمة · ' + k.late + ' متأخرة · ' + k.done + ' خلصت</div>' +
+        (empty ? '' : '<div class="bar"><i style="width:' + k.rate + '%' + (k.late ? ';background:linear-gradient(90deg,#D94A4A,#E88484)' : '') + '"></i></div>') +
+        '</div>';
+    });
+  }
+  h += '</div>';
+
+  // مين متأخر
+  var latePeople = nodes.filter(function(n){ return n.active !== 0 && n.role !== 'block'; }).map(function(n){
+    var mine = tasks.filter(function(t){ return t.owner_id === n.id; });
+    return { n: n, k: commitment(mine), late: mine.filter(isLate).length };
+  }).filter(function(x){ return x.late > 0; }).sort(function(a, b){ return b.late - a.late; }).slice(0, 5);
+
+  h += '<div class="h2"><span>مين متأخر</span><span class="pill ' + (latePeople.length ? 'late' : 'done') + '">' + latePeople.length + '</span></div>';
+  h += latePeople.length ? '<div class="card">' + latePeople.map(function(x){
+      return '<div class="member"><div class="m-ava">' + esc(initials(x.n.name)) + '</div>' +
+        '<div style="flex:1;min-width:0">' +
+          '<div class="row"><div style="font-weight:700;font-size:14px">' + esc(x.n.name) + '</div>' +
+          '<span class="pill late">' + x.late + ' متأخرة</span></div>' +
+          '<div class="muted" style="font-size:12.5px">' + esc(ROLE_LABEL[x.n.role]) + ' · نسبة الالتزام ' + x.k.rate + '%</div>' +
+          '<div class="bar"><i style="width:' + x.k.rate + '%;background:linear-gradient(90deg,#D94A4A,#E88484)"></i></div>' +
+        '</div></div>';
+    }).join('') + '</div>' : '<div class="empty">مفيش حد متأخر دلوقتي</div>';
+
+  // آخر التصعيدات
+  var escs = (state.data.escalations || []).slice().sort(function(a, b){ return (a.created_at || '') < (b.created_at || '') ? 1 : -1; }).slice(0, 5);
+  h += '<div class="h2"><span>آخر التصعيدات</span><span class="pill gray">' + escs.length + '</span></div>';
+  h += escs.length ? escs.map(function(e){
+      var task = tasks.filter(function(t){ return t.id === e.task_id; })[0];
+      return '<div class="esc"><div class="row start"><div style="font-weight:700;font-size:14px">' + esc(task ? task.title : e.task_id) + '</div>' +
+        '<span class="pill ' + (e.status === 'open' ? 'late' : 'done') + '">' + (e.status === 'open' ? 'مفتوح' : 'اتشاف') + '</span></div>' +
+        '<div class="muted">مستوى ' + e.level + ' · من ' + esc(userName(e.from_user_id)) + ' لـ ' + esc(userName(e.to_user_id)) + ' · ' + esc(dateLabel(String(e.created_at || '').slice(0, 10))) + '</div></div>';
+    }).join('') : '<div class="empty">مفيش تصعيدات</div>';
+
+  return h;
+}
+
+function viewHome(){
+  var me = state.me, data = state.data;
+  var mine = data.tasks.filter(function(t){ return t.owner_id===me.id; });
+  var k = kpis(canManage() ? data.tasks : mine);
+  var unread = (data.notifications||[]).filter(function(n){ return !n.read; });
+  var h = '';
+  h += '<div class="card" style="margin-top:16px"><div class="row"><div><div style="font-weight:800;font-size:17px">أهلاً '+esc(me.name.split(' ')[0])+'</div>' +
+       '<div class="muted">'+(isExec() ? 'عندك نظرة كاملة على كل الفريق' : canManage() ? 'عندك نظرة على فريقك' : 'دي مهامك ومواعيدك')+'</div></div>' +
+       '<span class="pill">'+esc(ROLE_LABEL[me.role])+'</span></div></div>';
+  if (unread.length){
+    h += '<div class="note" style="margin-top:10px"><b>عندك '+unread.length+' تنبيه</b><br>' +
+      unread.slice(0,2).map(function(n){ return '• '+esc(n.title)+' — '+esc(n.body); }).join('<br>') + '</div>';
+  }
+  h += '<div class="h2">'+(canManage() ? 'ملخص الفريق' : 'ملخصي')+'</div>' + kpiCards(k);
+  if (isExec()) h += execBoard();
+
+  var soon = (canManage() ? data.tasks : mine).filter(function(t){ return t.status!=='done' && t.status!=='cancelled'; })
+      .sort(function(a,b){ return (a.due_date+a.due_time) < (b.due_date+b.due_time) ? -1 : 1; }).slice(0,4);
+  h += '<div class="h2"><span>أقرب المهام</span><span class="muted" style="font-weight:600;font-size:12.5px" onclick="go(\'tasks\')">الكل ›</span></div>';
+  h += soon.length ? soon.map(taskCard).join('') : '<div class="empty">مفيش مهام مفتوحة</div>';
+
+  var todayAppts = data.appts.filter(function(a){ return a.date===todayStr(); });
+  h += '<div class="chips" style="padding-top:2px">' +
+      '<button class="chip" onclick="go(\'report\')">ريبورت النهاردة</button>' +
+      '<button class="chip" onclick="go(\'appts\')">المواعيد</button>' +
+      '<button class="chip" onclick="goDocs(null)">الوثائق</button>' +
+      (canManage() ? '<button class="chip" onclick="go(\'clients\')">العملاء</button>' : '') +
+    '</div>';
+  h += '<div class="h2"><span>مواعيد النهاردة</span><span class="muted" style="font-weight:600;font-size:12.5px" onclick="go(\'appts\')">الكل ›</span></div>';
+  h += todayAppts.length ? todayAppts.map(apptCard).join('') : '<div class="empty">مفيش مواعيد النهاردة</div>';
+
+  if (isExec()){
+    var openEsc = data.escalations.filter(function(e){ return e.status==='open'; });
+    h += '<div class="h2"><span>تصعيدات مفتوحة</span><span class="pill late">'+openEsc.length+'</span></div>';
+    h += openEsc.length ? openEsc.map(escCard).join('') : '<div class="empty">مفيش تصعيدات مفتوحة</div>';
+  }
+  return h;
+}
+
+function taskCard(t){
+  var late = isLate(t);
+  return '<div class="task'+(late?' late':'')+'">' +
+    '<div class="row start"><div class="t-title">'+esc(t.title)+'</div>'+statusPill(t)+'</div>' +
+    '<div class="muted" style="margin-top:4px">'+(clientName(t.client_id) ? ic('building')+esc(clientName(t.client_id))+' · ' : '')+ic('clock')+esc(dueLabel(t))+'</div>' +
+    (canManage() ? '<div class="muted" style="margin-top:2px">'+ic('user')+esc(userName(t.owner_id))+' · أولوية: '+esc(t.priority||'عادي')+'</div>' : '') +
+    '<div class="row" style="margin-top:10px">' +
+      '<button class="btn small gray" onclick="setStatus(\''+t.id+'\',\''+(t.status==='done'?'open':'done')+'\')">'+(t.status==='done'?'رجّعها مفتوحة':'خلصتها ✓')+'</button>' +
+      (t.status==='open' ? '<button class="btn small gray" onclick="setStatus(\''+t.id+'\',\'in_progress\')">بدأت فيها</button>' : '') +
+    '</div></div>';
+}
+function apptCard(a){
+  var st = APPT_LABEL[a.status] || a.status;
+  var cls = a.status==='done' ? 'done' : a.date < todayStr() && a.status==='booked' ? 'late' : '';
+  return '<div class="card" style="padding:12px;margin:10px 0">' +
+    '<div class="row start"><div class="t-title">'+esc(a.title)+'</div><span class="pill '+cls+'">'+esc(st)+'</span></div>' +
+    '<div class="muted">'+ic('calendar')+esc(dateLabel(a.date))+' · '+esc(a.time)+' · '+esc(a.type)+' · '+esc(a.place||'')+'</div>' +
+    (clientName(a.client_id) ? '<div class="muted">'+ic('building')+esc(clientName(a.client_id))+'</div>' : '') +
+    (canManage() ? '<div class="muted">'+ic('user')+esc(userName(a.owner_id))+'</div>' : '') +
+    ((canManage() || (state.me && a.owner_id === state.me.id)) ? '<div class="row" style="margin-top:10px;justify-content:flex-start"><button class="btn small gray" onclick="openApptForm(\''+a.id+'\')">تعديل</button></div>' : '') +
+  '</div>';
+}
+function escCard(e){
+  var task = (state.data.tasks||[]).filter(function(t){ return t.id===e.task_id; })[0];
+  return '<div class="esc"><div class="row start"><div style="font-weight:700;font-size:14.5px">'+esc(task ? task.title : e.task_id)+'</div>' +
+    '<span class="pill late">مستوى '+e.level+'</span></div>' +
+    '<div class="muted">'+esc(e.reason)+' · من '+esc(userName(e.from_user_id))+' لـ '+esc(userName(e.to_user_id))+'</div>' +
+    (canManage() ? '<div style="margin-top:8px"><button class="btn small gray" onclick="ackEsc(\''+e.id+'\')">تم الاطلاع</button></div>' : '') +
+  '</div>';
+}
+
+function viewTasks(){
+  var me = state.me, data = state.data;
+  var list = data.tasks.slice();
+  if (!canManage()) list = list.filter(function(t){ return t.owner_id===me.id; });
+  var f = state.filter;
+  if (f==='late') list = list.filter(isLate);
+  if (f==='today') list = list.filter(function(t){ return t.due_date===todayStr() && t.status!=='done'; });
+  if (f==='done') list = list.filter(function(t){ return t.status==='done'; });
+  list.sort(function(a,b){ return (a.due_date+a.due_time) < (b.due_date+b.due_time) ? -1 : 1; });
+  var h = '<div class="h2"><span>المهام</span><span class="pill">'+list.length+'</span></div>';
+  h += '<div class="chips">' + [['all','الكل'],['late','متأخرة'],['today','النهاردة'],['done','خلصت']].map(function(c){
+      return '<button class="chip '+(f===c[0]?'on':'')+'" onclick="setFilter(\''+c[0]+'\')">'+c[1]+'</button>';
+    }).join('') + '</div>';
+  h += list.length ? list.map(taskCard).join('') : '<div class="empty">مفيش مهام في الفلتر ده</div>';
+  if (canManage()) h += '<div style="height:10px"></div><button class="btn ghost" onclick="openTaskForm()">+ مهمة جديدة لفرد من الفريق</button>';
+  else h += '<div style="height:10px"></div><button class="btn ghost" onclick="openTaskForm()">+ مهمة لنفسي</button>';
+  return h;
+}
+function setFilter(f){ state.filter = f; render(); }
+
+function viewAppts(){
+  var me = state.me, data = state.data;
+  var list = data.appts.slice();
+  if (!canManage()) list = list.filter(function(a){ return a.owner_id===me.id; });
+  list.sort(function(a,b){ return (a.date+a.time) < (b.date+b.time) ? -1 : 1; });
+  var h = '<div class="h2"><span>المواعيد</span><span class="pill">'+list.length+'</span></div>';
+  h += list.length ? list.map(apptCard).join('') : '<div class="empty">مفيش مواعيد</div>';
+  h += '<div style="height:10px"></div><button class="btn ghost" onclick="openApptForm()">+ موعد جديد</button>';
+  return h;
+}
+
+function viewTeam(){
+  var data = state.data;
+  var team = (data.team||[]).filter(function(u){ return u.active!==0; });
+  var h = '<div class="h2"><span>'+(isExec()?'الفريق كله':'فريقي')+'</span><span class="pill">'+team.length+' أفراد</span></div>';
+  h += '<div class="card">';
+  team.forEach(function(u){
+    var mine = data.tasks.filter(function(t){ return t.owner_id===u.id; });
+    var k = kpis(mine);
+    var total = mine.length || 1;
+    var pct = Math.round((mine.filter(function(t){return t.status==='done';}).length/total)*100);
+    h += '<div class="member">' +
+      '<div class="m-ava">'+esc(initials(u.name))+'</div>' +
+      '<div style="flex:1;min-width:0">' +
+        '<div class="row"><div style="font-weight:700;font-size:14px">'+esc(u.name)+(u.id===state.me.id?' (أنا)':'')+'</div>' +
+        '<span class="muted" style="font-size:12px">'+esc(ROLE_LABEL[u.role])+'</span></div>' +
+        '<div class="muted" style="font-size:12.5px">'+mine.length+' مهمة · '+k.late+' متأخرة · '+k.done+' خلصت</div>' +
+        '<div class="bar"><i style="width:'+pct+'%"></i></div>' +
+      '</div>' +
+      (!mine.length ? '<span class="pill gray">—</span>' : k.late ? '<span class="pill late">'+k.late+' متأخرة</span>' : '<span class="pill done">تمام</span>') +
+    '</div>';
+  });
+  h += '</div>';
+  var openEsc = (data.escalations||[]).filter(function(e){ return e.status==='open'; });
+  h += '<div class="h2"><span>التصعيدات</span><span class="pill late">'+openEsc.length+'</span></div>';
+  h += openEsc.length ? openEsc.map(escCard).join('') : '<div class="empty">مفيش تصعيدات مفتوحة</div>';
+  return h;
+}
+
+function viewClients(){
+  var me = state.me;
+  var list = (state.data.clients||[]).filter(function(c){ return canManage() || c.owner_id===me.id; });
+  var h = '<div class="h2"><span>العملاء</span><span class="pill">'+list.length+'</span></div>';
+  h += list.length ? list.map(function(c){
+    return '<div class="card" style="padding:12px;margin:10px 0"><div class="row start">' +
+      '<div class="t-title">'+esc(c.name)+'</div><span class="pill gray">'+esc(c.stage)+'</span></div>' +
+      '<div class="muted">'+esc(c.product||'')+' · '+esc(c.phone||'')+'</div>' +
+      (c.company && c.company !== '—' ? '<div class="muted">'+ic('building')+esc(c.company)+'</div>' : '') +
+      (canManage() ? '<div class="muted">'+ic('user')+esc(userName(c.owner_id))+'</div>' : '') +
+      '<div class="row" style="margin-top:10px;justify-content:flex-start;gap:6px;flex-wrap:wrap">' +
+        '<button class="btn small gray" onclick="openClientForm(\''+c.id+'\')">تعديل</button>' +
+        '<button class="btn small gray" onclick="goDocs(\''+c.id+'\')">' + ic('folder') + 'الوثائق (' + (state.data.docs||[]).filter(function(x){return x.client_id===c.id;}).length + ')</button>' +
+      '</div>' +
+    '</div>';
+  }).join('') : '<div class="empty">مفيش عملاء</div>';
+  h += '<div style="height:10px"></div><button class="btn ghost" onclick="openClientForm()">+ عميل جديد</button>';
+  return h;
+}
+
+
+/* ---------------------- الريبورت اليومي ---------------------- */
+function reportCard(r, showName){
+  var u = (state.data.team||[]).filter(function(x){ return x.id === r.user_id; })[0] || {};
+  return '<div class="card" style="padding:12px;margin:10px 0">' +
+    '<div class="row start"><div style="font-weight:800;font-size:14.5px">' +
+      (showName ? esc(u.name || r.user_id) + ' · ' + esc(ROLE_LABEL[u.role] || '') : esc(dateLabel(r.date))) +
+    '</div><span class="pill gray">' + esc(dateLabel(r.date)) + '</span></div>' +
+    (r.met ? '<div class="muted">' + ic('user') + 'قابل: ' + esc(r.met) + '</div>' : '') +
+    (r.work ? '<div style="font-size:14px;margin-top:4px">' + esc(r.work) + '</div>' : '') +
+    (r.notes ? '<div class="muted" style="margin-top:4px">' + esc(r.notes) + '</div>' : '') +
+    '</div>';
+}
+function setRepDate(v){ state.repFilter = state.repFilter || {}; state.repFilter.date = v; render(); }
+function setRepUser(v){ state.repFilter = state.repFilter || {}; state.repFilter.user = v; render(); }
+function viewReport(){
+  var me = state.me, today = todayStr();
+  var all = (state.data.reports || []).slice();
+  var mine = all.filter(function(r){ return r.user_id === me.id; })
+    .sort(function(a,b){ return a.date < b.date ? 1 : -1; });
+  var todayRep = mine.filter(function(r){ return r.date === today; })[0];
+
+  var h = '<div class="h2"><span>ريبورت اليوم</span><span class="pill">' + esc(dateLabel(today)) + '</span></div>';
+  h += '<div class="note" style="font-size:12.5px">اكتب قابلت مين وعملت إيه النهاردة. ريبورت واحد في اليوم، وتقدر تعدّله في نفس اليوم.</div>';
+  h += '<div class="card" style="margin-top:10px">' +
+    '<label>قابلت مين النهاردة؟</label>' +
+    '<input id="r_met" value="' + esc(todayRep ? todayRep.met : '') + '" placeholder="اسم العميل أو الشركة">' +
+    '<label>عملت إيه؟</label>' +
+    '<textarea id="r_work" rows="3" placeholder="زيارة، مكالمة، عرض سعر، ورق خلصته...">' + esc(todayRep ? todayRep.work : '') + '</textarea>' +
+    '<label>ملاحظات</label>' +
+    '<textarea id="r_notes" rows="2" placeholder="اختياري">' + esc(todayRep ? todayRep.notes : '') + '</textarea>' +
+    (todayRep ? '<div class="muted" style="margin-top:8px">آخر تعديل ' + esc(String(todayRep.updated_at || '').slice(11, 16)) + '</div>' : '') +
+    '<div style="height:12px"></div>' +
+    '<button class="btn" onclick="submitReport()">' + (todayRep ? 'حدّث ريبورت النهاردة' : 'حفظ ريبورت النهاردة') + '</button>' +
+    '</div>';
+
+  if (canManage()){
+    var f = state.repFilter || {};
+    var people = (state.data.team || []).filter(function(u){ return u.active !== 0; });
+    var list = all.filter(function(r){ return r.user_id !== me.id; });
+    if (f.date) list = list.filter(function(r){ return r.date === f.date; });
+    if (f.user) list = list.filter(function(r){ return r.user_id === f.user; });
+    list.sort(function(a,b){ return (a.date + a.created_at) < (b.date + b.created_at) ? 1 : -1; });
+
+    h += '<div class="h2"><span>ريبورتات فريقي</span><span class="pill">' + list.length + '</span></div>';
+    h += '<div class="chips">' +
+      [['', 'الكل'], [today, 'النهاردة'], [d(-1), 'امبارح']].map(function(c){
+        return '<button class="chip ' + ((f.date || '') === c[0] ? 'on' : '') + '" onclick="setRepDate(\'' + c[0] + '\')">' + c[1] + '</button>';
+      }).join('') + '</div>';
+    h += '<div class="grid2" style="margin-top:8px"><div><label>يوم معيّن</label>' +
+      '<input type="date" value="' + esc(f.date || '') + '" onchange="setRepDate(this.value)"></div>' +
+      '<div><label>شخص</label><select onchange="setRepUser(this.value)">' +
+        '<option value="">الكل</option>' +
+        people.map(function(u){ return '<option value="' + u.id + '"' + (f.user === u.id ? ' selected' : '') + '>' + esc(u.name) + '</option>'; }).join('') +
+      '</select></div></div>';
+    h += list.length ? list.map(function(r){ return reportCard(r, true); }).join('') : '<div class="empty">مفيش ريبورتات في الفلتر ده</div>';
+  } else {
+    h += '<div class="h2"><span>ريبورتاتي</span><span class="pill">' + mine.length + '</span></div>';
+    h += mine.length ? mine.slice(0, 14).map(function(r){ return reportCard(r, false); }).join('') : '<div class="empty">لسه مفيش ريبورتات</div>';
+  }
+  return h;
+}
+function submitReport(){
+  var r = {
+    date: todayStr(),
+    met: (document.getElementById('r_met').value || '').trim(),
+    work: (document.getElementById('r_work').value || '').trim(),
+    notes: (document.getElementById('r_notes').value || '').trim()
+  };
+  if (!r.met && !r.work) return modalErr({ message: 'اكتب قابلت مين وعملت إيه' });
+  API.saveReport(state.token, r).then(function(data){ state.data = data; render(); window.scrollTo(0, 0); }).catch(modalErr);
+}
+
+/* ---------------------- الوثائق ---------------------- */
+var DOC_IMG = { app: null, card: null };
+function docStatusPill(st){
+  if (st === 'سارية') return '<span class="pill done">سارية</span>';
+  if (st === 'منتهية') return '<span class="pill late">منتهية</span>';
+  return '<span class="pill warn">' + esc(st || '—') + '</span>';
+}
+function goDocs(clientId){
+  state.docClient = clientId || null;
+  state.tab = 'docs';
+  render();
+  window.scrollTo(0, 0);
+}
+function docCard(d){
+  var canEdit = canManage() || (state.me && d.owner_id === state.me.id);
+  return '<div class="card" style="padding:12px;margin:10px 0">' +
+    '<div class="row start"><div class="t-title">' + esc(d.type || 'وثيقة') + '</div>' + docStatusPill(d.status) + '</div>' +
+    '<div class="muted">' + esc(clientName(d.client_id) || '—') + ' · رقم ' + esc(d.number || '—') + '</div>' +
+    '<div class="muted">القيمة: ' + esc(d.value || '—') + ' · ' + esc(dateLabel(d.date)) + '</div>' +
+    (canManage() ? '<div class="muted">' + ic('user') + esc(userName(d.owner_id)) + '</div>' : '') +
+    (d.notes ? '<div class="muted">' + esc(d.notes) + '</div>' : '') +
+    '<div class="row" style="margin-top:10px;justify-content:flex-start;flex-wrap:wrap;gap:6px">' +
+      (d.app_file_id ? '<button class="btn small gray" onclick="showDocImage(\'' + d.id + '\',\'app\')">' + ic('camera') + 'صورة الأبلكشن</button>' : '') +
+      (d.card_file_id ? '<button class="btn small gray" onclick="showDocImage(\'' + d.id + '\',\'card\')">' + ic('camera') + 'بطاقة العميل</button>' : '') +
+      (canEdit ? '<button class="btn small gray" onclick="openDocForm(\'' + d.id + '\')">تعديل</button>' : '') +
+    '</div></div>';
+}
+function viewDocs(){
+  var list = (state.data.docs || []).slice();
+  var client = state.docClient ? (state.data.clients || []).filter(function(c){ return c.id === state.docClient; })[0] : null;
+  if (client) list = list.filter(function(d){ return d.client_id === client.id; });
+  list.sort(function(a,b){ return (a.created_at || '') < (b.created_at || '') ? 1 : -1; });
+
+  var h = '<div class="h2"><span>' + (client ? 'وثائق: ' + esc(client.name) : 'الوثائق') + '</span><span class="pill">' + list.length + '</span></div>';
+  if (client) h += '<button class="btn small gray" style="margin-bottom:6px" onclick="goDocs(null)">كل الوثائق ›</button>';
+  h += '<div class="note" style="font-size:12.5px">كل وثيقة أو بوليصة بتتسجل على العميل، وممكن ترفع معاها صورة الأبلكشن وصورة بطاقة العميل.</div>';
+  h += list.length ? list.map(docCard).join('') : '<div class="empty">مفيش وثائق' + (client ? ' للعميل ده' : '') + '</div>';
+  h += '<div style="height:10px"></div><button class="btn ghost" onclick="openDocForm()">+ وثيقة جديدة</button>';
+  return h;
+}
+function pickImage(input, slot){
+  var f = input.files && input.files[0];
+  if (!f) return;
+  var fr = new FileReader();
+  fr.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var max = 1100, sc = Math.min(1, max / Math.max(img.width, img.height));
+      var c = document.createElement('canvas');
+      c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      var url = c.toDataURL('image/jpeg', 0.8);
+      DOC_IMG[slot] = { name: f.name, mime: 'image/jpeg', data: url.split(',')[1], preview: url };
+      var box = document.getElementById('prev_' + slot);
+      if (box) box.innerHTML = '<img src="' + url + '" style="width:100%;border-radius:10px;margin-top:6px">';
+    };
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(f);
+}
+function openDocForm(id){
+  var d = id ? ((state.data.docs || []).filter(function(x){ return x.id === id; })[0] || {}) : { status:'جديدة', date: todayStr() };
+  DOC_IMG = { app: null, card: null };
+  var clients = (state.data.clients || []).slice();
+  var canEdit = canManage() || (state.me && d.owner_id === state.me.id);
+  var h = '<div class="row"><div style="font-weight:800;font-size:17px">' + (id ? 'تعديل الوثيقة' : 'وثيقة جديدة') + '</div>' +
+      '<button class="btn small gray" onclick="closeModal()">إغلاق</button></div>' +
+    '<label>العميل</label><select id="f_d_client">' + clients.map(function(c){
+      return '<option value="' + c.id + '"' + ((d.client_id === c.id || state.docClient === c.id) ? ' selected' : '') + '>' + esc(c.name) + '</option>';
+    }).join('') + '</select>' +
+    '<div class="grid2"><div><label>نوع الوثيقة</label><input id="f_d_type" value="' + esc(d.type || '') + '" placeholder="تأمين جماعي / طبي"></div>' +
+    '<div><label>رقم الوثيقة</label><input id="f_d_number" value="' + esc(d.number || '') + '"></div></div>' +
+    '<div class="grid2"><div><label>القيمة</label><input id="f_d_value" value="' + esc(d.value || '') + '" inputmode="numeric"></div>' +
+    '<div><label>التاريخ</label><input id="f_d_date" type="date" value="' + esc(d.date || todayStr()) + '"></div></div>' +
+    '<label>الحالة</label><select id="f_d_status">' + ['جديدة','سارية','تحت المراجعة','عرض','منتهية'].map(function(t){
+      return '<option' + (d.status === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' +
+    '<label>ملاحظات</label><textarea id="f_d_notes" rows="2">' + esc(d.notes || '') + '</textarea>' +
+    '<label>صورة الأبلكشن</label>' +
+    '<input type="file" accept="image/*" onchange="pickImage(this,\'app\')">' +
+    '<div id="prev_app">' + (d.app_file_id ? '<div class="muted">فيه صورة محفوظة — لو رفعت صورة جديدة هتحل مكانها</div>' : '') + '</div>' +
+    '<label>صورة بطاقة العميل</label>' +
+    '<input type="file" accept="image/*" onchange="pickImage(this,\'card\')">' +
+    '<div id="prev_card">' + (d.card_file_id ? '<div class="muted">فيه صورة محفوظة — لو رفعت صورة جديدة هتحل مكانها</div>' : '') + '</div>' +
+    '<div class="note" style="margin-top:12px">الصور بتتخزن على درايف في مجلد التطبيق، ومابتتشاركش مع أي حد. اللي يشوفها هو صاحب الوثيقة واللي فوقه في نفس الفرع بس.</div>' +
+    '<div style="height:12px"></div><button class="btn" onclick="submitDoc(\'' + (id || '') + '\')">حفظ الوثيقة</button>';
+  modalOpen(h);
+}
+function submitDoc(id){
+  var doc = {
+    id: id || '',
+    client_id: document.getElementById('f_d_client').value,
+    type: (document.getElementById('f_d_type').value || '').trim(),
+    number: (document.getElementById('f_d_number').value || '').trim(),
+    value: (document.getElementById('f_d_value').value || '').trim(),
+    date: document.getElementById('f_d_date').value,
+    status: document.getElementById('f_d_status').value,
+    notes: document.getElementById('f_d_notes').value
+  };
+  if (!doc.client_id) return modalErr({ message: 'اختار العميل الأول' });
+  if (!doc.type && !doc.number) return modalErr({ message: 'اكتب نوع الوثيقة ورقمها' });
+  if (DOC_IMG.app) doc.app_img = DOC_IMG.app;
+  if (DOC_IMG.card) doc.card_img = DOC_IMG.card;
+  API.saveDoc(state.token, doc).then(function(data){
+    state.data = data; closeModal(); render();
+  }).catch(modalErr);
+}
+function imgModal(src){
+  modalOpen('<div class="row"><div style="font-weight:800;font-size:16px">الصورة</div>' +
+    '<button class="btn small gray" onclick="closeModal()">إغلاق</button></div>' +
+    '<img src="' + src + '" style="width:100%;border-radius:12px;margin-top:10px">');
+}
+function showDocImage(docId, slot){
+  var d = (state.data.docs || []).filter(function(x){ return x.id === docId; })[0];
+  if (!d) return modalErr({ message: 'الوثيقة مش موجودة' });
+  var v = slot === 'card' ? d.card_file_id : d.app_file_id;
+  if (!v) return modalErr({ message: 'مفيش صورة مرفوعة على الوثيقة دي' });
+  if (String(v).indexOf('data:') === 0) return imgModal(v);
+  modalOpen('<div class="row"><div style="font-weight:800;font-size:16px">الصورة</div>' +
+    '<button class="btn small gray" onclick="closeModal()">إغلاق</button></div><div class="empty">بتحمّل الصورة…</div>');
+  API.getDocImage(state.token, docId, slot).then(function(r){
+    imgModal(r.data_url ? r.data_url : ('data:' + r.mime + ';base64,' + r.data));
+  }).catch(modalErr);
+}
+
+/* ---------------------- الهيكل التنظيمي (مايند ماب) ---------------------- */
+var MAP = { zoom:1, tx:0, ty:0, sel:null, moved:false, needFit:true, tapMode:false, fitSel:null, focusId:null, pos:{}, w:0, h:0, nodes:[] };
+var NW = 96, NH = 46, GAPX = 8, GAPY = 48;
+
+function treeIndex(nodes){
+  var map = {};
+  nodes.forEach(function(n){ (map[n.manager_id] = map[n.manager_id] || []).push(n); });
+  Object.keys(map).forEach(function(k){
+    map[k].sort(function(a,b){ return (a.sort_order||0) - (b.sort_order||0); });
+  });
+  return map;
+}
+function countAll(id, map, memo){
+  if (memo[id] !== undefined) return memo[id];
+  var kids = map[id] || [], n = kids.length;
+  kids.forEach(function(k){ n += countAll(k.id, map, memo); });
+  memo[id] = n;
+  return n;
+}
+function mapLayout(roots, map, open){
+  var pos = {}, links = [], cursor = 0, maxDepth = 0;
+  function walk(n, depth){
+    if (depth > maxDepth) maxDepth = depth;
+    var allKids = map[n.id] || [];
+    var kids = open[n.id] ? allKids : [];
+    var x;
+    if (!kids.length){
+      x = cursor; cursor += NW + GAPX;
+    } else {
+      var xs = kids.map(function(k){ return walk(k, depth + 1); });
+      x = (xs[0] + xs[xs.length - 1]) / 2;
+    }
+    pos[n.id] = { x:x, y:depth * (NH + GAPY), kids:allKids.length, open:!!open[n.id] };
+    kids.forEach(function(k){ links.push([n.id, k.id]); });
+    return x;
+  }
+  roots.forEach(function(r){ walk(r, 0); });
+  var w = cursor - GAPX;
+  Object.keys(pos).forEach(function(id){ pos[id].X = w - pos[id].x - NW; });
+  return { pos:pos, links:links, w:Math.max(w, NW), h:maxDepth * (NH + GAPY) + NH };
+}
+function shortLabel(s, n){ s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+function viewOrg(){
+  var nodes = state.data.team || [];
+  var map = treeIndex(nodes);
+  var byId = {}; nodes.forEach(function(n){ byId[n.id] = n; });
+  var ids = {}; nodes.forEach(function(n){ ids[n.id] = true; });
+  var roots = nodes.filter(function(n){ return !n.manager_id || !ids[n.manager_id]; });
+
+  if (!state.orgInit){
+    state.orgInit = true; state.open = {};
+    MAP.needFit = true;
+  }
+  if (params.get('expand') === 'all'){ nodes.forEach(function(n){ state.open[n.id] = true; }); }
+
+  var L = mapLayout(roots, map, state.open);
+  MAP.pos = L.pos; MAP.w = L.w; MAP.h = L.h;
+
+  if (MAP.tapMode){
+    MAP.tapMode = false;
+    MAP.fitSel = MAP.sel;
+  }
+
+  var memo = {};
+  var links = L.links.map(function(pair){
+    var a = L.pos[pair[0]], b = L.pos[pair[1]];
+    if (!a || !b) return '';
+    var x1 = a.X + NW / 2, y1 = a.y + NH, x2 = b.X + NW / 2, y2 = b.y, my = y1 + (y2 - y1) / 2;
+    return '<path class="nlink" d="M' + x1 + ' ' + y1 + ' C' + x1 + ' ' + my + ' ' + x2 + ' ' + my + ' ' + x2 + ' ' + y2 + '" marker-end="url(#arw)"/>';
+  }).join('');
+
+  var boxes = nodes.filter(function(n){ return L.pos[n.id]; }).map(function(n){
+    var p = L.pos[n.id];
+    var isBlock = n.role === 'block';
+    var isRoot = n.role === 'exec';
+    var below = countAll(n.id, map, memo);
+    var label = n.name || n.title || 'بلوك فاضي';
+    var sub;
+    if (p.kids) sub = p.open ? (p.kids === 1 ? 'فرع واحد مفتوح' : p.kids + ' فروع مفتوحة') : (below + ' تحته');
+    else sub = isBlock ? 'ضيف اسم' : (n.title || ROLE_LABEL[n.role] || '');
+    var cls = 'nrect ' + (isRoot ? 'root' : isBlock ? 'block' : 'person') + (MAP.sel === n.id ? ' sel' : '');
+    return '<g class="mnode" transform="translate(' + p.X + ',' + p.y + ')" onclick="mapTap(\'' + n.id + '\')">' +
+      '<rect class="' + cls + '" width="' + NW + '" height="' + NH + '" rx="12"/>' +
+      (p.kids ? '<circle class="nbadge" cx="' + (NW / 2) + '" cy="' + NH + '" r="7.5"/>' +
+        '<text class="nchev" x="' + (NW / 2) + '" y="' + (NH + 3.6) + '" text-anchor="middle" font-size="10.5" font-weight="800">' + (p.open ? '−' : '+') + '</text>' : '') +
+      '<text class="ntxt' + (isRoot ? ' root' : '') + '" x="' + (NW - 9) + '" y="20" text-anchor="start">' + esc(shortLabel(label, 12)) + '</text>' +
+      '<text class="nsub' + (isRoot ? ' root' : '') + '" x="' + (NW - 9) + '" y="34" text-anchor="start">' + esc(shortLabel(sub, 16)) + '</text>' +
+      '</g>';
+  }).join('');
+
+  var svg = '<svg id="mapsvg">' +
+    '<defs><linearGradient id="rootGrad" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#6C3AA6"/><stop offset="1" stop-color="#8E5BC8"/></linearGradient>' +
+      '<marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">' +
+      '<path d="M0 0 L10 5 L0 10 z" fill="#C9B6E6"/></marker></defs>' +
+    '<g id="world">' + links + boxes + '</g></svg>';
+
+  var h = '<div class="h2"><span>الهيكل التنظيمي</span><span class="pill">' + nodes.length + ' بلوك</span></div>';
+  h += '<div class="note" style="margin-top:6px;font-size:12.5px">دوس على أي بلوك يفتح اللي تحته، واسحب الشاشة تتنقل. البلوك المنقّط لسه من غير شخص.</div>';
+  h += '<div class="maptools">' +
+    '<button class="btn small" onclick="mapZoom(1.25)">تكبير</button>' +
+    '<button class="btn small" onclick="mapZoom(0.8)">تصغير</button>' +
+    '<button class="btn small" onclick="mapFitAll()">ملاءمة</button>' +
+    '<button class="btn small" onclick="orgCollapseAll()">اقفل الكل</button></div>';
+  var mapH = Math.max(270, Math.min(640, Math.round(L.h * 0.85 + 120)));
+  h += '<div class="mapwrap" id="mapwrap" style="height:' + mapH + 'px">' + svg +
+    '<div class="mhint">اسحب للتنقل · دوس على العقدة تفتح فروعها</div></div>';
+  h += mapBar();
+  setTimeout(mapPostRender, 0);
+  return h;
+}
+
+function mapBar(){
+  if (!MAP.sel) return '';
+  var n = (state.data.team || []).filter(function(x){ return x.id === MAP.sel; })[0];
+  if (!n) return '';
+  var canAdd = ROLE_RANK[n.role] >= 1;
+  var label = n.name || n.title || 'بلوك فاضي';
+  return '<div class="mapbar on"><div class="in">' +
+    '<div class="nm">' + esc(label) + '</div>' +
+    '<button class="btn small" onclick="mapClose()">×</button>' +
+    '</div><div class="in2">' +
+    (canAdd ? '<button class="btn small" onclick="openBlockForm(\'' + n.id + '\')">+ بلوك</button>' : '') +
+    (canAdd ? '<button class="btn small" onclick="openBlockForm(\'' + n.id + '\',true)">تسمية</button>' : '') +
+    (canAdd ? '<button class="btn small" onclick="openMoveForm(\'' + n.id + '\')">نقل تحت…</button>' : '') +
+    (n.role !== 'exec' ? '<button class="btn small red" onclick="askDeleteBlock(\'' + n.id + '\')">حذف</button>' : '') +
+    '</div></div>';
+}
+function mapClose(){ MAP.sel = null; render(); }
+function mapTap(id){
+  if (MAP.moved) return;
+  MAP.sel = id;
+  var hasKids = !!(treeIndex(state.data.team || [])[id] || []).length;
+  if (hasKids) state.open[id] = !state.open[id];
+  MAP.tapMode = true;
+  render();
+}
+function orgExpandLevel(){
+  var nodes = state.data.team || [];
+  var map = treeIndex(nodes);
+  var ids = {}; nodes.forEach(function(n){ ids[n.id] = true; });
+  var queue = nodes.filter(function(n){ return !n.manager_id || !ids[n.manager_id]; });
+  var visible = [];
+  while (queue.length){
+    var n = queue.shift();
+    visible.push(n);
+    if (state.open[n.id]) (map[n.id] || []).forEach(function(c){ queue.push(c); });
+  }
+  visible.forEach(function(n){ if ((map[n.id] || []).length) state.open[n.id] = true; });
+  MAP.needFit = false; MAP.sel = null; render();
+}
+function orgExpandAll(){
+  (state.data.team || []).forEach(function(n){ state.open[n.id] = true; });
+  MAP.needFit = true; MAP.sel = null; render();
+}
+function orgCollapseAll(){
+  var nodes = state.data.team || [];
+  var ids = {}; nodes.forEach(function(n){ ids[n.id] = true; });
+  nodes.forEach(function(n){ state.open[n.id] = false; });
+  MAP.needFit = true; MAP.sel = null; render();
+}
+function mapFitAll(){ MAP.needFit = true; render(); }
+
+function mapApply(){
+  var g = document.getElementById('world');
+  if (g) g.setAttribute('transform', 'translate(' + MAP.tx + ',' + MAP.ty + ') scale(' + MAP.zoom + ')');
+}
+function mapFit(){
+  var wrap = document.getElementById('mapwrap');
+  if (!wrap || !MAP.w) return;
+  var cw = wrap.clientWidth, ch = wrap.clientHeight;
+  var z = Math.min((cw - 16) / MAP.w, (ch - 26) / MAP.h);
+  z = Math.max(0.15, Math.min(z, 1.35));
+  MAP.zoom = z;
+  MAP.tx = (cw - MAP.w * z) / 2;
+  MAP.ty = 12;
+  mapApply();
+}
+function mapFitSubtree(id){
+  var wrap = document.getElementById('mapwrap');
+  if (!wrap) return;
+  var nodes = state.data.team || [];
+  var map = treeIndex(nodes);
+  var ids = [id], k = 0;
+  while (k < ids.length){ (map[ids[k]] || []).forEach(function(c){ ids.push(c.id); }); k++; }
+  // خلّي الأب باين فوق عشان السهم اللي جاي من فوق يبان
+  var self = null;
+  nodes.forEach(function(n){ if (n.id === id) self = n; });
+  if (self && self.manager_id && self.manager_id !== id) ids.push(self.manager_id);
+  var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  ids.forEach(function(i){
+    var p = MAP.pos[i]; if (!p) return;
+    minX = Math.min(minX, p.X); maxX = Math.max(maxX, p.X + NW);
+    minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y + NH);
+  });
+  if (minX === Infinity) return;
+  var w = Math.max(maxX - minX, NW), h = Math.max(maxY - minY, NH);
+  var cw = wrap.clientWidth, ch = wrap.clientHeight;
+  var z = Math.min((cw - 26) / w, (ch - 40) / h, 1.2);
+  z = Math.max(0.62, Math.min(z, 1.2));
+  MAP.zoom = z;
+  MAP.tx = (cw - w * z) / 2 - minX * z;
+  MAP.ty = 20 - minY * z;
+  mapApply();
+}
+function mapZoom(f){
+  var wrap = document.getElementById('mapwrap');
+  if (!wrap) return;
+  var cw = wrap.clientWidth, ch = wrap.clientHeight;
+  var z2 = Math.max(0.4, Math.min(1.8, MAP.zoom * f));
+  var k = z2 / MAP.zoom;
+  MAP.tx = cw / 2 - (cw / 2 - MAP.tx) * k;
+  MAP.ty = ch / 2 - (ch / 2 - MAP.ty) * k;
+  MAP.zoom = z2;
+  mapApply();
+}
+function mapFocus(id){
+  var wrap = document.getElementById('mapwrap'), p = MAP.pos[id];
+  if (!wrap || !p) return;
+  var cw = wrap.clientWidth, ch = wrap.clientHeight;
+  var sx = (p.X + NW / 2) * MAP.zoom + MAP.tx;
+  var sy = p.y * MAP.zoom + MAP.ty;
+  if (sx < 50 || sx > cw - 50) MAP.tx = cw / 2 - (p.X + NW / 2) * MAP.zoom;
+  if (sy < 12 || sy > ch - 120) MAP.ty = 40 - p.y * MAP.zoom;
+  mapApply();
+}
+function mapPostRender(){
+  var wrap = document.getElementById('mapwrap');
+  var svg = document.getElementById('mapsvg');
+  if (!wrap || !svg) return;
+  if (MAP.fitSel){ var fid = MAP.fitSel; MAP.fitSel = null; mapFitSubtree(fid); }
+  else if (MAP.needFit){ MAP.needFit = false; mapFit(); }
+  else { mapApply(); }
+  if (MAP.focusId){ var f = MAP.focusId; MAP.focusId = null; mapFocus(f); }
+
+  var pts = {}, drag = null, pinch = null;
+  svg.addEventListener('pointerdown', function(e){
+    pts[e.pointerId] = { x:e.clientX, y:e.clientY };
+    MAP.moved = false;
+    var keys = Object.keys(pts);
+    if (keys.length === 1) drag = { x:e.clientX, y:e.clientY };
+    if (keys.length === 2){
+      var a = pts[keys[0]], b = pts[keys[1]];
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: MAP.zoom };
+      drag = null;
+    }
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  svg.addEventListener('pointermove', function(e){
+    if (!pts[e.pointerId]) return;
+    pts[e.pointerId] = { x:e.clientX, y:e.clientY };
+    var keys = Object.keys(pts);
+    if (keys.length === 1 && drag){
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) MAP.moved = true;
+      MAP.tx += dx; MAP.ty += dy;
+      drag = { x:e.clientX, y:e.clientY };
+      mapApply();
+    } else if (keys.length === 2 && pinch){
+      var a = pts[keys[0]], b = pts[keys[1]];
+      var d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinch.d > 0){
+        var target = Math.max(0.4, Math.min(1.8, pinch.z * (d / pinch.d)));
+        var k = target / MAP.zoom;
+        var box = wrap.getBoundingClientRect();
+        var mx = (a.x + b.x) / 2 - box.left, my = (a.y + b.y) / 2 - box.top;
+        MAP.tx = mx - (mx - MAP.tx) * k;
+        MAP.ty = my - (my - MAP.ty) * k;
+        MAP.zoom = target;
+        MAP.moved = true;
+        mapApply();
+      }
+    }
+  });
+  function up(e){ delete pts[e.pointerId]; if (!Object.keys(pts).length){ drag = null; pinch = null; } }
+  svg.addEventListener('pointerup', up);
+  svg.addEventListener('pointercancel', up);
+  svg.addEventListener('wheel', function(e){ e.preventDefault(); mapZoom(e.deltaY < 0 ? 1.1 : 0.9); }, { passive:false });
+}
+
+function openBlockForm(parentId, isEdit){
+  var node = (state.data.team||[]).filter(function(n){ return n.id === parentId; })[0] || {};
+  var title = isEdit ? 'تسمية البلوك' : 'بلوك جديد تحت: ' + (node.name || node.title || 'بلوك فاضي');
+  var s = '<div class="row"><div style="font-weight:800;font-size:17px">'+esc(title)+'</div>' +
+      '<button class="btn small gray" onclick="closeModal()">إغلاق</button></div>' +
+    '<label>الاسم (سيبه فاضي لو البلوك لسه من غير شخص)</label>' +
+    '<input id="b_name" value="'+esc(isEdit ? (node.name||'') : '')+'" placeholder="مثال: محمد عبد الله">' +
+    '<label>المسمى / اسم البلوك</label>' +
+    '<input id="b_title" value="'+esc(isEdit ? (node.title||'') : '')+'" placeholder="مثال: قطاع 6 أو تيم ليدر">' +
+    '<div class="note" style="margin-top:12px">'+(isEdit ? 'التعديل بيغيّر الاسم بس. الكود والصلاحيات في تاب Users.' : 'البلوك الجديد بيتضاف تحت البلوك ده، ومن غير كود دخول لحد ما تحط شخص حقيقي.')+'</div>' +
+    '<div style="height:12px"></div>' +
+    '<button class="btn" onclick="submitBlock(\''+parentId+'\','+(isEdit?'true':'false')+')">حفظ</button>';
+  document.getElementById('sheet').innerHTML = s;
+  document.getElementById('modal').classList.add('on');
+}
+function submitBlock(id, isEdit){
+  var payload = {
+    name:(document.getElementById('b_name').value||'').trim(),
+    title:(document.getElementById('b_title').value||'').trim()
+  };
+  var p = isEdit ? API.renameBlock(state.token, id, payload) : API.addBlock(state.token, id, payload);
+  p.then(function(data){
+    state.data = data;
+    if (!isEdit) state.open[id] = true;
+    MAP.fitSel = id;
+    closeModal(); render();
+  });
+}
+
+function modalOpen(html){
+  document.getElementById('sheet').innerHTML = html;
+  document.getElementById('modal').classList.add('on');
+}
+function modalErr(e){
+  var box = document.getElementById('sheet');
+  if (!box) return;
+  var old = box.querySelector('.err');
+  if (old) old.parentNode.removeChild(old);
+  var msg = (e && (e.message || e.toString())) || 'حصل خطأ';
+  var div = document.createElement('div');
+  div.className = 'err';
+  div.textContent = msg;
+  box.insertBefore(div, box.firstChild ? box.firstChild.nextSibling : null);
+}
+function nodeLabel(id){
+  var n = (state.data.team || []).filter(function(x){ return x.id === id; })[0];
+  return n ? (n.name || n.title || 'بلوك فاضي') : 'بلوك فاضي';
+}
+
+/* ---------- حذف بلوك ---------- */
+function askDeleteBlock(id){
+  var kids = (state.data.team || []).filter(function(u){ return u.manager_id === id; }).length;
+  var n = (state.data.team || []).filter(function(x){ return x.id === id; })[0] || {};
+  modalOpen('<div class="row"><div style="font-weight:800;font-size:17px">حذف البلوك</div>' +
+      '<button class="btn small gray" onclick="closeModal()">إغلاق</button></div>' +
+    '<div class="note warn" style="margin-top:10px">هتمسح <b>' + esc(nodeLabel(id)) + '</b> من الهيكل نهائي. الخطوة دي مفيش رجوع فيها.</div>' +
+    (kids ? '<div class="note" style="margin-top:8px">تحته ' + kids + ' بلوك — لازم تنقلهم تحت بلوك تاني الأول، الحذف هيترفض.</div>'
+          : '<div class="note" style="margin-top:8px">مفيش بلوكات تحته، فالحذف هيمشي.</div>') +
+    '<div style="height:12px"></div>' +
+    '<div class="grid2"><button class="btn gray" onclick="closeModal()">إلغاء</button>' +
+    '<button class="btn red" onclick="doDeleteBlock(\'' + id + '\')">امسح</button></div>');
+}
+function doDeleteBlock(id){
+  API.deleteBlock(state.token, id).then(function(data){
+    state.data = data; MAP.sel = null; MAP.needFit = true; closeModal(); render();
+  }).catch(modalErr);
+}
+
+/* ---------- نقل بلوك ---------- */
+function openMoveForm(id){
+  var nodes = state.data.team || [];
+  var kids = {}, stack = [id], cur;
+  while (stack.length){
+    cur = stack.pop();
+    nodes.forEach(function(u){ if (u.manager_id === cur && !kids[u.id]){ kids[u.id] = true; stack.push(u.id); } });
+  }
+  var opts = nodes.filter(function(n){ return ROLE_RANK[n.role] >= 1 && n.id !== id && !kids[n.id]; })
+    .map(function(n){
+      var label = n.name ? (n.name + ' — ' + (n.title || ROLE_LABEL[n.role])) : (n.title || 'بلوك فاضي');
+      return '<option value="' + n.id + '">' + esc(label) + '</option>';
+    }).join('');
+  modalOpen('<div class="row"><div style="font-weight:800;font-size:17px">نقل: ' + esc(nodeLabel(id)) + '</div>' +
+      '<button class="btn small gray" onclick="closeModal()">إغلاق</button></div>' +
+    '<label>ينزل تحت مين؟</label><select id="m_parent">' + opts + '</select>' +
+    '<div class="note" style="margin-top:12px">النقل بيغيّر مكانه في الهيكل، وبالتالي الصلاحيات بتتغيّر معاه: هو وكل اللي تحته هيبقوا تحت المدير الجديد.</div>' +
+    '<div style="height:12px"></div><button class="btn" onclick="submitMove(\'' + id + '\')">انقل</button>');
+}
+function submitMove(id){
+  var pid = document.getElementById('m_parent').value;
+  API.moveBlock(state.token, id, pid).then(function(data){
+    state.data = data; state.open[pid] = true; MAP.sel = id; MAP.fitSel = id; closeModal(); render();
+  }).catch(modalErr);
+}
+
+/* ---------------------- نماذج ---------------------- */
+function openTaskForm(){
+  var me = state.me;
+  var people = canManage() ? (state.data.team||[]).filter(function(u){ return u.id!==me.id || true; }) : [me];
+  var opts = people.map(function(u){ return '<option value="'+u.id+'">'+esc(u.name)+' — '+esc(ROLE_LABEL[u.role])+'</option>'; }).join('');
+  var s = '<div class="row"><div style="font-weight:800;font-size:17px">مهمة جديدة</div><button class="btn small gray" onclick="closeModal()">إغلاق</button></div>' +
+    '<label>عنوان المهمة</label><input id="f_title" placeholder="مثال: زيارة عميل — شركة النيل">' +
+    '<label>التفاصيل</label><textarea id="f_details" rows="2" placeholder="اختياري"></textarea>' +
+    '<div class="grid2"><div><label>لِمن</label><select id="f_owner">'+opts+'</select></div>' +
+    '<div><label>الأولوية</label><select id="f_prio"><option>عادي</option><option>مهم</option><option>عاجل</option></select></div></div>' +
+    '<div class="grid2"><div><label>التاريخ</label><input id="f_date" type="date" value="'+d(1)+'"></div>' +
+    '<div><label>الساعة</label><input id="f_time" type="time" value="10:00"></div></div>' +
+    '<label>العميل</label><select id="f_client"><option value="">—</option>' +
+      (state.data.clients||[]).map(function(c){ return '<option value="'+c.id+'">'+esc(c.name)+'</option>'; }).join('') + '</select>' +
+    '<div class="note" style="margin-top:12px">أسبوع الشغل 5 أيام: الأحد → الخميس.</div>' +
+    '<div style="height:12px"></div><button class="btn" onclick="submitTask()">حفظ المهمة</button>';
+  document.getElementById('sheet').innerHTML = s;
+  document.getElementById('modal').classList.add('on');
+}
+/* ---------- نموذج المواعيد ---------- */
+var APPT_TYPES = ['زيارة','مكالمة','أونلاين','اجتماع'];
+var APPT_STATUS = [['booked','محجوز'],['done','تم'],['cancelled','ملغي']];
+var CLIENT_STAGES = ['عميل محتمل','اجتماع','عرض سعر','متعاقد','خسرناه'];
+
+function peopleOptions(selId){
+  var people = (state.data.team || []).filter(function(u){ return u.active !== 0; });
+  if (!canManage()) people = [state.me];
+  return people.map(function(u){
+    return '<option value="' + u.id + '"' + (u.id === selId ? ' selected' : '') + '>' + esc(u.name) + ' — ' + esc(ROLE_LABEL[u.role]) + '</option>';
+  }).join('');
+}
+function clientOptions(selId){
+  return '<option value="">—</option>' + (state.data.clients || []).map(function(c){
+    return '<option value="' + c.id + '"' + (c.id === selId ? ' selected' : '') + '>' + esc(c.name) + '</option>';
+  }).join('');
+}
+function openApptForm(id){
+  var a = id ? ((state.data.appts || []).filter(function(x){ return x.id === id; })[0] || {}) : { date:d(1), time:'10:00', duration_min:30, type:'زيارة', status:'booked', owner_id:state.me.id };
+  var h = '<div class="row"><div style="font-weight:800;font-size:17px">' + (id ? 'تعديل الموعد' : 'موعد جديد') + '</div>' +
+      '<button class="btn small gray" onclick="closeModal()">إغلاق</button></div>' +
+    '<label>عنوان الموعد</label><input id="f_a_title" value="' + esc(a.title || '') + '" placeholder="مثال: زيارة — شركة النيل">' +
+    '<div class="grid2"><div><label>التاريخ</label><input id="f_a_date" type="date" value="' + esc(a.date || d(1)) + '"></div>' +
+    '<div><label>الساعة</label><input id="f_a_time" type="time" value="' + esc(a.time || '10:00') + '"></div></div>' +
+    '<div class="grid2"><div><label>المدة (دقيقة)</label><input id="f_a_dur" type="number" min="15" step="15" value="' + (a.duration_min || 30) + '"></div>' +
+    '<div><label>النوع</label><select id="f_a_type">' + APPT_TYPES.map(function(t){ return '<option' + (a.type === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div></div>' +
+    '<label>العميل</label><select id="f_a_client">' + clientOptions(a.client_id) + '</select>' +
+    '<label>المكان</label><input id="f_a_place" value="' + esc(a.place || '') + '" placeholder="مقر العميل / تليفون / أونلاين">' +
+    '<label>مين مسؤول</label><select id="f_a_owner">' + peopleOptions(a.owner_id || state.me.id) + '</select>' +
+    '<label>الحالة</label><select id="f_a_status">' + APPT_STATUS.map(function(p){ return '<option value="' + p[0] + '"' + (a.status === p[0] ? ' selected' : '') + '>' + p[1] + '</option>'; }).join('') + '</select>' +
+    '<label>ملاحظات</label><textarea id="f_a_notes" rows="2">' + esc(a.notes || '') + '</textarea>' +
+    '<div class="note" style="margin-top:12px">أسبوع الشغل 5 أيام: الأحد → الخميس.</div>' +
+    '<div style="height:12px"></div><button class="btn" onclick="submitAppt(\'' + (id || '') + '\')">حفظ الموعد</button>';
+  modalOpen(h);
+}
+function submitAppt(id){
+  var a = {
+    id: id || '',
+    title: (document.getElementById('f_a_title').value || '').trim(),
+    date: document.getElementById('f_a_date').value,
+    time: document.getElementById('f_a_time').value,
+    duration_min: parseInt(document.getElementById('f_a_dur').value, 10) || 30,
+    type: document.getElementById('f_a_type').value,
+    client_id: document.getElementById('f_a_client').value,
+    place: (document.getElementById('f_a_place').value || '').trim(),
+    owner_id: document.getElementById('f_a_owner').value,
+    status: document.getElementById('f_a_status').value,
+    notes: document.getElementById('f_a_notes').value
+  };
+  if (!a.title) return modalErr({ message: 'اكتب عنوان الموعد' });
+  if (!a.date) return modalErr({ message: 'اختار التاريخ' });
+  API.saveAppointment(state.token, a).then(function(data){
+    state.data = data; closeModal(); render();
+  }).catch(modalErr);
+}
+
+/* ---------- نموذج العملاء ---------- */
+function openClientForm(id){
+  var c = id ? ((state.data.clients || []).filter(function(x){ return x.id === id; })[0] || {}) : { owner_id: state.me.id, stage: 'عميل محتمل' };
+  var h = '<div class="row"><div style="font-weight:800;font-size:17px">' + (id ? 'تعديل العميل' : 'عميل جديد') + '</div>' +
+      '<button class="btn small gray" onclick="closeModal()">إغلاق</button></div>' +
+    '<label>اسم العميل</label><input id="f_c_name" value="' + esc(c.name || '') + '" placeholder="شركة أو شخص">' +
+    '<div class="grid2"><div><label>التليفون</label><input id="f_c_phone" value="' + esc(c.phone || '') + '" inputmode="tel"></div>' +
+    '<div><label>الإيميل</label><input id="f_c_email" value="' + esc(c.email || '') + '" inputmode="email"></div></div>' +
+    '<div class="grid2"><div><label>الشركة</label><input id="f_c_company" value="' + esc(c.company || '') + '"></div>' +
+    '<div><label>المنتج</label><input id="f_c_product" value="' + esc(c.product || '') + '" placeholder="تأمين جماعي / فردي"></div></div>' +
+    '<label>المرحلة</label><select id="f_c_stage">' + CLIENT_STAGES.map(function(t){ return '<option' + (c.stage === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' +
+    '<label>مين مسؤول</label><select id="f_c_owner">' + peopleOptions(c.owner_id || state.me.id) + '</select>' +
+    '<label>ملاحظات</label><textarea id="f_c_notes" rows="2">' + esc(c.notes || '') + '</textarea>' +
+    '<div style="height:12px"></div><button class="btn" onclick="submitClient(\'' + (id || '') + '\')">حفظ العميل</button>';
+  modalOpen(h);
+}
+function submitClient(id){
+  var c = {
+    id: id || '',
+    name: (document.getElementById('f_c_name').value || '').trim(),
+    phone: (document.getElementById('f_c_phone').value || '').trim(),
+    email: (document.getElementById('f_c_email').value || '').trim(),
+    company: (document.getElementById('f_c_company').value || '').trim(),
+    product: (document.getElementById('f_c_product').value || '').trim(),
+    stage: document.getElementById('f_c_stage').value,
+    owner_id: document.getElementById('f_c_owner').value,
+    notes: document.getElementById('f_c_notes').value
+  };
+  if (!c.name) return modalErr({ message: 'اكتب اسم العميل' });
+  API.saveClient(state.token, c).then(function(data){
+    state.data = data; closeModal(); render();
+  }).catch(modalErr);
+}
+
+function closeModal(){ document.getElementById('modal').classList.remove('on'); }
+function submitTask(){
+  var t = {
+    id:'', title:(document.getElementById('f_title').value||'').trim(),
+    details:document.getElementById('f_details').value,
+    owner_id:document.getElementById('f_owner').value,
+    priority:document.getElementById('f_prio').value,
+    due_date:document.getElementById('f_date').value,
+    due_time:document.getElementById('f_time').value,
+    client_id:document.getElementById('f_client').value,
+    status:'open'
+  };
+  if (!t.title) { alert('اكتب عنوان المهمة'); return; }
+  API.saveTask(state.token, t).then(function(data){ state.data = data; closeModal(); render(); });
+}
+function setStatus(id, st){
+  API.setTaskStatus(state.token, id, st).then(function(data){ state.data = data; render(); });
+}
+function readNotifs(){
+  API.markNotifsRead(state.token).then(function(data){ state.data = data; render(); });
+}
+function ackEsc(id){
+  API.ackEscalation(state.token, id).then(function(data){ state.data = data; render(); });
+}
+
+/* ---------------------- بدء التشغيل ---------------------- */
+(function boot(){
+  var auto = params.get('as');
+  var saved = null;
+  try { saved = localStorage.getItem('st_token'); } catch(e){}
+  var tk = auto || saved;
+  if (params.get('tab')) state.tab = params.get('tab');
+  if (params.get('filter')) state.filter = params.get('filter');
+  if (DEMO && auto){
+    API.login(auto).then(function(r){
+      if (!r.ok) return renderLogin(r.error);
+      state.token = r.token; state.me = r.user;
+      if (params.get('tab')) state.tab = params.get('tab');
+      if (params.get('filter')) state.filter = params.get('filter');
+      load();
+    });
+    return;
+  }
+  if (tk){
+    state.token = tk;
+    API.bootstrap(tk).then(function(data){ state.data = data; state.me = data.user; render(); })
+      .catch(function(){ logout(); });
+  } else {
+    renderLogin();
+  }
+})();
+</script>
+</body>
+</html>
