@@ -5,142 +5,192 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>رحلة مس نسمة — مسودة شكل</title>
 <style>
-  :root{--p:#6C3AA6;--p2:#8E5BC8;--ok:#1E9E6A;--gold:#E0A100;--bg:#F6F3FB;--ink:#241B33;--muted:#6E6480}
+  :root{--p:#6C3AA6;--ok:#1E9E6A;--gold:#E0A100;--ink:#241B33;--muted:#6E6480}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
-  .wrap{max-width:430px;margin:0 auto;padding:14px 14px 40px}
-  header{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border-radius:18px;padding:16px;text-align:center;box-shadow:0 6px 18px rgba(108,58,166,.25)}
-  header h1{margin:0;font-size:19px}
-  header p{margin:6px 0 0;font-size:12px;opacity:.9}
-  .card{background:#fff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 2px 10px rgba(36,27,51,.06)}
-  .card h2{margin:0 0 10px;font-size:15px}
-  .muted{color:var(--muted);font-size:12px;line-height:1.7}
-  .stage{display:flex;gap:10px;align-items:flex-start;position:relative;padding-bottom:14px}
-  .stage:last-child{padding-bottom:0}
-  .rail{width:38px;flex:0 0 38px;display:flex;flex-direction:column;align-items:center}
-  .dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;background:#C9C1D6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.12)}
-  .stage.done .dot{background:var(--ok)}
-  .stage.now .dot{background:var(--gold);animation:pulse 1.6s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,161,0,.5)}70%{box-shadow:0 0 0 12px rgba(224,161,0,0)}100%{box-shadow:0 0 0 0 rgba(224,161,0,0)}}
-  .line{flex:1;width:6px;background:#E4DDF0;border-radius:3px;margin:2px 0}
-  .body{flex:1;background:#FBF9FE;border:1px solid #EFEAF7;border-radius:12px;padding:9px 10px}
-  .stage.done .body{background:#F1FAF5;border-color:#CDEBDC}
-  .stage.now .body{background:#FFFBEE;border-color:#F2DFA8}
-  .t{font-weight:800;font-size:13.5px}
-  .s{font-size:11px;color:var(--muted);margin-top:2px}
-  .chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
-  .av{width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--p);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--p);box-shadow:0 1px 4px rgba(0,0,0,.12)}
-  .av.treasure{border-color:var(--gold);color:var(--gold)}
-  .chest{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#FFF4D6,#FFE9AE);border:1px solid #F2DFA8;border-radius:14px;padding:12px;margin-top:10px}
-  .chest .big{font-size:30px}
+  body{margin:0;background:#F3F7F0;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+  .wrap{max-width:430px;margin:0 auto;padding:12px 12px 40px}
+  header{background:linear-gradient(135deg,#6C3AA6,#8E5BC8);color:#fff;border-radius:18px;padding:14px;text-align:center;box-shadow:0 6px 18px rgba(108,58,166,.25)}
+  header h1{margin:0;font-size:18px}
+  header p{margin:5px 0 0;font-size:11.5px;opacity:.92}
+  .mapcard{background:#fff;border-radius:18px;margin-top:12px;overflow:hidden;box-shadow:0 3px 14px rgba(36,27,51,.09)}
+  svg{display:block;width:100%;height:auto}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:10px 8px 4px;font-size:11px;color:var(--muted)}
+  .legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-left:4px;vertical-align:middle}
+  .walk{transition:transform 2.6s cubic-bezier(.34,.9,.3,1)}
+  .bob{animation:bob 1.1s ease-in-out infinite alternate}
+  @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2.4px)}}
+  .card{background:#fff;border-radius:16px;padding:13px;margin-top:12px;box-shadow:0 2px 10px rgba(36,27,51,.06)}
+  .card h2{margin:0 0 9px;font-size:14.5px}
   table{width:100%;border-collapse:collapse;font-size:12px}
   th,td{padding:7px 2px;text-align:center;border-bottom:1px solid #EEE9F6}
-  th{color:var(--muted);font-weight:600;font-size:10.5px}
+  th{color:var(--muted);font-size:10.5px;font-weight:600}
   td.name{text-align:right;font-weight:700;white-space:nowrap}
-  .yes{color:var(--ok);font-weight:800}
-  .no{color:#D5CEE0}
-  .pill{display:inline-block;background:#F1ECFA;color:var(--p);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700}
-  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:10px}
-  .legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-left:4px}
+  .at{font-weight:800;color:var(--p)}
   .note{background:#FFF8E6;border:1px solid #F2DFA8;color:#7A5B00;border-radius:12px;padding:10px;font-size:11.5px;line-height:1.8;margin-top:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>رحلة مس نسمة — ٧ وحدات وكنز 🗺️</h1>
+    <h1>رحلة مس نسمة — ٧ محطات وكنز 🗺️</h1>
     <p>مسودة شكل (موك أب) — الأسماء والبيانات وهمية</p>
   </header>
 
-  <div class="card">
-    <h2>خريطة الرحلة</h2>
+  <div class="mapcard">
+    <svg viewBox="0 0 400 960" role="img" aria-label="خريطة الرحلة">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#EAF4FF"/><stop offset="1" stop-color="#F3FBEF"/>
+        </linearGradient>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9FD8F2"/><stop offset="1" stop-color="#6FBEE3"/>
+        </linearGradient>
+      </defs>
 
-    <div class="stage done">
-      <div class="rail"><div class="dot">١</div><div class="line"></div></div>
-      <div class="body">
-        <div class="t">الوحدة ١ — الأعداد والقابلية للقسمة</div>
-        <div class="s">عدّاها ٦ طلبة</div>
-        <div class="chips"><div class="av">أ</div><div class="av">م</div><div class="av">س</div><div class="av">ن</div><div class="av">ع</div><div class="av">ل</div></div>
-      </div>
-    </div>
+      <rect width="400" height="960" fill="url(#sky)"/>
+      <g opacity=".85" fill="#fff"><ellipse cx="80" cy="60" rx="34" ry="15"/><ellipse cx="108" cy="55" rx="24" ry="13"/><ellipse cx="55" cy="55" rx="20" ry="11"/><ellipse cx="320" cy="40" rx="30" ry="13"/><ellipse cx="345" cy="36" rx="20" ry="11"/></g>
 
-    <div class="stage done">
-      <div class="rail"><div class="dot">٢</div><div class="line"></div></div>
-      <div class="body">
-        <div class="t">الوحدة ٢ — الأعداد النسبية</div>
-        <div class="s">عدّاها ٥ طلبة</div>
-        <div class="chips"><div class="av">أ</div><div class="av">م</div><div class="av">س</div><div class="av">ن</div><div class="av">ع</div></div>
-      </div>
-    </div>
+      <!-- hills -->
+      <ellipse cx="70" cy="150" rx="130" ry="80" fill="#DCEFD0"/>
+      <ellipse cx="340" cy="120" rx="120" ry="70" fill="#D2EBC4"/>
+      <ellipse cx="200" cy="820" rx="190" ry="90" fill="#DFF1D3"/>
+      <ellipse cx="30" cy="520" rx="90" ry="60" fill="#E3F2D8"/>
 
-    <div class="stage now">
-      <div class="rail"><div class="dot">٣</div><div class="line"></div></div>
-      <div class="body">
-        <div class="t">الوحدة ٣ — الجبر: التعبيرات والمعادلات</div>
-        <div class="s">شغّالين عليها ٣ · عدّاها ١</div>
-        <div class="chips"><div class="av">أ</div><div class="av">ن</div><div class="av">ع</div></div>
-      </div>
-    </div>
+      <g transform="translate(30,860) scale(1)"><rect x="-2" y="0" width="4" height="12" fill="#8B6B47"/><circle cx="0" cy="-4" r="11" fill="#7FBF6A"/><circle cx="-7" cy="2" r="8" fill="#6FB25C"/><circle cx="7" cy="2" r="8" fill="#6FB25C"/></g>
+<g transform="translate(360,880) scale(0.9)"><rect x="-2" y="0" width="4" height="12" fill="#8B6B47"/><circle cx="0" cy="-4" r="11" fill="#7FBF6A"/><circle cx="-7" cy="2" r="8" fill="#6FB25C"/><circle cx="7" cy="2" r="8" fill="#6FB25C"/></g>
+<g transform="translate(45,690) scale(0.8)"><rect x="-2" y="0" width="4" height="12" fill="#8B6B47"/><circle cx="0" cy="-4" r="11" fill="#7FBF6A"/><circle cx="-7" cy="2" r="8" fill="#6FB25C"/><circle cx="7" cy="2" r="8" fill="#6FB25C"/></g>
+<g transform="translate(355,600) scale(0.85)"><rect x="-2" y="0" width="4" height="12" fill="#8B6B47"/><circle cx="0" cy="-4" r="11" fill="#7FBF6A"/><circle cx="-7" cy="2" r="8" fill="#6FB25C"/><circle cx="7" cy="2" r="8" fill="#6FB25C"/></g>
+<g transform="translate(40,470) scale(0.95)"><rect x="-2" y="0" width="4" height="12" fill="#8B6B47"/><circle cx="0" cy="-4" r="11" fill="#7FBF6A"/><circle cx="-7" cy="2" r="8" fill="#6FB25C"/><circle cx="7" cy="2" r="8" fill="#6FB25C"/></g>
+<g transform="translate(360,455) scale(0.8)"><rect x="-2" y="0" width="4" height="12" fill="#8B6B47"/><circle cx="0" cy="-4" r="11" fill="#7FBF6A"/><circle cx="-7" cy="2" r="8" fill="#6FB25C"/><circle cx="7" cy="2" r="8" fill="#6FB25C"/></g>
+<g transform="translate(50,250) scale(0.85)"><rect x="-2" y="0" width="4" height="12" fill="#8B6B47"/><circle cx="0" cy="-4" r="11" fill="#7FBF6A"/><circle cx="-7" cy="2" r="8" fill="#6FB25C"/><circle cx="7" cy="2" r="8" fill="#6FB25C"/></g>
+<g transform="translate(350,300) scale(0.9)"><rect x="-2" y="0" width="4" height="12" fill="#8B6B47"/><circle cx="0" cy="-4" r="11" fill="#7FBF6A"/><circle cx="-7" cy="2" r="8" fill="#6FB25C"/><circle cx="7" cy="2" r="8" fill="#6FB25C"/></g>
+<g transform="translate(70,120) scale(0.8)"><rect x="-2" y="0" width="4" height="12" fill="#8B6B47"/><circle cx="0" cy="-4" r="11" fill="#7FBF6A"/><circle cx="-7" cy="2" r="8" fill="#6FB25C"/><circle cx="7" cy="2" r="8" fill="#6FB25C"/></g>
+<g transform="translate(330,95) scale(0.85)"><rect x="-2" y="0" width="4" height="12" fill="#8B6B47"/><circle cx="0" cy="-4" r="11" fill="#7FBF6A"/><circle cx="-7" cy="2" r="8" fill="#6FB25C"/><circle cx="7" cy="2" r="8" fill="#6FB25C"/></g>
+<g transform="translate(200,760) scale(0.7)"><rect x="-2" y="0" width="4" height="12" fill="#8B6B47"/><circle cx="0" cy="-4" r="11" fill="#7FBF6A"/><circle cx="-7" cy="2" r="8" fill="#6FB25C"/><circle cx="7" cy="2" r="8" fill="#6FB25C"/></g>
+<g transform="translate(215,470) scale(0.65)"><rect x="-2" y="0" width="4" height="12" fill="#8B6B47"/><circle cx="0" cy="-4" r="11" fill="#7FBF6A"/><circle cx="-7" cy="2" r="8" fill="#6FB25C"/><circle cx="7" cy="2" r="8" fill="#6FB25C"/></g>
 
-    <div class="stage">
-      <div class="rail"><div class="dot">٤</div><div class="line"></div></div>
-      <div class="body">
-        <div class="t">الوحدة ٤ — النسبة والتناسب</div>
-        <div class="s">مقفولة للباقي</div>
-      </div>
-    </div>
 
-    <div class="stage">
-      <div class="rail"><div class="dot">٥</div><div class="line"></div></div>
-      <div class="body"><div class="t">الوحدة ٥</div><div class="s">مقفولة</div></div>
-    </div>
+      <!-- river -->
+      <path d="M 0 636.2 C 90 620.2, 180 648.2, 260 632.2 C 320 620.2, 370 644.2, 400 634.2
+               L 400 700.2 C 360 686.2, 300 712.2, 240 696.2 C 160 676.2, 80 710.2, 0 692.2 Z"
+            fill="url(#water)" stroke="#5FAFD6" stroke-width="1.5"/>
+      <path d="M 40 662.2 q 22 -7 44 0 M 150 676.2 q 22 -7 44 0 M 268 656.2 q 22 -7 44 0"
+            stroke="#CFEFFC" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
 
-    <div class="stage">
-      <div class="rail"><div class="dot">٦</div><div class="line"></div></div>
-      <div class="body"><div class="t">الوحدة ٦</div><div class="s">مقفولة</div></div>
-    </div>
+      <!-- trail -->
+      <path d="M 200 905 C 200 845 95 835 95 772 C 95 712 305 722 305 652 C 305 592 112 602 112 532 C 112 472 292 482 292 412 C 292 352 118 362 118 292 C 118 232 282 242 282 178 C 282 132 208 120 200 88 " fill="none" stroke="#D9BE8C" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 200 905 C 200 845 95 835 95 772 C 95 712 305 722 305 652 C 305 592 112 602 112 532 C 112 472 292 482 292 412 C 292 352 118 362 118 292 C 118 232 282 242 282 178 C 282 132 208 120 200 88 " fill="none" stroke="#FFF8E7" stroke-width="7" stroke-dasharray="10 12" stroke-linecap="round"/>
 
-    <div class="stage">
-      <div class="rail"><div class="dot" style="background:var(--gold)">٧</div></div>
-      <div class="body" style="background:linear-gradient(135deg,#FFF4D6,#FFE9AE);border-color:#F2DFA8">
-        <div class="t">الوحدة ٧ — الكنز 🎁</div>
-        <div class="s">اللي يخلصها ياخد الجايزة</div>
-        <div class="chips"><div class="av treasure">أ</div></div>
-      </div>
-    </div>
+      <!-- rocks -->
+      <ellipse cx="105.8" cy="312.6" rx="13" ry="10" fill="#B9B2A8" stroke="#9C9488" stroke-width="1.5"/>
+<ellipse cx="102.5" cy="309.1" rx="5.9" ry="3.2" fill="#D6D0C6"/>
+<ellipse cx="125.8" cy="317.6" rx="11" ry="8" fill="#B9B2A8" stroke="#9C9488" stroke-width="1.5"/>
+<ellipse cx="123" cy="314.8" rx="5" ry="2.6" fill="#D6D0C6"/>
+<ellipse cx="139.8" cy="305.6" rx="9" ry="7" fill="#B9B2A8" stroke="#9C9488" stroke-width="1.5"/>
+<ellipse cx="137.5" cy="303.1" rx="4" ry="2.2" fill="#D6D0C6"/>
+<ellipse cx="117.8" cy="299.6" rx="8" ry="6" fill="#B9B2A8" stroke="#9C9488" stroke-width="1.5"/>
+<ellipse cx="115.8" cy="297.5" rx="3.6" ry="1.9" fill="#D6D0C6"/>
 
+      <!-- stepping stones -->
+      <ellipse cx="268.3" cy="693.7" rx="9" ry="5.5" fill="#CFC6B4" stroke="#B3A894" stroke-width="1.4"/>
+<ellipse cx="283.7" cy="685.2" rx="9" ry="5.5" fill="#CFC6B4" stroke="#B3A894" stroke-width="1.4"/>
+<ellipse cx="297" cy="673.6" rx="9" ry="5.5" fill="#CFC6B4" stroke="#B3A894" stroke-width="1.4"/>
+<ellipse cx="304.5" cy="657.9" rx="9" ry="5.5" fill="#CFC6B4" stroke="#B3A894" stroke-width="1.4"/>
+<ellipse cx="302.4" cy="640.7" rx="9" ry="5.5" fill="#CFC6B4" stroke="#B3A894" stroke-width="1.4"/>
+<ellipse cx="291" cy="627.4" rx="9" ry="5.5" fill="#CFC6B4" stroke="#B3A894" stroke-width="1.4"/>
+
+
+      <g class="stn done"><circle cx="129" cy="826.6" r="15" fill="#EAF8F1" stroke="#1E9E6A" stroke-width="3.5"/><text x="129" y="831.6" text-anchor="middle" font-size="14" font-weight="800" fill="#1E9E6A" font-family="Tahoma,sans-serif">١</text></g>
+<g class="stn done"><circle cx="191.3" cy="718" r="15" fill="#EAF8F1" stroke="#1E9E6A" stroke-width="3.5"/><text x="191.3" y="723" text-anchor="middle" font-size="14" font-weight="800" fill="#1E9E6A" font-family="Tahoma,sans-serif">٢</text></g>
+<g class="stn now"><circle cx="278.6" cy="619.6" r="15" fill="#FFF7E3" stroke="#E0A100" stroke-width="3.5"/><text x="278.6" y="624.6" text-anchor="middle" font-size="14" font-weight="800" fill="#E0A100" font-family="Tahoma,sans-serif">٣</text></g>
+<g class="stn locked"><circle cx="112.6" cy="538.4" r="15" fill="#F3F0F8" stroke="#B9AECB" stroke-width="3.5"/><text x="112.6" y="543.4" text-anchor="middle" font-size="14" font-weight="800" fill="#B9AECB" font-family="Tahoma,sans-serif">٤</text></g>
+<g class="stn locked"><circle cx="268.7" cy="448.8" r="15" fill="#F3F0F8" stroke="#B9AECB" stroke-width="3.5"/><text x="268.7" y="453.8" text-anchor="middle" font-size="14" font-weight="800" fill="#B9AECB" font-family="Tahoma,sans-serif">٥</text></g>
+<g class="stn locked"><circle cx="171.3" cy="344.2" r="15" fill="#F3F0F8" stroke="#B9AECB" stroke-width="3.5"/><text x="171.3" y="349.2" text-anchor="middle" font-size="14" font-weight="800" fill="#B9AECB" font-family="Tahoma,sans-serif">٦</text></g>
+
+      <g><circle cx="200" cy="905" r="9" fill="#fff" stroke="#6C3AA6" stroke-width="3"/><text x="200" y="927" text-anchor="middle" font-size="11" font-weight="700" fill="#6C3AA6" font-family="Tahoma,sans-serif">البداية</text></g>
+      <text x="222.6" y="134.8" text-anchor="end" font-size="11.5" font-weight="800" fill="#8A5A16" font-family="Tahoma,sans-serif">الوحدة ٧ — الكنز</text>
+      <g transform="translate(248.6,126.8)">
+  <ellipse cx="0" cy="26" rx="26" ry="6" fill="#000" opacity=".08"/>
+  <rect x="-22" y="-2" width="44" height="26" rx="5" fill="#C98A2E" stroke="#8A5A16" stroke-width="2"/>
+  <path d="M -22 -2 a 22 16 0 0 1 44 0 z" fill="#E0A100" stroke="#8A5A16" stroke-width="2"/>
+  <rect x="-22" y="6" width="44" height="5" fill="#F5C542"/>
+  <rect x="-6" y="2" width="12" height="14" rx="2" fill="#F5C542" stroke="#8A5A16" stroke-width="1.5"/>
+  <circle cx="0" cy="9" r="2.2" fill="#8A5A16"/>
+  <text x="0" y="-26" text-anchor="middle" font-size="15" font-weight="800" fill="#8A5A16" font-family="Tahoma,sans-serif">🎁</text>
+</g>
+
+      <g class="walk" style="transform:translate(-77px,735px);transition-delay:0.0s" data-tx="289.7" data-ty="146.6">
+      <g class="bob" style="animation-delay:0.0s">
+        <circle cx="289.7" cy="146.6" r="13" fill="#fff" opacity=".95"/>
+        <circle cx="289.7" cy="146.6" r="11" fill="#1E9E6A"/>
+        <text x="289.7" y="150.6" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Tahoma,sans-serif">م</text>
+      </g>
+    </g><g class="walk" style="transform:translate(-94px,480.9px);transition-delay:0.12s" data-tx="274.9" data-ty="413">
+      <g class="bob" style="animation-delay:0.18s">
+        <circle cx="274.9" cy="413" r="13" fill="#fff" opacity=".95"/>
+        <circle cx="274.9" cy="413" r="11" fill="#6C3AA6"/>
+        <text x="274.9" y="417" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Tahoma,sans-serif">ن</text>
+      </g>
+    </g><g class="walk" style="transform:translate(74.6px,578.6px);transition-delay:0.24s" data-tx="138.1" data-ty="303.1">
+      <g class="bob" style="animation-delay:0.36s">
+        <circle cx="138.1" cy="303.1" r="13" fill="#fff" opacity=".95"/>
+        <circle cx="138.1" cy="303.1" r="11" fill="#E0A100"/>
+        <text x="138.1" y="307.1" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Tahoma,sans-serif">ع</text>
+      </g>
+    </g><g class="walk" style="transform:translate(5.2px,290.2px);transition-delay:0.36s" data-tx="175.8" data-ty="603.7">
+      <g class="bob" style="animation-delay:0.54s">
+        <circle cx="175.8" cy="603.7" r="13" fill="#fff" opacity=".95"/>
+        <circle cx="175.8" cy="603.7" r="11" fill="#2D7DD2"/>
+        <text x="175.8" y="607.7" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Tahoma,sans-serif">م</text>
+      </g>
+    </g><g class="walk" style="transform:translate(77.5px,335.7px);transition-delay:0.48s" data-tx="135.2" data-ty="545.9">
+      <g class="bob" style="animation-delay:0.72s">
+        <circle cx="135.2" cy="545.9" r="13" fill="#fff" opacity=".95"/>
+        <circle cx="135.2" cy="545.9" r="11" fill="#C2452D"/>
+        <text x="135.2" y="549.9" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Tahoma,sans-serif">س</text>
+      </g>
+    </g><g class="walk" style="transform:translate(15.4px,186.6px);transition-delay:0.6s" data-tx="165.5" data-ty="707.3">
+      <g class="bob" style="animation-delay:0.8999999999999999s">
+        <circle cx="165.5" cy="707.3" r="13" fill="#fff" opacity=".95"/>
+        <circle cx="165.5" cy="707.3" r="11" fill="#7A5B00"/>
+        <text x="165.5" y="711.3" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Tahoma,sans-serif">ل</text>
+      </g>
+    </g>
+    </svg>
     <div class="legend">
-      <span><i style="background:#1E9E6A"></i>عدّاها</span>
-      <span><i style="background:#E0A100"></i>شغّال عليها</span>
-      <span><i style="background:#C9C1D6"></i>مقفولة</span>
+      <span><i style="background:#1E9E6A"></i>عدّى المحطة</span>
+      <span><i style="background:#E0A100"></i>واقف عندها</span>
+      <span><i style="background:#B9AECB"></i>لسه مقفولة</span>
+      <span><i style="background:#6C3AA6"></i>الطالب</span>
     </div>
-    <p class="muted">الحرف جنب كل وحدة = طالب خلّصها. لما يخلص وحدة، أيقونته بتنزل للمرحلة اللي بعدها.</p>
   </div>
 
   <div class="card">
-    <h2>مين عدّى إيه؟</h2>
+    <h2>مين فين على الطريق؟</h2>
     <table>
-      <tr><th>الطالب</th><th>و١</th><th>و٢</th><th>و٣</th><th>و٤</th><th>و٥</th><th>و٦</th><th>الكنز</th></tr>
-      <tr><td class="name">أحمد</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td>🎁</td></tr>
-      <tr><td class="name">نور</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
-      <tr><td class="name">عمر</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
-      <tr><td class="name">مريم</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
-      <tr><td class="name">سيف</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
-      <tr><td class="name">ليلى</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+      <tr><th>الطالب</th><th>آخر محطة</th><th>الباقي</th><th>الكنز</th></tr>
+      <tr><td class="name">مروان</td><td class="at">٦</td><td>الوحدة ٧</td><td>🎁</td></tr>
+      <tr><td class="name">عمر</td><td class="at">٥</td><td>و٦ · و٧</td><td>—</td></tr>
+      <tr><td class="name">نور</td><td class="at">٤</td><td>و٥ · و٦ · و٧</td><td>—</td></tr>
+      <tr><td class="name">سيف</td><td class="at">٢</td><td>و٣ لـ و٧</td><td>—</td></tr>
+      <tr><td class="name">مريم</td><td class="at">٢</td><td>و٣ لـ و٧</td><td>—</td></tr>
+      <tr><td class="name">ليلى</td><td class="at">١</td><td>و٢ لـ و٧</td><td>—</td></tr>
     </table>
   </div>
 
-  <div class="card">
-    <h2>كارت الطالب فوق الخريطة</h2>
-    <p style="margin:0 0 8px"><span class="pill">نور — ٣ من ٧ وحدات</span></p>
-    <p class="muted">الوحدة اللي بعدها: <b>الوحدة ٤ — النسبة والتناسب</b><br>
-      المطلوب: الواجب (٢٣ من ٢٥) ← الامتحان (٦٠٪) ← الوحدة اللي بعدها تفتح.</p>
-  </div>
-
   <div class="note">
-    <b>ده موك أب للعرض بس</b> — الأسماء والدرجات وهمية، والشكل مش مربوط بالمنصة لسه.
-    لو الشكل عجب مس نسمة، هنربطه ببياناتها الحقيقية (نفس الواجبات والامتحانات الموجودة) من غير أي نظام جديد.
+    <b>ده موك أب للعرض بس</b> — الأسماء وهمية، والطريق مرسوم ومش مربوط بالمنصة.
+    لو الشكل عجب مس نسمة، هنربطه بنفس الواجبات والامتحانات الموجودة، وكل طالب بيتحرك لمحطته الحقيقية.
   </div>
 </div>
+<script>
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      document.querySelectorAll('.walk').forEach(function(g){
+        g.style.transform = 'translate(' + g.dataset.tx + 'px,' + g.dataset.ty + 'px)';
+      });
+    }, 350);
+  });
+</script>
 </body>
 </html>
