@@ -148,7 +148,7 @@ function screenLogin(msg){
       '<div id="msg">' + (msg ? '<div class="err">' + esc(msg) + '</div>' : '') + '</div>' +
       '<div style="height:14px"></div><button class="btn" onclick="doLogin()">دخول</button>' +
     '</div>' +
-    '<div class="foot">لو نسيت الكود، كلم مس نسمة وهي بتعملك واحد جديد.' +
+    '<div class="foot"><a href="./store.html" style="color:#6C3AA6;font-weight:700;text-decoration:none">المتجر — كورسات وملازم</a><br><br>لو نسيت الكود، كلم مس نسمة وهي بتعملك واحد جديد.' +
     '<div style="margin-top:8px"><a href="#" onclick="screenFindCode();return false;" style="color:#6C3AA6;font-weight:700;font-size:14px">مش لاقي الكود؟</a></div>' +
     '<div style="margin-top:10px;font-size:14px">طالب جديد؟ <a href="/register.html" style="color:#6C3AA6;font-weight:800">سجّل من هنا وخد كودك على طول</a></div>' +
     '<div style="margin-top:10px"><a href="#" onclick="screenAdmin();return false;" style="color:#6E6480;font-size:12px">لوحة مس نسمة</a></div></div>'
@@ -281,6 +281,9 @@ function screenList(){
       (ms.unread > 0 ? ' <span style="display:inline-block;background:#D94A4A;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;margin-inline-start:6px">' + ms.unread + '</span>' : '') +
       '</div><div class="muted">رسايل الصف والرسايل الخاصة</div></div>' +
       '<button class="btn small" onclick="screenMessages()">افتح</button></div></div>';
+    html += '<div class="card" style="border-color:#C48A00;background:linear-gradient(180deg,#FFF9E8,#fff)"><div class="row"><div><div style="font-weight:700">المتجر</div>' +
+      '<div class="muted">كورسات وملازم ومراجعات — اطلب على واتساب</div></div>' +
+      '<a class="btn small" href="./store.html" style="text-decoration:none">افتح</a></div></div>';
     html += '<div class="card"><div class="row"><div><div style="font-weight:700">المراجعات</div>' +
       '<div class="muted">مراجعة كل وحدة درس درس</div></div>' +
       '<button class="btn small" onclick="screenRevisions()">افتح</button></div></div>';
@@ -1166,6 +1169,7 @@ function adminResults(){
 </html>
 <script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="fd2d3215-ec90-4414-bf89-6dd29752e640" data-app-host="app.netlify.com" data-account-tier="free"></script>
 <script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="fd2d3215-ec90-4414-bf89-6dd29752e640" data-app-host="app.netlify.com" data-account-tier="free"></script>
+
 
 
 
