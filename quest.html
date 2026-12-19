@@ -210,17 +210,19 @@ function buildTravelers() {
     var p = path.getPointAtLength(total * frac);
     var p2 = path.getPointAtLength(Math.min(total, total * (frac + 0.006)));
     var dx = p2.x - p.x, dy = p2.y - p.y, len = Math.hypot(dx, dy) || 1;
-    var nx = -dy / len, ny = dx / len;
-    if ((p.x < 200 && nx > 0) || (p.x >= 200 && nx < 0)) { nx = -nx; ny = -ny; }
-    var tx = dx / len, ty = dy / len;
+    var RIVER_Y = 620;
+    var dirX = 0, dirY = 0;
+    if (Math.abs(p.y - RIVER_Y) < 62) { dirY = -1; } else { dirX = (p.x < 200) ? 1 : -1; }
 
     g.forEach(function (s, i) {
       var col = (i % 3) - 1;
       var row = Math.floor(i / 3);
-      var push = 34 + row * 27;
-      var slide = col * 27;
-      var x = p.x + nx * push + tx * slide;
-      var y = p.y + ny * push + ty * slide;
+      var push = 36 + row * 26;
+      var slide = col * 26;
+      var x = p.x + dirX * push + (dirY !== 0 ? slide : 0);
+      var y = p.y + dirY * push + (dirY === 0 ? slide : 0);
+      x = Math.max(16, Math.min(384, x));
+      y = Math.max(18, Math.min(862, y));
 
       var el = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       el.setAttribute('class', 'walk');
