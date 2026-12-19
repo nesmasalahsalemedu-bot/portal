@@ -1,48 +1,49 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>رحلة مس نسمة — مسودة شكل</title>
+<title>Nesma's Math Corner — The Journey (draft)</title>
 <style>
   :root{--p:#6C3AA6;--ok:#1E9E6A;--gold:#E0A100;--ink:#241B33;--muted:#6E6480}
   *{box-sizing:border-box}
   body{margin:0;background:#EEF5EA;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
   .wrap{max-width:430px;margin:0 auto;padding:12px 12px 40px}
   header{background:linear-gradient(135deg,#6C3AA6,#8E5BC8);color:#fff;border-radius:18px;padding:14px;text-align:center;box-shadow:0 6px 18px rgba(108,58,166,.25)}
-  header h1{margin:0;font-size:18px}
+  header h1{margin:0;font-size:18px;letter-spacing:.2px}
   header p{margin:5px 0 0;font-size:11.5px;opacity:.92}
   .mapcard{background:#fff;border-radius:18px;margin-top:12px;overflow:hidden;box-shadow:0 3px 14px rgba(36,27,51,.09)}
   svg{display:block;width:100%;height:auto}
-  .legend{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;padding:10px 8px 6px;font-size:10.5px;color:var(--muted)}
-  .legend i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-left:4px;vertical-align:middle}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:10px 8px 6px;font-size:10.5px;color:var(--muted)}
+  .legend i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:middle}
   .walk{transition:transform 2.8s cubic-bezier(.33,.9,.3,1)}
   .bob{animation:bob 1.1s ease-in-out infinite alternate}
   @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2.6px)}}
-  .units{padding:2px 14px 12px;font-size:11px;color:var(--muted);line-height:2}
+  .units{padding:2px 14px 12px;font-size:11px;color:var(--muted);line-height:1.9;text-align:center}
   .units b{color:var(--p)}
   .card{background:#fff;border-radius:16px;padding:13px;margin-top:12px;box-shadow:0 2px 10px rgba(36,27,51,.06)}
   .card h2{margin:0 0 9px;font-size:14.5px}
   table{width:100%;border-collapse:collapse;font-size:12px}
   th,td{padding:7px 2px;text-align:center;border-bottom:1px solid #EEE9F6}
   th{color:var(--muted);font-size:10.5px;font-weight:600}
-  td.name{text-align:right;font-weight:700;white-space:nowrap}
+  td.name{text-align:left;font-weight:700;white-space:nowrap}
   .at{font-weight:800;color:var(--p)}
-  .note{background:#FFF8E6;border:1px solid #F2DFA8;color:#7A5B00;border-radius:12px;padding:10px;font-size:11.5px;line-height:1.8;margin-top:12px}
+  .note{background:#FFF8E6;border:1px solid #F2DFA8;color:#7A5B00;border-radius:12px;padding:10px;font-size:11.5px;line-height:1.7;margin-top:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>رحلة مس نسمة — ٧ محطات وكنز 🗺️</h1>
-    <p>مسودة شكل (موك أب) — الأسماء والبيانات وهمية</p>
+    <h1>Nesma's Math Corner — The Journey</h1>
+    <p>Draft mock-up · demo names and demo data</p>
   </header>
 
   <div class="mapcard">
-    <svg viewBox="0 0 400 880" role="img" aria-label="خريطة الرحلة">
+    <svg id="map" viewBox="0 0 400 880" role="img" aria-label="Journey map with seven stations and a treasure">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF5FF"/><stop offset="1" stop-color="#F2FBEC"/></linearGradient>
         <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6DCF4"/><stop offset="1" stop-color="#69BDE4"/></linearGradient>
+        <clipPath id="avclip"><circle cx="0" cy="0" r="11.5"/></clipPath>
       </defs>
       <rect width="400" height="880" fill="url(#sky)"/>
       <g opacity=".9" fill="#fff"><ellipse cx="70" cy="46" rx="32" ry="14"/><ellipse cx="96" cy="42" rx="22" ry="12"/><ellipse cx="46" cy="42" rx="18" ry="10"/><ellipse cx="320" cy="34" rx="28" ry="12"/><ellipse cx="342" cy="31" rx="18" ry="10"/></g>
@@ -80,7 +81,7 @@
             fill="url(#water)" stroke="#5FAFD6" stroke-width="1.5"/>
       <path d="M 40 613.8 q 22 -7 44 0 M 150 631.8 q 22 -7 44 0 M 268 607.8 q 22 -7 44 0"
             stroke="#D6F1FC" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".9"/>
-      <path d="M 200 845 C 200 790 90 780 90 720 C 90 660 310 672 310 605 C 310 548 100 558 100 492 C 100 436 300 446 300 378 C 300 322 105 332 105 266 C 105 210 285 220 285 160 C 285 118 212 108 200 78 " fill="none" stroke="#D9BE8C" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="trail" d="M 200 845 C 200 790 90 780 90 720 C 90 660 310 672 310 605 C 310 548 100 558 100 492 C 100 436 300 446 300 378 C 300 322 105 332 105 266 C 105 210 285 220 285 160 C 285 118 212 108 200 78 " fill="none" stroke="#D9BE8C" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M 200 845 C 200 790 90 780 90 720 C 90 660 310 672 310 605 C 310 548 100 558 100 492 C 100 436 300 446 300 378 C 300 322 105 332 105 266 C 105 210 285 220 285 160 C 285 118 212 108 200 78 " fill="none" stroke="#FBEED2" stroke-width="8" stroke-dasharray="11 13" stroke-linecap="round"/>
       <ellipse cx="90.3" cy="284.7" rx="14" ry="11" fill="#BEB7AC" stroke="#9A9287" stroke-width="1.6"/>
 <ellipse cx="87.2" cy="281" rx="6.2" ry="3.3" fill="#DCD6CC"/>
@@ -100,56 +101,142 @@
 <ellipse cx="307.7" cy="595.1" rx="8.5" ry="5" fill="#D8CFBC" stroke="#AFA48F" stroke-width="1.3"/>
 <ellipse cx="296.5" cy="582.9" rx="8.5" ry="5" fill="#D8CFBC" stroke="#AFA48F" stroke-width="1.3"/>
 
-      <g class="stn done"><circle cx="121.5" cy="769" r="16.5" fill="#EAF8F1" stroke="#1E9E6A" stroke-width="3.5"/><text x="121.5" y="774.5" text-anchor="middle" font-size="15" font-weight="800" fill="#1E9E6A" font-family="Tahoma,sans-serif">١</text></g>
-<g class="stn done"><circle cx="199.2" cy="665.3" r="16.5" fill="#EAF8F1" stroke="#1E9E6A" stroke-width="3.5"/><text x="199.2" y="670.8" text-anchor="middle" font-size="15" font-weight="800" fill="#1E9E6A" font-family="Tahoma,sans-serif">٢</text></g>
-<g class="stn now"><circle cx="270.8" cy="570.1" r="16.5" fill="#FFF7E3" stroke="#E0A100" stroke-width="3.5"/><text x="270.8" y="575.6" text-anchor="middle" font-size="15" font-weight="800" fill="#E0A100" font-family="Tahoma,sans-serif">٣</text></g>
-<g class="stn locked"><circle cx="100" cy="491.5" r="16.5" fill="#EFEAF7" stroke="#7A689B" stroke-width="3.5"/><text x="100" y="497" text-anchor="middle" font-size="15" font-weight="800" fill="#7A689B" font-family="Tahoma,sans-serif">٤</text></g>
-<g class="stn locked"><circle cx="274" cy="413.8" r="16.5" fill="#EFEAF7" stroke="#7A689B" stroke-width="3.5"/><text x="274" y="419.3" text-anchor="middle" font-size="15" font-weight="800" fill="#7A689B" font-family="Tahoma,sans-serif">٥</text></g>
-<g class="stn locked"><circle cx="169.8" cy="316.6" r="16.5" fill="#EFEAF7" stroke="#7A689B" stroke-width="3.5"/><text x="169.8" y="322.1" text-anchor="middle" font-size="15" font-weight="800" fill="#7A689B" font-family="Tahoma,sans-serif">٦</text></g>
+      <g class="stn done"><circle cx="121.5" cy="769" r="16.5" fill="#EAF8F1" stroke="#1E9E6A" stroke-width="3.5"/><text x="121.5" y="774.5" text-anchor="middle" font-size="15" font-weight="800" fill="#1E9E6A" font-family="Verdana,Tahoma,sans-serif">1</text></g>
+<g class="stn done"><circle cx="199.2" cy="665.3" r="16.5" fill="#EAF8F1" stroke="#1E9E6A" stroke-width="3.5"/><text x="199.2" y="670.8" text-anchor="middle" font-size="15" font-weight="800" fill="#1E9E6A" font-family="Verdana,Tahoma,sans-serif">2</text></g>
+<g class="stn now"><circle cx="270.8" cy="570.1" r="16.5" fill="#FFF7E3" stroke="#E0A100" stroke-width="3.5"/><text x="270.8" y="575.6" text-anchor="middle" font-size="15" font-weight="800" fill="#E0A100" font-family="Verdana,Tahoma,sans-serif">3</text></g>
+<g class="stn locked"><circle cx="100" cy="491.5" r="16.5" fill="#EFEAF7" stroke="#7A689B" stroke-width="3.5"/><text x="100" y="497" text-anchor="middle" font-size="15" font-weight="800" fill="#7A689B" font-family="Verdana,Tahoma,sans-serif">4</text></g>
+<g class="stn locked"><circle cx="274" cy="413.8" r="16.5" fill="#EFEAF7" stroke="#7A689B" stroke-width="3.5"/><text x="274" y="419.3" text-anchor="middle" font-size="15" font-weight="800" fill="#7A689B" font-family="Verdana,Tahoma,sans-serif">5</text></g>
+<g class="stn locked"><circle cx="169.8" cy="316.6" r="16.5" fill="#EFEAF7" stroke="#7A689B" stroke-width="3.5"/><text x="169.8" y="322.1" text-anchor="middle" font-size="15" font-weight="800" fill="#7A689B" font-family="Verdana,Tahoma,sans-serif">6</text></g>
 
-      <g class="stn"><circle cx="276.9" cy="137.7" r="16.5" fill="#FFF7E3" stroke="#E0A100" stroke-width="3.5"/><text x="276.9" y="143.2" text-anchor="middle" font-size="15" font-weight="800" fill="#B07D00" font-family="Tahoma,sans-serif">٧</text></g>
-      <g><circle cx="200" cy="845" r="10" fill="#fff" stroke="#6C3AA6" stroke-width="3.5"/><text x="200" y="871" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6C3AA6" font-family="Tahoma,sans-serif">البداية</text></g>
-      <g transform="translate(224.7,91.1)"><ellipse cx="0" cy="27" rx="27" ry="6.5" fill="#000" opacity=".10"/><rect x="-23" y="-2" width="46" height="27" rx="5" fill="#C98A2E" stroke="#7E5312" stroke-width="2"/><path d="M -23 -2 a 23 17 0 0 1 46 0 z" fill="#E0A100" stroke="#7E5312" stroke-width="2"/><rect x="-23" y="6" width="46" height="5" fill="#F7CE5B"/><rect x="-6.5" y="1" width="13" height="15" rx="2" fill="#F7CE5B" stroke="#7E5312" stroke-width="1.6"/><circle cx="0" cy="9" r="2.3" fill="#7E5312"/><text x="0" y="-30" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7E5312" font-family="Tahoma,sans-serif">الكنز</text></g>
-      <g class="walk" style="transform:translate(-77.1px,614px);transition-delay:0.00s" data-tx="0" data-ty="0"><g class="bob" style="animation-delay:0.00s"><circle cx="300.7" cy="201.2" r="14.5" fill="#000" opacity=".10"/><circle cx="300.7" cy="199.7" r="14" fill="#fff"/><circle cx="300.7" cy="199.7" r="11.5" fill="#1E9E6A"/><text x="300.7" y="203.9" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="Tahoma,sans-serif">م</text></g></g><g class="walk" style="transform:translate(-102px,459.1px);transition-delay:0.13s" data-tx="0" data-ty="0"><g class="bob" style="animation-delay:0.19s"><circle cx="270" cy="383.5" r="14.5" fill="#000" opacity=".10"/><circle cx="270" cy="382" r="14" fill="#fff"/><circle cx="270" cy="382" r="11.5" fill="#6C3AA6"/><text x="270" y="386.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="Tahoma,sans-serif">ن</text></g></g><g class="walk" style="transform:translate(87.7px,546.8px);transition-delay:0.26s" data-tx="0" data-ty="0"><g class="bob" style="animation-delay:0.38s"><circle cx="135.9" cy="268.5" r="14.5" fill="#000" opacity=".10"/><circle cx="135.9" cy="267" r="14" fill="#fff"/><circle cx="135.9" cy="267" r="11.5" fill="#E0A100"/><text x="135.9" y="271.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="Tahoma,sans-serif">ع</text></g></g><g class="walk" style="transform:translate(-22.2px,261px);transition-delay:0.39s" data-tx="0" data-ty="0"><g class="bob" style="animation-delay:0.57s"><circle cx="190.2" cy="581.7" r="14.5" fill="#000" opacity=".10"/><circle cx="190.2" cy="580.2" r="14" fill="#fff"/><circle cx="190.2" cy="580.2" r="11.5" fill="#2D7DD2"/><text x="190.2" y="584.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="Tahoma,sans-serif">م</text></g></g><g class="walk" style="transform:translate(82.7px,314.9px);transition-delay:0.52s" data-tx="0" data-ty="0"><g class="bob" style="animation-delay:0.76s"><circle cx="140.9" cy="500.4" r="14.5" fill="#000" opacity=".10"/><circle cx="140.9" cy="498.9" r="14" fill="#fff"/><circle cx="140.9" cy="498.9" r="11.5" fill="#C2452D"/><text x="140.9" y="503.1" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="Tahoma,sans-serif">س</text></g></g><g class="walk" style="transform:translate(29px,192.7px);transition-delay:0.65s" data-tx="0" data-ty="0"><g class="bob" style="animation-delay:0.95s"><circle cx="139" cy="650" r="14.5" fill="#000" opacity=".10"/><circle cx="139" cy="648.5" r="14" fill="#fff"/><circle cx="139" cy="648.5" r="11.5" fill="#8A5A16"/><text x="139" y="652.7" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="Tahoma,sans-serif">ل</text></g></g>
+      <g class="stn"><circle cx="276.9" cy="137.7" r="16.5" fill="#FFF7E3" stroke="#E0A100" stroke-width="3.5"/><text x="276.9" y="143.2" text-anchor="middle" font-size="15" font-weight="800" fill="#B07D00" font-family="Verdana,Tahoma,sans-serif">7</text></g>
+      <g><circle cx="200" cy="845" r="10" fill="#fff" stroke="#6C3AA6" stroke-width="3.5"/><text x="200" y="871" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6C3AA6" font-family="Verdana,Tahoma,sans-serif">START</text></g>
+      <g transform="translate(224.7,91.1)"><ellipse cx="0" cy="27" rx="27" ry="6.5" fill="#000" opacity=".10"/><rect x="-23" y="-2" width="46" height="27" rx="5" fill="#C98A2E" stroke="#7E5312" stroke-width="2"/><path d="M -23 -2 a 23 17 0 0 1 46 0 z" fill="#E0A100" stroke="#7E5312" stroke-width="2"/><rect x="-23" y="6" width="46" height="5" fill="#F7CE5B"/><rect x="-6.5" y="1" width="13" height="15" rx="2" fill="#F7CE5B" stroke="#7E5312" stroke-width="1.6"/><circle cx="0" cy="9" r="2.3" fill="#7E5312"/><text x="0" y="-30" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7E5312" font-family="Verdana,Tahoma,sans-serif">TREASURE</text></g>
+      <g id="travelers"></g>
     </svg>
     <div class="legend">
-      <span><i style="background:#1E9E6A"></i>عدّى المحطة</span>
-      <span><i style="background:#E0A100"></i>واقف عندها</span>
-      <span><i style="background:#8E7BA8"></i>لسه مقفولة</span>
-      <span><i style="background:#6C3AA6"></i>الطالب</span>
+      <span><i style="background:#1E9E6A"></i>Station passed</span>
+      <span><i style="background:#E0A100"></i>Current station</span>
+      <span><i style="background:#7A689B"></i>Locked</span>
+      <span><i style="background:#6C3AA6"></i>Student</span>
     </div>
     <div class="units">
-      <b>١</b> الأعداد والقابلية للقسمة · <b>٢</b> الأعداد النسبية · <b>٣</b> الجبر · <b>٤</b> النسبة والتناسب ·
-      <b>٥</b> الهندسة · <b>٦</b> الإحصاء · <b>٧</b> الكنز 🎁
+      <b>1</b> Place value &amp; divisibility · <b>2</b> Rational numbers · <b>3</b> Algebra ·
+      <b>4</b> Ratio &amp; proportion · <b>5</b> Geometry · <b>6</b> Statistics · <b>7</b> Treasure 🎁
     </div>
   </div>
 
   <div class="card">
-    <h2>مين فين على الطريق؟</h2>
+    <h2>Who is where?</h2>
     <table>
-      <tr><th>الطالب</th><th>آخر محطة</th><th>الباقي</th><th>الكنز</th></tr>
-      <tr><td class="name">مروان</td><td class="at">٦</td><td>الوحدة ٧</td><td>🎁</td></tr>
-      <tr><td class="name">عمر</td><td class="at">٥</td><td>و٦ · و٧</td><td>—</td></tr>
-      <tr><td class="name">نور</td><td class="at">٤</td><td>و٥ · و٦ · و٧</td><td>—</td></tr>
-      <tr><td class="name">سيف</td><td class="at">٢</td><td>و٣ لـ و٧</td><td>—</td></tr>
-      <tr><td class="name">مريم</td><td class="at">٢</td><td>و٣ لـ و٧</td><td>—</td></tr>
-      <tr><td class="name">ليلى</td><td class="at">١</td><td>و٢ لـ و٧</td><td>—</td></tr>
+      <thead><tr><th>Student</th><th>Last station</th><th>Still to go</th><th>Treasure</th></tr></thead>
+      <tbody id="rows"></tbody>
     </table>
   </div>
 
   <div class="note">
-    <b>ده موك أب للعرض بس</b> — الأسماء وهمية، والطريق مرسوم ومش مربوط بالمنصة.
-    لو الشكل عجب مس نسمة، هنربطه بنفس الواجبات والامتحانات الموجودة، وكل طالب بيتحرك لمحطته الحقيقية.
+    This is a mock-up: names and data are made up, and nothing is connected to the portal yet.
   </div>
 </div>
+
 <script>
-  window.addEventListener('load', function(){
-    setTimeout(function(){
-      document.querySelectorAll('.walk').forEach(function(g){
-        g.style.transform='translate(0px,0px)';
-      });
-    }, 400);
+/* ============================================================
+   EDIT ONLY THIS BLOCK
+   name     : shown in the table
+   station  : 1 to 7 (7 = reached the treasure)
+   photo    : path to the picture, e.g. "photos/marawan.jpg".
+              Leave "" to show the first letter instead.
+   color    : circle colour used when there is no photo.
+   ============================================================ */
+var STUDENTS = [
+  { name: "Marawan", station: 6, photo: "", color: "#1E9E6A" },
+  { name: "Omar",    station: 5, photo: "", color: "#E0A100" },
+  { name: "Nour",    station: 4, photo: "", color: "#6C3AA6" },
+  { name: "Seif",    station: 2, photo: "", color: "#C2452D" },
+  { name: "Mariam",  station: 2, photo: "", color: "#2D7DD2" },
+  { name: "Laila",   station: 1, photo: "", color: "#8A5A16" }
+];
+/* ======================== END OF BLOCK ====================== */
+
+var STATION_AT = [0.075, 0.20, 0.325, 0.455, 0.585, 0.715, 0.935];
+
+function buildTravelers(){
+  var path = document.getElementById('trail');
+  var total = path.getTotalLength();
+  var layer = document.getElementById('travelers');
+  var startPt = path.getPointAtLength(total * 0.012);
+  layer.innerHTML = '';
+  STUDENTS.forEach(function(s, i){
+    var frac = STATION_AT[Math.max(0, Math.min(6, s.station - 1))];
+    var p  = path.getPointAtLength(total * frac);
+    var p2 = path.getPointAtLength(Math.min(total, total * (frac + 0.006)));
+    var dx = p2.x - p.x, dy = p2.y - p.y, len = Math.hypot(dx, dy) || 1;
+    var side = (i % 2 === 0) ? 1 : -1;
+    var x = p.x + (-dy / len) * 31 * side;
+    var y = p.y + ( dx / len) * 31 * side;
+
+    var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'walk');
+    g.style.transform = 'translate(' + startPt.x + 'px,' + startPt.y + 'px)';
+    g.style.transitionDelay = (i * 0.13).toFixed(2) + 's';
+
+    var inner = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    inner.setAttribute('class', 'bob');
+    inner.style.animationDelay = (i * 0.19).toFixed(2) + 's';
+
+    var shadow = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    shadow.setAttribute('r', '14.5'); shadow.setAttribute('cy', '1.5');
+    shadow.setAttribute('fill', '#000'); shadow.setAttribute('opacity', '.10');
+    inner.appendChild(shadow);
+
+    var ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    ring.setAttribute('r', '14'); ring.setAttribute('fill', '#fff');
+    inner.appendChild(ring);
+
+    if (s.photo) {
+      var img = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+      img.setAttribute('href', s.photo);
+      img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', s.photo);
+      img.setAttribute('x', '-11.5'); img.setAttribute('y', '-11.5');
+      img.setAttribute('width', '23'); img.setAttribute('height', '23');
+      img.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+      img.setAttribute('clip-path', 'url(#avclip)');
+      inner.appendChild(img);
+    } else {
+      var face = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      face.setAttribute('r', '11.5'); face.setAttribute('fill', s.color || '#6C3AA6');
+      inner.appendChild(face);
+      var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('y', '4.2'); t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('font-size', '12.5'); t.setAttribute('font-weight', '700');
+      t.setAttribute('fill', '#fff'); t.setAttribute('font-family', 'Verdana,Tahoma,sans-serif');
+      t.textContent = (s.name || '?').trim().charAt(0).toUpperCase();
+      inner.appendChild(t);
+    }
+    g.appendChild(inner);
+    layer.appendChild(g);
+
+    requestAnimationFrame(function(){
+      setTimeout(function(){ g.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }, 400);
+    });
   });
+}
+
+function buildTable(){
+  var body = document.getElementById('rows');
+  body.innerHTML = '';
+  STUDENTS.forEach(function(s){
+    var tr = document.createElement('tr');
+    var left = [];
+    for (var k = s.station + 1; k <= 7; k++) left.push(k);
+    tr.innerHTML = '<td class="name">' + s.name + '</td>' +
+                   '<td class="at">' + s.station + '</td>' +
+                   '<td>' + (left.length ? left.join(' · ') : '—') + '</td>' +
+                   '<td>' + (s.station >= 7 ? '🎁' : '—') + '</td>';
+    body.appendChild(tr);
+  });
+}
+
+window.addEventListener('load', function(){ buildTravelers(); buildTable(); });
 </script>
 </body>
 </html>
