@@ -375,6 +375,11 @@ function openAssign(id){
   if(String(S.kinds && S.kinds[id] || '') !== 'exam'){ loadAssign(id, null); return; }
   api('apiExamState', S.token, id).then(function(ex){
     var e = (ex && ex.ok && ex.exam) ? ex.exam : null;
+    var examHead = 'امتحان';
+    var _t = String((S.titles && S.titles[id]) || '');
+    var _m = _t.match(/الوحدة\s*[٠-٩0-9]+/);
+    if(_m){ examHead = 'امتحان ' + _m[0]; }
+    else if(_t){ examHead = _t.replace(/\s*\(.*\)\s*$/,'').replace(/\s*—\s*$/,''); }
     if(e && e.status !== 'open' && e.status !== 'running'){
       var msg = e.status === 'locked'
                   ? (e.reason === 'unanswered'
@@ -384,17 +389,12 @@ function openAssign(id){
                 e.status === 'closed' ? 'وقت الامتحان قفل.' :
                 e.status === 'done' ? 'إنت سلّمت الامتحان ده خلاص — محاولة واحدة بس.' :
                 e.status === 'expired' ? 'الوقت خلص.' : 'الامتحان مش متاح دلوقتي.';
-      render('<div class="card"><div style="font-weight:800">امتحان</div><div class="muted" style="margin-top:8px">' + esc(msg) + '</div>' +
+      render('<div class="card"><div style="font-weight:800">' + examHead + '</div><div class="muted" style="margin-top:8px">' + esc(msg) + '</div>' +
         '' +
         '<div style="height:8px"></div><button class="btn ghost" onclick="screenList()">رجوع</button></div>');
       return;
     }
     if(e && e.status === 'open'){
-      var examHead = 'امتحان';
-      var _t = String((S.titles && S.titles[id]) || '');
-      var _m = _t.match(/الوحدة\s*[٠-٩0-9]+/);
-      if(_m){ examHead = 'امتحان ' + _m[0]; }
-      else if(_t){ examHead = _t.replace(/\s*\(.*\)\s*$/,'').replace(/\s*—\s*$/,''); }
       render('<div class="card"><div style="font-weight:800">' + examHead + '</div><div class="muted" style="margin-top:6px">عندك ' + e.minutes + ' دقيقة من أول ما تدوس «ابدأ». محاولة واحدة بس، والوقت مش بيقف.</div><div style="height:12px"></div><button class="btn" onclick="startExam(\'' + id + '\')">ابدأ الامتحان</button><button class="btn ghost" style="margin-inline-start:8px" onclick="screenList()">رجوع</button></div>');
       return;
     }
@@ -1166,5 +1166,6 @@ function adminResults(){
 </html>
 <script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="fd2d3215-ec90-4414-bf89-6dd29752e640" data-app-host="app.netlify.com" data-account-tier="free"></script>
 <script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="fd2d3215-ec90-4414-bf89-6dd29752e640" data-app-host="app.netlify.com" data-account-tier="free"></script>
+
 
 
