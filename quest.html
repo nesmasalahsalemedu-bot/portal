@@ -29,16 +29,46 @@
   td.name{text-align:left;font-weight:700;white-space:nowrap}
   .at{font-weight:800;color:var(--p)}
   .note{background:#FFF8E6;border:1px solid #F2DFA8;color:#7A5B00;border-radius:12px;padding:10px;font-size:11.5px;line-height:1.7;margin-top:12px}
+
+  .gate{position:fixed;inset:0;background:#EEF5EA;display:none;align-items:center;justify-content:center;padding:20px;z-index:99}
+  .gatebox{background:#fff;border-radius:18px;padding:22px 18px;max-width:330px;width:100%;text-align:center;box-shadow:0 10px 34px rgba(36,27,51,.16)}
+  .gatebox h2{margin:0 0 6px;font-size:17px}
+  .gatebox p{margin:0 0 14px;font-size:12.5px;color:#6E6480;line-height:1.6}
+  .gatebox input{width:100%;padding:13px;border:2px solid #E4DDF0;border-radius:12px;font-size:18px;text-align:center;letter-spacing:6px}
+  .gatebox input:focus{outline:none;border-color:#6C3AA6}
+  .gatebox button{margin-top:10px;width:100%;padding:13px;border:0;border-radius:12px;background:#6C3AA6;color:#fff;font-size:15px;font-weight:700}
+  .err{color:#C2452D;font-size:12px;margin-top:8px;min-height:16px}
+  .filters{display:flex;gap:6px;justify-content:center;padding:11px 8px 0;flex-wrap:wrap}
+  .filters button{border:1.5px solid #E4DDF0;background:#fff;color:#6E6480;border-radius:999px;padding:5px 13px;font-size:12px;font-weight:700}
+  .filters button.on{background:#6C3AA6;border-color:#6C3AA6;color:#fff}
+  .cnt{font-size:11px;color:#6E6480;font-weight:600}
+  td.gr{font-size:10.5px;color:#6E6480;font-weight:700}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div id="gate">
+  <div class="gatebox">
+    <h2>Class code</h2>
+    <p>Enter the code your teacher gave you to open the journey map.</p>
+    <input id="code" type="tel" inputmode="numeric" maxlength="12" placeholder="0000">
+    <button id="go">Open the map</button>
+    <div class="err" id="err"></div>
+  </div>
+</div>
+<div class="wrap" id="app" style="display:none">
   <header>
     <h1>Nesma's Math Corner — The Journey</h1>
     <p>Draft mock-up · demo names and demo data</p>
   </header>
 
   <div class="mapcard">
+    <div class="filters">
+      <button data-grade="all" class="on">All</button>
+      <button data-grade="G6">G6</button>
+      <button data-grade="P1">P1</button>
+      <button data-grade="P2">P2</button>
+      <button data-grade="S1">S1</button>
+    </div>
     <svg id="map" viewBox="0 0 400 880" role="img" aria-label="Journey map with seven stations and a treasure">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF5FF"/><stop offset="1" stop-color="#F2FBEC"/></linearGradient>
@@ -126,9 +156,9 @@
   </div>
 
   <div class="card">
-    <h2>Who is where?</h2>
+    <h2>Who is where? <span id="count" class="cnt"></span></h2>
     <table>
-      <thead><tr><th>Student</th><th>Last station</th><th>Still to go</th><th>Treasure</th></tr></thead>
+      <thead><tr><th>Student</th><th>Grade</th><th>Station</th><th>Still to go</th><th>Treasure</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -148,95 +178,180 @@
    color    : circle colour used when there is no photo.
    ============================================================ */
 var STUDENTS = [
-  { name: "Marawan", station: 6, photo: "", color: "#1E9E6A" },
-  { name: "Omar",    station: 5, photo: "", color: "#E0A100" },
-  { name: "Nour",    station: 4, photo: "", color: "#6C3AA6" },
-  { name: "Seif",    station: 2, photo: "", color: "#C2452D" },
-  { name: "Mariam",  station: 2, photo: "", color: "#2D7DD2" },
-  { name: "Laila",   station: 1, photo: "", color: "#8A5A16" }
+  { name: "مروان ايمن", grade: "G6", station: 2, photo: "", color: "#1E9E6A" },
+  { name: "Aser Hussein Ahmed", grade: "P1", station: 1, photo: "", color: "#E0A100" },
+  { name: "ريهام عصام عمر", grade: "P1", station: 1, photo: "", color: "#6C3AA6" },
+  { name: "ريتال ثابت", grade: "P2", station: 1, photo: "", color: "#C2452D" },
+  { name: "أحمد رمضان", grade: "G6", station: 1, photo: "", color: "#2D7DD2" },
+  { name: "سلطان حسين", grade: "G6", station: 1, photo: "", color: "#8A5A16" },
+  { name: "طلال حسين", grade: "G6", station: 1, photo: "", color: "#0E7490" },
+  { name: "ريتال حسين", grade: "P2", station: 1, photo: "", color: "#9333EA" },
+  { name: "محمد عصام", grade: "G6", station: 2, photo: "", color: "#B45309" },
+  { name: "Oday wael", grade: "G6", station: 1, photo: "", color: "#15803D" },
+  { name: "جودي محمد أحمد", grade: "S1", station: 1, photo: "", color: "#1E9E6A" },
+  { name: "Juwyriya Mahmoud", grade: "G6", station: 2, photo: "", color: "#E0A100" },
+  { name: "احمد محمد طلبه", grade: "P1", station: 1, photo: "", color: "#6C3AA6" },
+  { name: "ادم صفوت احمد", grade: "G6", station: 1, photo: "", color: "#C2452D" },
+  { name: "Adam Mohamed Hanfy", grade: "G6", station: 2, photo: "", color: "#2D7DD2" },
+  { name: "mohamed Mahmoud", grade: "G6", station: 1, photo: "", color: "#8A5A16" },
+  { name: "Obay Hassan", grade: "G6", station: 1, photo: "", color: "#0E7490" },
+  { name: "يحيي محمد امام", grade: "S1", station: 1, photo: "", color: "#9333EA" },
+  { name: "آلاء محمد أحمد باوة", grade: "G6", station: 1, photo: "", color: "#B45309" }
 ];
 /* ======================== END OF BLOCK ====================== */
 
-var STATION_AT = [0.075, 0.20, 0.325, 0.455, 0.585, 0.715, 0.935];
+/* Put a class code here to lock the page, e.g. "4821". Empty = open. */
+var CLASS_CODE = "";
 
-function buildTravelers(){
+var STATION_AT = [0.075, 0.20, 0.325, 0.455, 0.585, 0.715, 0.935];
+var currentGrade = "all";
+
+function visible() {
+  return STUDENTS.filter(function (s) { return currentGrade === "all" || s.grade === currentGrade; });
+}
+
+function buildTravelers() {
   var path = document.getElementById('trail');
   var total = path.getTotalLength();
   var layer = document.getElementById('travelers');
   var startPt = path.getPointAtLength(total * 0.012);
   layer.innerHTML = '';
-  STUDENTS.forEach(function(s, i){
-    var frac = STATION_AT[Math.max(0, Math.min(6, s.station - 1))];
-    var p  = path.getPointAtLength(total * frac);
+
+  var groups = {};
+  visible().forEach(function (s) {
+    var k = Math.max(1, Math.min(7, s.station || 1));
+    (groups[k] = groups[k] || []).push(s);
+  });
+
+  var order = 0;
+  Object.keys(groups).forEach(function (k) {
+    var g = groups[k];
+    var frac = STATION_AT[Number(k) - 1];
+    var p = path.getPointAtLength(total * frac);
     var p2 = path.getPointAtLength(Math.min(total, total * (frac + 0.006)));
     var dx = p2.x - p.x, dy = p2.y - p.y, len = Math.hypot(dx, dy) || 1;
-    var side = (i % 2 === 0) ? 1 : -1;
-    var x = p.x + (-dy / len) * 31 * side;
-    var y = p.y + ( dx / len) * 31 * side;
+    var nx = -dy / len, ny = dx / len;
+    if ((p.x < 200 && nx > 0) || (p.x >= 200 && nx < 0)) { nx = -nx; ny = -ny; }
+    var tx = dx / len, ty = dy / len;
 
-    var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    g.setAttribute('class', 'walk');
-    g.style.transform = 'translate(' + startPt.x + 'px,' + startPt.y + 'px)';
-    g.style.transitionDelay = (i * 0.13).toFixed(2) + 's';
+    g.forEach(function (s, i) {
+      var col = (i % 3) - 1;
+      var row = Math.floor(i / 3);
+      var push = 34 + row * 27;
+      var slide = col * 27;
+      var x = p.x + nx * push + tx * slide;
+      var y = p.y + ny * push + ty * slide;
 
-    var inner = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    inner.setAttribute('class', 'bob');
-    inner.style.animationDelay = (i * 0.19).toFixed(2) + 's';
+      var el = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      el.setAttribute('class', 'walk');
+      el.style.transform = 'translate(' + startPt.x + 'px,' + startPt.y + 'px)';
+      el.style.transitionDelay = (order * 0.06).toFixed(2) + 's';
+      order++;
 
-    var shadow = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    shadow.setAttribute('r', '14.5'); shadow.setAttribute('cy', '1.5');
-    shadow.setAttribute('fill', '#000'); shadow.setAttribute('opacity', '.10');
-    inner.appendChild(shadow);
+      var inner = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      inner.setAttribute('class', 'bob');
+      inner.style.animationDelay = (i * 0.15).toFixed(2) + 's';
 
-    var ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    ring.setAttribute('r', '14'); ring.setAttribute('fill', '#fff');
-    inner.appendChild(ring);
+      var shadow = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      shadow.setAttribute('r', '11.5'); shadow.setAttribute('cy', '1.2');
+      shadow.setAttribute('fill', '#000'); shadow.setAttribute('opacity', '.10');
+      inner.appendChild(shadow);
 
-    if (s.photo) {
-      var img = document.createElementNS('http://www.w3.org/2000/svg', 'image');
-      img.setAttribute('href', s.photo);
-      img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', s.photo);
-      img.setAttribute('x', '-11.5'); img.setAttribute('y', '-11.5');
-      img.setAttribute('width', '23'); img.setAttribute('height', '23');
-      img.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-      img.setAttribute('clip-path', 'url(#avclip)');
-      inner.appendChild(img);
-    } else {
-      var face = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      face.setAttribute('r', '11.5'); face.setAttribute('fill', s.color || '#6C3AA6');
-      inner.appendChild(face);
-      var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-      t.setAttribute('y', '4.2'); t.setAttribute('text-anchor', 'middle');
-      t.setAttribute('font-size', '12.5'); t.setAttribute('font-weight', '700');
-      t.setAttribute('fill', '#fff'); t.setAttribute('font-family', 'Verdana,Tahoma,sans-serif');
-      t.textContent = (s.name || '?').trim().charAt(0).toUpperCase();
-      inner.appendChild(t);
-    }
-    g.appendChild(inner);
-    layer.appendChild(g);
+      var ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      ring.setAttribute('r', '11'); ring.setAttribute('fill', '#fff');
+      inner.appendChild(ring);
 
-    requestAnimationFrame(function(){
-      setTimeout(function(){ g.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }, 400);
+      if (s.photo) {
+        var img = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+        img.setAttribute('href', s.photo);
+        img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', s.photo);
+        img.setAttribute('x', '-9'); img.setAttribute('y', '-9');
+        img.setAttribute('width', '18'); img.setAttribute('height', '18');
+        img.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+        img.setAttribute('clip-path', 'url(#avclip)');
+        inner.appendChild(img);
+      } else {
+        var face = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        face.setAttribute('r', '9'); face.setAttribute('fill', s.color || '#6C3AA6');
+        inner.appendChild(face);
+        var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.setAttribute('y', '3.6'); t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('font-size', '10.5'); t.setAttribute('font-weight', '700');
+        t.setAttribute('fill', '#fff'); t.setAttribute('font-family', 'Verdana,Tahoma,sans-serif');
+        t.textContent = (s.name || '?').trim().charAt(0).toUpperCase();
+        inner.appendChild(t);
+      }
+      el.appendChild(inner);
+      layer.appendChild(el);
+
+      setTimeout(function () { el.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }, 400);
     });
   });
 }
 
-function buildTable(){
+function buildTable() {
   var body = document.getElementById('rows');
   body.innerHTML = '';
-  STUDENTS.forEach(function(s){
-    var tr = document.createElement('tr');
+  var list = visible().slice().sort(function (a, b) {
+    if (b.station !== a.station) return b.station - a.station;
+    return a.name.localeCompare(b.name, 'ar');
+  });
+  list.forEach(function (s) {
     var left = [];
-    for (var k = s.station + 1; k <= 7; k++) left.push(k);
+    for (var k = (s.station || 1) + 1; k <= 7; k++) left.push(k);
+    var tr = document.createElement('tr');
     tr.innerHTML = '<td class="name">' + s.name + '</td>' +
-                   '<td class="at">' + s.station + '</td>' +
-                   '<td>' + (left.length ? left.join(' · ') : '—') + '</td>' +
-                   '<td>' + (s.station >= 7 ? '🎁' : '—') + '</td>';
+                   '<td class="gr">' + (s.grade || '') + '</td>' +
+                   '<td class="at">' + (s.station || 1) + '</td>' +
+                   '<td>' + (left.length ? left.join(' &middot; ') : '&mdash;') + '</td>' +
+                   '<td>' + ((s.station || 1) >= 7 ? '&#127873;' : '&mdash;') + '</td>';
     body.appendChild(tr);
   });
+  document.getElementById('count').textContent = list.length + ' students';
 }
 
-window.addEventListener('load', function(){ buildTravelers(); buildTable(); });
+function render() { buildTravelers(); buildTable(); }
+
+function start() {
+  document.getElementById('gate').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  render();
+}
+
+function showGate() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('gate').style.display = 'flex';
+  document.getElementById('code').focus();
+}
+
+function tryCode() {
+  var v = document.getElementById('code').value.trim();
+  if (!CLASS_CODE || v === CLASS_CODE) {
+    sessionStorage.setItem('quest_ok', '1');
+    start();
+  } else {
+    document.getElementById('err').textContent = 'Wrong code, try again.';
+  }
+}
+
+window.addEventListener('load', function () {
+  var preview = /[?&]lock=1/.test(location.search);
+  var ok = !CLASS_CODE || sessionStorage.getItem('quest_ok') === '1';
+  if (preview || !ok) { showGate(); } else { start(); }
+
+  document.querySelectorAll('.filters button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.filters button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      currentGrade = b.getAttribute('data-grade');
+      render();
+    });
+  });
+  document.getElementById('code').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') tryCode();
+  });
+  document.getElementById('go').addEventListener('click', tryCode);
+});
 </script>
 </body>
 </html>
