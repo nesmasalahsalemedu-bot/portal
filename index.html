@@ -242,9 +242,10 @@ function screenList(){
     if(!r.list.length){
       html += '<div class="card muted">مفيش واجبات منشورة لصفك دلوقتي.</div>';
     }
-    S.kinds = {};
+    S.kinds = {}; S.titles = {};
     r.list.forEach(function(a){
       S.kinds[a.id] = String(a.kind || '');
+      S.titles[a.id] = String(a.title || '');
       var hid = !!a.resultHidden || a.percent == null;
       html += '<div class="card"><div class="row"><div style="font-weight:700">' + esc(a.title) + '</div>' +
         (String(a.kind||'') === 'exam'
@@ -377,8 +378,8 @@ function openAssign(id){
     if(e && e.status !== 'open' && e.status !== 'running'){
       var msg = e.status === 'locked'
                   ? (e.reason === 'unanswered'
-                      ? 'لسه فيه أسئلة من غير إجابة في الواجبين. كمّلهم كلهم (٧٢ سؤال) والامتحان يفتح.'
-                      : 'درجتك في الواجبين ' + (e.correct||0) + ' من ' + (e.totalQ||72) + '. الامتحان بيفتح من ' + (e.minCorrect||60) + ' صح. ذاكر الحاجات اللي غلطت فيها وحاول تاني في الواجب.')
+                      ? 'لسه فيه أسئلة من غير إجابة' + (e.totalQ ? ' (' + e.totalQ + ' سؤال)' : '') + '. كمّل الواجب كله والامتحان يفتح.'
+                      : 'درجتك في الواجب ' + (e.correct||0) + (e.totalQ ? ' من ' + e.totalQ : '') + '.' + (e.minCorrect ? ' الامتحان بيفتح من ' + e.minCorrect + ' صح.' : '') + ' ذاكر الحاجات اللي غلطت فيها وحاول تاني في الواجب.')
                   :
                 e.status === 'closed' ? 'وقت الامتحان قفل.' :
                 e.status === 'done' ? 'إنت سلّمت الامتحان ده خلاص — محاولة واحدة بس.' :
@@ -389,7 +390,11 @@ function openAssign(id){
       return;
     }
     if(e && e.status === 'open'){
-      render('<div class="card"><div style="font-weight:800">امتحان الوحدة ١</div><div class="muted" style="margin-top:6px">عندك ' + e.minutes + ' دقيقة من أول ما تدوس «ابدأ». محاولة واحدة بس، والوقت مش بيقف.</div><div style="height:12px"></div><button class="btn" onclick="startExam(\'' + id + '\')">ابدأ الامتحان</button><button class="btn ghost" style="margin-inline-start:8px" onclick="screenList()">رجوع</button></div>');
+      var examHead = 'امتحان';
+      var _t = String((S.titles && S.titles[id]) || '');
+      var _m = _t.match(/الوحدة\s*[٠-٩0-9]+/);
+      if(_m){ examHead = 'امتحان ' + _m[0]; }
+      render('<div class="card"><div style="font-weight:800">' + examHead + '</div><div class="muted" style="margin-top:6px">عندك ' + e.minutes + ' دقيقة من أول ما تدوس «ابدأ». محاولة واحدة بس، والوقت مش بيقف.</div><div style="height:12px"></div><button class="btn" onclick="startExam(\'' + id + '\')">ابدأ الامتحان</button><button class="btn ghost" style="margin-inline-start:8px" onclick="screenList()">رجوع</button></div>');
       return;
     }
     loadAssign(id, e);
@@ -1160,3 +1165,4 @@ function adminResults(){
 </html>
 <script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="fd2d3215-ec90-4414-bf89-6dd29752e640" data-app-host="app.netlify.com" data-account-tier="free"></script>
 <script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="fd2d3215-ec90-4414-bf89-6dd29752e640" data-app-host="app.netlify.com" data-account-tier="free"></script>
+
