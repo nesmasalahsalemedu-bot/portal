@@ -217,7 +217,7 @@ function buildTravelers() {
     g.forEach(function (s, i) {
       var col = (i % 3) - 1;
       var row = Math.floor(i / 3);
-      var push = 36 + row * 26;
+      var push = (dirY !== 0 ? 96 : 36) + row * 26;
       var slide = col * 26;
       var x = p.x + dirX * push + (dirY !== 0 ? slide : 0);
       var y = p.y + dirY * push + (dirY === 0 ? slide : 0);
