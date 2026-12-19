@@ -30,15 +30,7 @@
   .at{font-weight:800;color:var(--p)}
   .note{background:#FFF8E6;border:1px solid #F2DFA8;color:#7A5B00;border-radius:12px;padding:10px;font-size:11.5px;line-height:1.7;margin-top:12px}
 
-  .gate{position:fixed;inset:0;background:#EEF5EA;display:none;align-items:center;justify-content:center;padding:20px;z-index:99}
-  .gatebox{background:#fff;border-radius:18px;padding:22px 18px;max-width:330px;width:100%;text-align:center;box-shadow:0 10px 34px rgba(36,27,51,.16)}
-  .gatebox h2{margin:0 0 6px;font-size:17px}
-  .gatebox p{margin:0 0 14px;font-size:12.5px;color:#6E6480;line-height:1.6}
-  .gatebox input{width:100%;padding:13px;border:2px solid #E4DDF0;border-radius:12px;font-size:18px;text-align:center;letter-spacing:6px}
-  .gatebox input:focus{outline:none;border-color:#6C3AA6}
-  .gatebox button{margin-top:10px;width:100%;padding:13px;border:0;border-radius:12px;background:#6C3AA6;color:#fff;font-size:15px;font-weight:700}
-  .err{color:#C2452D;font-size:12px;margin-top:8px;min-height:16px}
-  .filters{display:flex;gap:6px;justify-content:center;padding:11px 8px 0;flex-wrap:wrap}
+    .filters{display:flex;gap:6px;justify-content:center;padding:11px 8px 0;flex-wrap:wrap}
   .filters button{border:1.5px solid #E4DDF0;background:#fff;color:#6E6480;border-radius:999px;padding:5px 13px;font-size:12px;font-weight:700}
   .filters button.on{background:#6C3AA6;border-color:#6C3AA6;color:#fff}
   .cnt{font-size:11px;color:#6E6480;font-weight:600}
@@ -46,16 +38,7 @@
 </style>
 </head>
 <body>
-<div id="gate">
-  <div class="gatebox">
-    <h2>Class code</h2>
-    <p>Enter the code your teacher gave you to open the journey map.</p>
-    <input id="code" type="tel" inputmode="numeric" maxlength="12" placeholder="0000">
-    <button id="go">Open the map</button>
-    <div class="err" id="err"></div>
-  </div>
-</div>
-<div class="wrap" id="app" style="display:none">
+<div class="wrap" id="app">
   <header>
     <h1>Nesma's Math Corner — The Journey</h1>
     <p>Draft mock-up · demo names and demo data</p>
@@ -200,9 +183,6 @@ var STUDENTS = [
 ];
 /* ======================== END OF BLOCK ====================== */
 
-/* Put a class code here to lock the page, e.g. "4821". Empty = open. */
-var CLASS_CODE = "";
-
 var STATION_AT = [0.075, 0.20, 0.325, 0.455, 0.585, 0.715, 0.935];
 var currentGrade = "all";
 
@@ -312,32 +292,8 @@ function buildTable() {
 
 function render() { buildTravelers(); buildTable(); }
 
-function start() {
-  document.getElementById('gate').style.display = 'none';
-  document.getElementById('app').style.display = 'block';
-  render();
-}
-
-function showGate() {
-  document.getElementById('app').style.display = 'none';
-  document.getElementById('gate').style.display = 'flex';
-  document.getElementById('code').focus();
-}
-
-function tryCode() {
-  var v = document.getElementById('code').value.trim();
-  if (!CLASS_CODE || v === CLASS_CODE) {
-    sessionStorage.setItem('quest_ok', '1');
-    start();
-  } else {
-    document.getElementById('err').textContent = 'Wrong code, try again.';
-  }
-}
-
 window.addEventListener('load', function () {
-  var preview = /[?&]lock=1/.test(location.search);
-  var ok = !CLASS_CODE || sessionStorage.getItem('quest_ok') === '1';
-  if (preview || !ok) { showGate(); } else { start(); }
+  render();
 
   document.querySelectorAll('.filters button').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -347,10 +303,6 @@ window.addEventListener('load', function () {
       render();
     });
   });
-  document.getElementById('code').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') tryCode();
-  });
-  document.getElementById('go').addEventListener('click', tryCode);
 });
 </script>
 </body>
