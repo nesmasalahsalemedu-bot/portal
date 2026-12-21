@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ريفيجن على مقاسك · Nesma's Math Corner</title>
+<style>
+  :root{
+    --p:#6C3AA6; --p2:#8E5BC8; --bg:#F6F3FB; --ink:#241B35; --mut:#6E6480;
+    --ok:#1E9E6A; --bad:#D94A4A; --card:#fff; --line:#E7E0F2; --gold:#C9A227;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.65}
+  .wrap{max-width:620px;margin:0 auto;padding:0 14px 44px}
+  header{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:18px 14px;border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(108,58,166,.22)}
+  header .inner{max-width:620px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  header h1{margin:0;font-size:18px;font-weight:700}
+  header .sub{font-size:12.5px;opacity:.92}
+  header .who{font-size:12px;background:rgba(255,255,255,.16);padding:6px 10px;border-radius:10px;white-space:nowrap}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:700;background:var(--p);color:#fff;cursor:pointer;font-family:inherit}
+  .btn:disabled{opacity:.55}
+  .btn.ghost{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+  .btn.gold{background:linear-gradient(135deg,#D9B23A,#C9A227);color:#2B1F02}
+  .btn.small{padding:10px 12px;font-size:14px;border-radius:11px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 8px rgba(36,27,53,.05)}
+  .card.gold{border-color:#EBD79A;box-shadow:0 2px 10px rgba(201,162,39,.12)}
+  label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px;color:var(--mut)}
+  textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink);resize:vertical}
+  input,select{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p2)}
+  .err{background:#FDECEC;color:#9B2C2C;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+  .ok{background:#E9F7F0;color:#166B49;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+  .warn{background:#FFF7E3;color:#7A5A05;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+  .muted{color:var(--mut);font-size:13.5px}
+  .h{font-weight:800;font-size:17px;margin-bottom:4px}
+  .kicker{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.5px;margin-bottom:2px}
+  .chip{display:inline-block;background:#fff;border:1.5px solid var(--line);color:var(--p);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600;margin:4px 4px 0 0;cursor:pointer}
+  .chip:active{background:#F1EAFA}
+  .step{border-right:4px solid var(--p2);background:#FBF9FE;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15.5px}
+  .step .n{font-size:11.5px;font-weight:800;color:var(--p);display:block;margin-bottom:2px}
+  .ex{font-size:16px;font-weight:700;direction:ltr;text-align:left;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+  .term{font-weight:800;color:var(--p);direction:ltr;unicode-bidi:embed}
+  .opt{display:block;width:100%;text-align:right;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:16px;font-family:inherit;cursor:pointer;color:var(--ink)}
+  .opt.ltr{direction:ltr;text-align:left}
+  .opt:active{background:#F1EAFA}
+  .opt.right{border-color:var(--ok);background:#E9F7F0}
+  .opt.wrong{border-color:var(--bad);background:#FDECEC}
+  .opt:disabled{cursor:default}
+  .qnum{font-size:12px;font-weight:800;color:var(--gold)}
+  .foot{text-align:center;color:var(--mut);font-size:12.5px;margin-top:18px}
+  .bar{height:8px;background:#EDE7F6;border-radius:99px;overflow:hidden;margin:8px 0 2px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--gold));border-radius:99px;transition:width .3s}
+  a{color:var(--p);font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="inner">
+  <div><h1>Nesma's Math Corner</h1><div class="sub">ريفيجن على مقاسك · مس نسمة</div></div>
+  <div class="who" id="who"></div>
+</div></header>
+<div class="wrap" id="app"></div>
+<div class="foot">اكتب مشكلتك، والمنصة تجهّز لك ريفيجن عليها: شرح، مثال محلول، وسؤال تتحل عليه.</div>
+<script>
+/* ---------- platform session (same storage as the portal) ---------- */
+var S = {
+  token: localStorage.getItem('np_token') || '',
+  student: JSON.parse(localStorage.getItem('np_student') || 'null'),
+  skill: null, qIndex: 0, solved: {}, current: null, attempts: {}
+};
+var API_URL = 'https://script.google.com/macros/s/AKfycbx9U2egLb6JeVsgwBGmpJF0m_7R4DNrt0OZfPhqxKwTZ5PpCnmXHDQeZkt4lZEw1SHpiQ/exec';
+function apiJsonp(fn, args){
+  return new Promise(function(res, rej){
+    window.__jpn = window.__jpn || 0;
+    var cb = "_cb" + (++window.__jpn);
+    var s = document.createElement('script');
+    var done = false;
+    window[cb] = function(d){ done = true; cleanup(); res(d); };
+    function cleanup(){
+      try { delete window[cb]; } catch(e){ window[cb] = undefined; }
+      if(s.parentNode) s.parentNode.removeChild(s);
+    }
+    s.onerror = function(){ if(done) return; cleanup(); rej(new Error('network')); };
+    s.src = API_URL + '?action=' + encodeURIComponent(fn) + '&args=' + encodeURIComponent(JSON.stringify(args)) + '&callback=' + cb + '&_=' + Date.now();
+    document.head.appendChild(s);
+    setTimeout(function(){ if(done) return; cleanup(); rej(new Error('timeout')); }, 45000);
+  });
+}
+function api(fn){
+  var args = Array.prototype.slice.call(arguments, 1);
+  return fetch(API_URL, {
+    method: 'POST',
+    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    body: JSON.stringify({action: fn, args: args}),
+    redirect: 'follow'
+  }).then(function(r){
+    if(!r.ok) throw new Error('http ' + r.status);
+    return r.text();
+  }).then(function(t){
+    try { return JSON.parse(t); }
+    catch(e){ return apiJsonp(fn, args); }
+  }).catch(function(){
+    return apiJsonp(fn, args);
+  });
+}
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function render(html){ el('app').innerHTML = html; window.scrollTo(0,0); }
+function who(){ el('who').textContent = S.student ? (S.student.name.split(' ')[0] + ' · ' + (S.student.gradeLabel||'')) : ''; }
+</script>
+<script>
+/* ============ knowledge base: skills, explanation, worked example, practice ============ */
+var KB = [
+{id:'divisibility', ar:'قواعد القسمة', en:'Divisibility Rules', unit:'Unit 1 · Divisibility', kw:['قواعد القسمة','يقبل القسمة','القسمة','divisible','divisibility','يقبل القسمه','على 3','على 9','ازاي اعرف يقبل'],
+ explain:[
+  'القواعد دي بتوفر عليك القسمة المطولة: بدل ما تقسم الرقم، بص على أرقامه وقول على طول <span class="term">divisible</span> ولا لأ.',
+  '<span class="term">divisible by 2</span>: آخر رقم يكون زوجي (0، 2، 4، 6، 8).',
+  '<span class="term">divisible by 3</span>: اجمع أرقام الرقم، لو المجموع يقبل القسمة على 3 يبقى الرقم كله يقبل.',
+  '<span class="term">divisible by 9</span>: نفس الفكرة، بس المجموع لازم يقبل القسمة على 9.',
+  '<span class="term">divisible by 4</span>: آخر رقمين بس هما اللي يهمّوك.',
+  '<span class="term">divisible by 5</span>: آخر رقم 0 أو 5. و<span class="term">divisible by 10</span>: آخر رقم 0.',
+  '<span class="term">divisible by 6</span>: لازم الشرطين مع بعض، يقبل على 2 ويقبل على 3.'
+ ],
+ example:{q:'Is 3,456 divisible by 3 and by 9?', steps:[
+  {n:'الخطوة ١', t:'اجمع الأرقام: 3 + 4 + 5 + 6 = <b>18</b>.'},
+  {n:'الخطوة ٢', t:'18 ÷ 3 = 6 من غير باقي، يبقى الرقم <span class="term">divisible by 3</span>.'},
+  {n:'الخطوة ٣', t:'18 ÷ 9 = 2 كمان، يبقى الرقم <span class="term">divisible by 9</span> برضه.'}
+ ], ans:'آه، 3,456 يقبل القسمة على 3 وعلى 9.'},
+ qs:[
+  {type:'mcq', text:'Which number is divisible by 6?', choices:[
+    {t:'4,321', why:'ده رقم فردي، فمش <span class="term">divisible by 2</span> من الأساس، ويبقى مش على 6.'},
+    {t:'5,238', why:'زوجي، ومجموع أرقامه 5 + 2 + 3 + 8 = 18 ويقبل القسمة على 3. الشرطين اتحققوا.'},
+    {t:'7,415', why:'فردي، ومجموع أرقامه 7 + 4 + 1 + 5 = 17 مش بيقبل القسمة على 3.'},
+    {t:'9,200', why:'زوجي، بس مجموع أرقامه 9 + 2 + 0 + 0 = 11 مش بيقبل القسمة على 3.'}
+   ], ans:1, hint:'شرط 6 = شرطين مع بعض: زوجي + مجموع الأرقام يقبل القسمة على 3.',
+   sol:['5,238 آخر رقم 8، يبقى زوجي.','5 + 2 + 3 + 8 = 18، و18 ÷ 3 = 6، يبقى يقبل القسمة على 3.','الشرطين مع بعض، يبقى divisible by 6.']},
+  {type:'mcq', text:'Which number is divisible by 9?', choices:[
+    {t:'4,536', why:'4 + 5 + 3 + 6 = 18، و18 ÷ 9 = 2، يبقى يقبل القسمة على 9.'},
+    {t:'1,234', why:'مجموع أرقامه 1 + 2 + 3 + 4 = 10، و10 مش بتقبل القسمة على 9.'},
+    {t:'5,555', why:'المجموع 5 + 5 + 5 + 5 = 20، مش بيقبل القسمة على 9.'},
+    {t:'8,888', why:'المجموع 8 + 8 + 8 + 8 = 32، مش بيقبل القسمة على 9.'}
+   ], ans:0, hint:'اجمع الأرقام الأول، وبعدين اقسم المجموع على 9.',
+   sol:['اجمع أرقام كل رقم.','4 + 5 + 3 + 6 = 18.','18 ÷ 9 = 2، يبقى 4,536 divisible by 9.']}
+ ]},
+
+{id:'prime-factorization', ar:'التحليل لعوامل أولية', en:'Prime Factorization', unit:'Unit 1 · Factors and Multiples', kw:['اولي','أولي','prime','factorization','تحليل','شجرة العوامل','factor tree','عوامل اولية','عوامل أولية','اسس','exponent'],
+ explain:[
+  '<span class="term">prime number</span> هو رقم عنده عاملين بس: 1 ونفسه، زي 2، 3، 5، 7، 11. الواحد مش أولي، و4 مش أولي لأن 2 × 2 = 4.',
+  '<span class="term">prime factorization</span> يعني تكتب الرقم على شكل ضرب أرقام أولية بس.',
+  'استخدم <span class="term">factor tree</span>: اقسم على أصغر عدد أولي يقبل القسمة عليه، وكمّل لحد ما كل الأطراف تبقى أرقام أولية.',
+  'الأرقام المتكررة بتتكتب بالأس: 2 × 2 × 2 = <span class="term">2³</span>.',
+  'دايماً راجع نفسك بالضرب في الآخر: لازم ترجع لنفس الرقم الأصلي.'
+ ],
+ example:{q:'Prime factorization of 72', steps:[
+  {n:'الخطوة ١', t:'72 = 8 × 9.'},
+  {n:'الخطوة ٢', t:'8 = 2 × 2 × 2، و 9 = 3 × 3.'},
+  {n:'الخطوة ٣', t:'72 = 2 × 2 × 2 × 3 × 3.'},
+  {n:'الخطوة ٤', t:'بالأسس: 72 = <b>2³ × 3²</b>، ولو ضربتهم ترجع 72 ✓.'}
+ ], ans:'2³ × 3²'},
+ qs:[
+  {type:'mcq', text:'What is the prime factorization of 60?', choices:[
+    {t:'2² × 3 × 5', why:'60 = 4 × 15 = 2 × 2 × 3 × 5، وكلهم أرقام أولية. صح.'},
+    {t:'2 × 3 × 10', why:'10 مش أولي (2 × 5)، يبقى التحليل لسه ناقص.'},
+    {t:'6 × 10', why:'6 و10 مش أرقام أولية، لازم تكمّل التحليل.'},
+    {t:'2² × 15', why:'15 مش أولي (3 × 5).'}
+   ], ans:0, hint:'اقسم على 2 و3 و5 لحد ما كل الأرقام تبقى أولية.',
+   sol:['60 ÷ 2 = 30، و30 ÷ 2 = 15، و15 = 3 × 5.','يبقى 60 = 2 × 2 × 3 × 5.','بالأسس: 2² × 3 × 5.']},
+  {type:'mcq', text:'What is the prime factorization of 84?', choices:[
+    {t:'2² × 3 × 7', why:'84 = 4 × 21 = 2 × 2 × 3 × 7، وكلهم أوليين، والضرب بيدي 84 ✓.'},
+    {t:'4 × 21', why:'4 و21 مش أرقام أولية، التحليل مش كامل.'},
+    {t:'2 × 42', why:'42 مش أولي، لازم تكمّل لـ 2 × 3 × 7.'},
+    {t:'2³ × 3 × 7', why:'القيمة دي بتضرب 168 مش 84، زيادة 2 في الأس.'}
+   ], ans:0, hint:'84 = 4 × 21، وبعدين كسّر 21 كمان.',
+   sol:['84 = 4 × 21.','4 = 2 × 2، و21 = 3 × 7.','84 = 2² × 3 × 7.']}
+ ]},
+
+{id:'gcf', ar:'العامل المشترك الأكبر', en:'G.C.F', unit:'Unit 1 · G.C.F', kw:['gcf','g.c.f','عامل مشترك اكبر','العامل المشترك','اكبر عامل مشترك','highest common factor','hcf','عوامل مشتركة'],
+ explain:[
+  '<span class="term">G.C.F</span> (greatest common factor) هو أكبر رقم يقسم على الرقمين بالظبط من غير باقي.',
+  'طريقة التحليل: حلّل كل رقم لعوامله الأولية، وخد العوامل المشتركة <b>بأصغر أس</b>.',
+  'طريقة القائمة: اكتب عوامل كل رقم، واختار أكبر رقم موجود في القائمتين.',
+  'لو مفيش عامل مشترك غير 1، يبقى الـ G.C.F = 1.',
+  'الـ G.C.F دايماً أصغر من أو يساوي أصغر رقم فيهم.'
+ ],
+ example:{q:'Find the G.C.F of 24 and 36', steps:[
+  {n:'الخطوة ١', t:'24 = 2³ × 3، و 36 = 2² × 3².'},
+  {n:'الخطوة ٢', t:'العوامل المشتركة: 2 و 3.'},
+  {n:'الخطوة ٣', t:'خد أصغر أس: 2² × 3 = <b>12</b>.'},
+  {n:'الخطوة ٤', t:'راجع: 24 ÷ 12 = 2 و 36 ÷ 12 = 3، الاتنين قسمة مظبوطة ✓.'}
+ ], ans:'G.C.F = 12'},
+ qs:[
+  {type:'mcq', text:'What is the G.C.F of 18 and 30?', choices:[
+    {t:'6', why:'18 = 2 × 3² و 30 = 2 × 3 × 5، المشترك 2 × 3 = 6، وهو الأكبر.'},
+    {t:'3', why:'3 عامل مشترك، بس مش الأكبر، فيه 6 كمان.'},
+    {t:'9', why:'9 مش بيقسم على 30، مش عامل مشترك أصلاً.'},
+    {t:'2', why:'2 عامل مشترك صغير، مش الأكبر.'}
+   ], ans:0, hint:'حلّل الاتنين، وخد المشترك بأصغر أس.',
+   sol:['18 = 2 × 3².','30 = 2 × 3 × 5.','المشترك 2 × 3 = 6.']},
+  {type:'num', text:'G.C.F of 48 and 60 = ?', ans:12, tol:0.001, common:[
+    {v:24, why:'24 يقسم على 48، بس مش بيقسم على 60، فمش عامل مشترك.'},
+    {v:6, why:'6 عامل مشترك فعلاً، بس فيه أكبر منه: 2² × 3 = 12.'},
+    {v:4, why:'4 عامل مشترك، بس مش الأكبر.'}
+   ], hint:'48 = 2⁴ × 3 و 60 = 2² × 3 × 5، خد المشترك بأصغر أس.',
+   sol:['48 = 2⁴ × 3.','60 = 2² × 3 × 5.','المشترك: 2² × 3 = 12.']}
+ ]},
+
+{id:'lcm', ar:'المضاعف المشترك الأصغر', en:'L.C.M', unit:'Unit 1 · L.C.M', kw:['lcm','l.c.m','مضاعف مشترك','المضاعف المشترك','اصغر مضاعف','least common multiple','مضاعفات'],
+ explain:[
+  '<span class="term">L.C.M</span> (least common multiple) هو أصغر رقم يقبل القسمة على الرقمين مع بعض.',
+  'حلّل كل رقم، وخد <b>كل</b> العوامل بأكبر أس (عكس الـ G.C.F اللي بياخد أصغر أس).',
+  'الـ L.C.M دايماً أكبر من أو يساوي أكبر رقم فيهم.',
+  'لو الاتنين أوليين لبعض، الـ L.C.M = حاصل ضربهم.',
+  'مفيدة في مسائل الكسور: المقام المشترك هو الـ L.C.M للمقامات.'
+ ],
+ example:{q:'Find the L.C.M of 12 and 18', steps:[
+  {n:'الخطوة ١', t:'12 = 2² × 3، و 18 = 2 × 3².'},
+  {n:'الخطوة ٢', t:'خد كل عامل بأكبر أس: 2² و 3².'},
+  {n:'الخطوة ٣', t:'2² × 3² = 4 × 9 = <b>36</b>.'},
+  {n:'الخطوة ٤', t:'راجع: 36 ÷ 12 = 3 و 36 ÷ 18 = 2 ✓.'}
+ ], ans:'L.C.M = 36'},
+ qs:[
+  {type:'num', text:'L.C.M of 8 and 12 = ?', ans:24, tol:0.001, common:[
+    {v:4, why:'4 ده الـ G.C.F مش الـ L.C.M. الـ L.C.M لازم يقبل القسمة على 8 و12.'},
+    {v:48, why:'48 مضاعف مشترك فعلاً، بس مش الأصغر، 24 قبله.'},
+    {v:96, why:'96 مضاعف مشترك، بس بعيد جداً عن الأصغر.'}
+   ], hint:'8 = 2³ و 12 = 2² × 3، خد أكبر أس لكل عامل.',
+   sol:['8 = 2³.','12 = 2² × 3.','أكبر أس: 2³ × 3 = 24.']},
+  {type:'mcq', text:'What is the L.C.M of 6 and 15?', choices:[
+    {t:'30', why:'6 = 2 × 3 و 15 = 3 × 5، خد كل عامل بأكبر أس: 2 × 3 × 5 = 30، و30 ÷ 6 = 5 و30 ÷ 15 = 2 ✓.'},
+    {t:'90', why:'90 مضاعف مشترك، بس مش الأصغر.'},
+    {t:'3', why:'3 ده الـ G.C.F، مش الـ L.C.M.'},
+    {t:'60', why:'60 مضاعف مشترك (بيتقسم على 6 و15)، بس الأصغر هو 30.'}
+   ], ans:0, hint:'الـ L.C.M بياخد كل العوامل بأكبر أس.',
+   sol:['6 = 2 × 3.','15 = 3 × 5.','2 × 3 × 5 = 30.']}
+ ]},
+
+{id:'gcf-expressions', ar:'التحليل بإخراج العامل المشترك', en:'G.C.F Expressions', unit:'Unit 1 · G.C.F Expressions', kw:['تعبير','تعبيرات','expression','factor out','عامل مشترك في التعبير','اقواس','قوس','distributive','توزيع','12x','15x'],
+ explain:[
+  'لما تلاقي تعبير زي <span class="term">12x + 18</span>، الأول تطلع الـ <span class="term">G.C.F</span> بتاع الأرقام، وتحطه بره القوس.',
+  'لو فيه متغير مشترك، خد أصغر أس منه برضه وطلعها بره.',
+  'الهدف إن اللي جوه القوس ميبقاش فيه عامل مشترك تاني.',
+  'اختبر نفسك بالفك: <span class="term">6(2x + 3) = 12x + 18</span> ✓.',
+  'لو الفك رجّعك للتعبير الأصلي، يبقى الحل صح.'
+ ],
+ example:{q:'Factor 12x + 18', steps:[
+  {n:'الخطوة ١', t:'G.C.F(12, 18) = 6.'},
+  {n:'الخطوة ٢', t:'12x ÷ 6 = 2x، و 18 ÷ 6 = 3.'},
+  {n:'الخطوة ٣', t:'يبقى <b>6(2x + 3)</b>.'},
+  {n:'الخطوة ٤', t:'راجع بالفك: 6 × 2x = 12x و 6 × 3 = 18 ✓.'}
+ ], ans:'6(2x + 3)'},
+ qs:[
+  {type:'mcq', text:'Factor 15x + 25', choices:[
+    {t:'5(3x + 5)', why:'G.C.F(15, 25) = 5، و15x ÷ 5 = 3x و25 ÷ 5 = 5، والفك بيرجع 15x + 25 ✓.'},
+    {t:'5(3x + 25)', why:'الفك بيدي 15x + 125، غلط، لازم تقسم الحد التاني على 5 كمان.'},
+    {t:'15(x + 25)', why:'الفك بيدي 15x + 375، و15 مش عامل مشترك في 25.'},
+    {t:'5x(3 + 5)', why:'الفك بيدي 15x + 25x، والحد التاني مالوش x.'}
+   ], ans:0, hint:'هات G.C.F للأرقام، وبعدين اقسم كل حد عليه.',
+   sol:['G.C.F(15, 25) = 5.','15x ÷ 5 = 3x، و25 ÷ 5 = 5.','5(3x + 5).']},
+  {type:'mcq', text:'Factor 8x² + 12x', choices:[
+    {t:'4x(2x + 3)', why:'G.C.F(8, 12) = 4، والمتغير المشترك x بأصغر أس، فـ 4x(2x + 3)، والفك بيرجع 8x² + 12x ✓.'},
+    {t:'2x(4x + 6)', why:'القيمة صح، بس اللي جوه القوس لسه فيه عامل مشترك 2، يبقى التحليل مش كامل.'},
+    {t:'4(2x² + 3x)', why:'نسيت تطلع x المشترك بره القوس.'},
+    {t:'4x(2x + 12)', why:'الفك بيدي 8x² + 48x، مش 12x.'}
+   ], ans:0, hint:'شوف الأرقام والمتغيرات: مين أصغر أس للـ x؟',
+   sol:['G.C.F(8, 12) = 4.','المتغير المشترك: x.','4x(2x + 3).']}
+ ]},
+
+{id:'add-sub-fractions', ar:'جمع وطرح الكسور', en:'Adding and Subtracting Fractions', unit:'Unit 1 · Fractions', kw:['جمع الكسور','طرح الكسور','كسر','كسور','fraction','adding fractions','subtracting','lcd','مقام مشترك','مقام','بسط'],
+ explain:[
+  'لو المقامات زي بعض: اجمع أو اطرح البسط بس، والمقام يفضل زي ما هو.',
+  'لو المقامات مختلفة: هات <span class="term">L.C.D</span> (least common denominator) وهو الـ <span class="term">L.C.M</span> للمقامات.',
+  'حوّل كل كسر لمقام مشترك، بعدين اجمع أو اطرح، وبسّط في الآخر.',
+  'غلطة شائعة: تجمع المقامات. <b>المقام مش بيتجمع</b>.',
+  'بعد الجمع راجع لو الكسر يقدر يتبسط أو يتحول لعدد مختلط.'
+ ],
+ example:{q:'Find 2/3 + 1/4', steps:[
+  {n:'الخطوة ١', t:'المقامات مختلفة، فـ L.C.D = L.C.M(3, 4) = 12.'},
+  {n:'الخطوة ٢', t:'2/3 = 8/12، و 1/4 = 3/12.'},
+  {n:'الخطوة ٣', t:'8/12 + 3/12 = <b>11/12</b>.'},
+  {n:'الخطوة ٤', t:'11/12 مش بتتبسط، خلاص.'}
+ ], ans:'11/12'},
+ qs:[
+  {type:'mcq', text:'What is 3/4 − 1/6?', choices:[
+    {t:'7/12', why:'L.C.D = 12، فـ 3/4 = 9/12 و 1/6 = 2/12، والفرق 9 − 2 = 7، يبقى 7/12 ✓.'},
+    {t:'2/10', why:'طرحت البسط من البسط والمقام من المقام، وده غلط: المقام لازم يبقى مشترك.'},
+    {t:'1/2', why:'مش الناتج الصح، 9/12 − 2/12 = 7/12.'},
+    {t:'5/12', why:'كأنك جمعت بدل ما تطرح: 9 + 2 = 11، أو حسبت 9 − 2 غلط.'}
+   ], ans:0, hint:'هات L.C.D للـ 4 والـ 6 الأول.',
+   sol:['L.C.M(4, 6) = 12.','3/4 = 9/12 و 1/6 = 2/12.','9/12 − 2/12 = 7/12.']},
+  {type:'mcq', text:'What is 5/6 + 3/8?', choices:[
+    {t:'29/24', why:'L.C.D = 24، فـ 5/6 = 20/24 و 3/8 = 9/24، والمجموع 29/24 ✓.'},
+    {t:'8/14', why:'جمعت البسط والمقام مباشرة، وده غلط، المقام لازم يبقى مشترك.'},
+    {t:'15/48', why:'ضربت البسطين والمقامين كأنها ضرب كسور، واحنا بنجمع.'},
+    {t:'2/7', why:'مفيش أي خطوة بتوصل للرقم ده، راجع الـ L.C.D.'}
+   ], ans:0, hint:'L.C.M(6, 8) = 24، حوّل الكسرين الأول.',
+   sol:['L.C.M(6, 8) = 24.','5/6 = 20/24 و 3/8 = 9/24.','20/24 + 9/24 = 29/24.']}
+ ]},
+{id:'mul-div-fractions', ar:'ضرب وقسمة الكسور', en:'Multiplying and Dividing Fractions', unit:'Unit 1 · Fractions', kw:['ضرب الكسور','قسمة الكسور','ضرب كسر','قسمة كسر','multiply fractions','divide fractions','مقلوب','reciprocal','اختصر'],
+ explain:[
+  'في الضرب: بسط × بسط، ومقام × مقام. مفيش <span class="term">L.C.D</span> خالص.',
+  'بسّط قبل الضرب لو تقدر، اختصر بالعامل المشترك عشان الأرقام تصغر.',
+  'في القسمة: اضرب في <span class="term">reciprocal</span> بتاع الكسر التاني، يعني اقلب الكسر التاني واقلب القسمة لضرب.',
+  'في القسمة <b>الكسر الأول بيفضل زي ما هو</b>، التاني بس هو اللي بيتقلب.',
+  'القسمة على كسر أصغر من 1 بتكبّر الرقم، فمتستغربش لو الناتج أكبر من الرقم الأول.'
+ ],
+ example:{q:'Find 3/5 ÷ 2/7', steps:[
+  {n:'الخطوة ١', t:'اقلب القسمة ضرب واقلب الكسر التاني: 3/5 × 7/2.'},
+  {n:'الخطوة ٢', t:'اضرب: 3 × 7 = 21، و 5 × 2 = 10.'},
+  {n:'الخطوة ٣', t:'الناتج <b>21/10</b>، وده أكبر من 1 زي ما توقعنا.'},
+  {n:'الخطوة ٤', t:'كعدد مختلط: 2 1/10.'}
+ ], ans:'21/10'},
+ qs:[
+  {type:'mcq', text:'What is 3/5 ÷ 2/7?', choices:[
+    {t:'21/10', why:'قلبت الكسر التاني: 3/5 × 7/2 = 21/10 ✓.'},
+    {t:'6/35', why:'ضربت مباشرة من غير ما تقلب الكسر التاني، دي طريقة الضرب مش القسمة.'},
+    {t:'15/14', why:'قلبت الكسر الأول بدل التاني، والكسر الأول بيفضل زي ما هو.'},
+    {t:'10/21', why:'ده مقلوب الناتج الصح، راجع مين اللي بيتقلب.'}
+   ], ans:0, hint:'القسمة = اضرب في المقلوب بتاع الكسر التاني.',
+   sol:['3/5 ÷ 2/7 = 3/5 × 7/2.','3 × 7 = 21 و 5 × 2 = 10.','الناتج 21/10.']},
+  {type:'mcq', text:'What is 4/9 × 3/8?', choices:[
+    {t:'1/6', why:'4 × 3 = 12 و 9 × 8 = 72، و12/72 = 1/6 بعد الاختصار ✓.'},
+    {t:'12/17', why:'جمعت المقامين بدل ما تضربهم.'},
+    {t:'32/27', why:'قلبت الكسر التاني كأنها مسألة قسمة، دي مسألة ضرب.'},
+    {t:'1/3', why:'الاختصار غلط، 12/72 = 1/6 مش 1/3.'}
+   ], ans:0, hint:'بسط × بسط ومقام × مقام، وبعدين اختصر.',
+   sol:['4 × 3 = 12.','9 × 8 = 72.','12/72 = 1/6.']}
+ ]},
+
+{id:'number-sets', ar:'مجموعات الأعداد', en:'Number Sets', unit:'Unit 2 · Rational Numbers', kw:['مجموعات الاعداد','مجموعة','natural','whole','integer','rational','صحيح','صحيحة','طبيعي','نسبي','اعداد صحيحة','اعداد نسبية','zero','صفر'],
+ explain:[
+  '<span class="term">Natural numbers</span>: أعداد العد 1، 2، 3، ... يعني بتبدأ من 1.',
+  '<span class="term">Whole numbers</span>: الطبيعي + الصفر، يعني بتبدأ من 0.',
+  '<span class="term">Integers</span>: السالبة والموجبة والصفر، زي ... −2، −1، 0، 1، 2 ...',
+  '<span class="term">Rational numbers</span>: أي رقم يتكتب في صورة a/b بحيث b ≠ 0. فكل <span class="term">integer</span> هو <span class="term">rational</span>، والعكس مش صح.',
+  'مثال: 3/5 <span class="term">rational</span> بس مش <span class="term">integer</span>. والأعداد العشرية اللي بتنتهي أو بتتكرر برضه <span class="term">rational</span>.'
+ ],
+ example:{q:'Which sets does −7 belong to?', steps:[
+  {n:'الخطوة ١', t:'−7 سالب، فمش <span class="term">natural</span> ومش <span class="term">whole</span>، لأن الاتنين موجبين.'},
+  {n:'الخطوة ٢', t:'−7 عدد صحيح كامل من غير كسر، يبقى <span class="term">integer</span> ✓.'},
+  {n:'الخطوة ٣', t:'وأي integer يتكتب −7/1، يبقى <span class="term">rational</span> ✓ برضه.'}
+ ], ans:'−7 ∈ integers و rational'},
+ qs:[
+  {type:'mcq', text:'Which statement is always true?', choices:[
+    {t:'Every integer is a rational number', why:'أي integer يتكتب على صورة a/1، يبقى rational. الجملة دي صح دايماً ✓.'},
+    {t:'Every rational number is an integer', why:'غلط، 3/5 rational ومش integer.'},
+    {t:'Every whole number is negative', why:'غلط تماماً، الـ whole numbers كلها موجبة أو صفر.'},
+    {t:'Zero is not a rational number', why:'غلط، الصفر = 0/1، يبقى rational.'}
+   ], ans:0, hint:'فكر في مثال يخالف كل جملة: 3/5 و 0 و −2.',
+   sol:['أي integer = a/1، يبقى rational.','لكن 3/5 rational ومش integer.','يبقى الصح: every integer is rational.']},
+  {type:'mcq', text:'Which number is rational but NOT an integer?', choices:[
+    {t:'3/5', why:'3/5 كسر بين 0 و1، مش عدد صحيح كامل، بس هو rational ✓.'},
+    {t:'−4', why:'−4 integer، ومش كسر.'},
+    {t:'0', why:'الصفر integer و rational، بس هو integer.'},
+    {t:'12', why:'12 integer وطبيعي كمان.'}
+   ], ans:0, hint:'دور على اللي فيه كسر مش بيساوي عدد صحيح.',
+   sol:['−4 و0 و12 كلهم أعداد صحيحة.','3/5 مش بيطلع عدد صحيح.','يبقى 3/5 rational ومش integer.']}
+ ]},
+
+{id:'compare-order', ar:'المقارنة والترتيب', en:'Comparing and Ordering Rational Numbers', unit:'Unit 2 · Rational Numbers', kw:['مقارنة','ترتيب','اكبر','اصغر','أكبر','أصغر','compare','order','least to greatest','greatest to least','number line','خط الاعداد','سالب','سالبة'],
+ explain:[
+  'على <span class="term">number line</span> اللي على اليمين دايماً أكبر.',
+  'مع الأرقام السالبة: اللي <span class="term">absolute value</span> بتاعها أكبر هي الأصغر. يعني −8 أصغر من −3.',
+  'لو في كسور وأعداد عشرية مع بعض، حوّل الكل لنفس الشكل (العشري أسهل) وبعدين رتّب.',
+  'من الأصغر للأكبر = <span class="term">least to greatest</span>، ومن الأكبر للأصغر = <span class="term">greatest to least</span>.',
+  'دايماً راجع الترتيب من الأول للآخر، وحط الأرقام على خط الأعداد في دماغك.'
+ ],
+ example:{q:'Order −3, 0, −8, 4 from least to greatest', steps:[
+  {n:'الخطوة ١', t:'السالب دايماً أصغر من الموجب والصفر، فالأولاد بتوعنا −3 و−8.'},
+  {n:'الخطوة ٢', t:'−8 أبعد عن الصفر من −3، يبقى −8 أصغر.'},
+  {n:'الخطوة ٣', t:'الترتيب: <b>−8، −3، 0، 4</b>.'},
+  {n:'الخطوة ٤', t:'راجع: كل رقم أصغر من اللي بعده ✓.'}
+ ], ans:'−8 < −3 < 0 < 4'},
+ qs:[
+  {type:'mcq', text:'Which number is greater: −2.7 or −2.07?', choices:[
+    {t:'−2.07', why:'2.7 أكبر من 2.07، وبالسالبة الأكبر في القيمة المطلقة هو الأصغر، يبقى −2.07 هو الأكبر ✓.'},
+    {t:'−2.7', why:'خد بالك: −2.7 أبعد عن الصفر، فـ هو الأصغر مش الأكبر.'},
+    {t:'They are equal', why:'مش متساويين، 2.7 ≠ 2.07.'},
+    {t:'Cannot tell', why:'ينفع نقارن، المطلوب بس تحويلهم لنفس عدد الأرقام العشرية.'}
+   ], ans:0, hint:'قارن 2.7 و 2.07 الأول، وبعدين افتكر إن السالب الأعلى في القيمة هو الأصغر.',
+   sol:['2.7 > 2.07.','في السالب العكس: −2.7 < −2.07.','يبقى الأكبر هو −2.07.']},
+  {type:'mcq', text:'Order from least to greatest: −1/2, −0.2, 0.3', choices:[
+    {t:'−1/2, −0.2, 0.3', why:'−1/2 = −0.5، وهي أصغر من −0.2، و0.3 موجب وأكبر من الاتنين ✓.'},
+    {t:'−0.2, −1/2, 0.3', why:'غلط، −0.5 أصغر من −0.2 فـ −1/2 لازم تيجي الأول.'},
+    {t:'0.3, −0.2, −1/2', why:'ده ترتيب من الأكبر للأصغر، عكس المطلوب.'},
+    {t:'−1/2, 0.3, −0.2', why:'حطيت 0.3 قبل −0.2، والموجب دايماً أكبر من السالب.'}
+   ], ans:0, hint:'حوّل −1/2 لعشري الأول.',
+   sol:['−1/2 = −0.5.','−0.5 < −0.2 < 0.3.','يبقى الترتيب: −1/2، −0.2، 0.3.']}
+ ]},
+
+{id:'fraction-decimal', ar:'التحويل بين الكسور والعشري', en:'Fractions and Decimals', unit:'Unit 2 · Rational Numbers', kw:['عشري','عشرية','decimal','كسر عشري','تحويل','mixed number','عدد مختلط','0.45','0.375','اكتب كسر','اكتب عشري'],
+ explain:[
+  'كسر ← عشري: اقسم البسط على المقام. مثال 3/8 = 3 ÷ 8 = 0.375.',
+  'عشري ← كسر: اكتبه على 10 أو 100 أو 1000 حسب عدد الأرقام اللي بعد العلامة، وبعدين بسّط. 0.45 = 45/100 = 9/20.',
+  'العدد المختلط: العدد الصحيح لوحده والكسر لوحده. −1.2 = −1 1/5.',
+  'لو المقام فيه عوامل غير 2 و5 (زي 3 أو 7)، العشري مش هينتهي، وبيتكرر.',
+  'اختبر نفسك بالعكس: حوّل الناتج تاني لكسر وشوف هل رجعت للأصل.'
+ ],
+ example:{q:'Write 3/8 as a decimal, and 0.45 as a fraction', steps:[
+  {n:'الخطوة ١', t:'3 ÷ 8 = <b>0.375</b>.'},
+  {n:'الخطوة ٢', t:'0.45 = 45/100، وفيه رقمين بعد العلامة فالمقام 100.'},
+  {n:'الخطوة ٣', t:'اقسم على 5: 45/100 = <b>9/20</b>، وده أبسط صورة.'},
+  {n:'الخطوة ٤', t:'راجع: 9 ÷ 20 = 0.45 ✓.'}
+ ], ans:'0.375 و 9/20'},
+ qs:[
+  {type:'mcq', text:'Write 7/4 as a decimal.', choices:[
+    {t:'1.75', why:'7 ÷ 4 = 1.75، والكسر أكبر من 1 فالناتج لازم يبقى أكبر من 1 ✓.'},
+    {t:'1.34', why:'7 ÷ 4 مش بيساوي 1.34، جرب القسمة بالورقة.'},
+    {t:'0.57', why:'ده 4 ÷ 7 تقريباً، يعني قلبت البسط والمقام.'},
+    {t:'4.7', why:'كأنك قسمت 4 على 7 أو كتبت الأرقام بالعكس.'}
+   ], ans:0, hint:'البسط هو اللي بيتقسم على المقام: 7 ÷ 4.',
+   sol:['7 ÷ 4 = 1 وباقي 3.','3/4 = 0.75.','يبقى 7/4 = 1.75.']},
+  {type:'mcq', text:'Write 0.45 as a fraction in simplest form.', choices:[
+    {t:'9/20', why:'0.45 = 45/100، والقسمة على 5 بيدّي 9/20، ودي أبسط صورة ✓.'},
+    {t:'45/100', why:'صح كقيمة، بس مش في أبسط صورة، لازم تقسم على العامل المشترك 5.'},
+    {t:'4/5', why:'4/5 = 0.8، مش 0.45.'},
+    {t:'9/10', why:'9/10 = 0.9، مش 0.45.'}
+   ], ans:0, hint:'رقمين بعد العلامة، يبقى المقام 100، وبعدين بسّط.',
+   sol:['0.45 = 45/100.','G.C.F(45, 100) = 5.','45 ÷ 5 = 9 و100 ÷ 5 = 20، يبقى 9/20.']}
+ ]},
+
+{id:'absolute-value', ar:'القيمة المطلقة', en:'Absolute Value', unit:'Unit 2 · Rational Numbers', kw:['مطلق','القيمة المطلقة','absolute','|x|','مسافة من الصفر','distance from zero','بعد عن الصفر','18 m','غواص'],
+ explain:[
+  '<span class="term">|x|</span> هي المسافة من الصفر على <span class="term">number line</span>، والمسافة دايماً موجبة أو صفر.',
+  '|−15| = 15 و |15| = 15، يعني الإشارة السالبة بتتشال والرقم بيفضل زي ما هو.',
+  'لو |x| = 7 يبقى x = 7 أو x = −7، في حلين.',
+  'المسافة من الصفر مش معناها الرقم نفسه: الغواص على −18 m بعده عن السطح 18 m.',
+  'قارن بالقيمة المطلقة: |−11| = 11 و |7| = 7، يبقى −11 أبعد عن الصفر.'
+ ],
+ example:{q:'Find |−8| − |−5|', steps:[
+  {n:'الخطوة ١', t:'|−8| = 8 و |−5| = 5.'},
+  {n:'الخطوة ٢', t:'8 − 5 = <b>3</b>.'},
+  {n:'الخطوة ٣', t:'خد بالك: الطرح بعد ما شيلنا الإشارات، مش قبلها.'}
+ ], ans:'3'},
+ qs:[
+  {type:'num', text:'Find |−15| + |−4|', ans:19, tol:0.001, common:[
+    {v:11, why:'طرحت بدل ما تجمع: 15 − 4 = 11، والمسألة فيها جمع.'},
+    {v:-19, why:'مجموع قيمتين مطلقتين ميقدرش يبقى سالب، المسافة دايماً موجبة.'},
+    {v:15, why:'حسبت |−15| بس وسيبت التانية.'}
+   ], hint:'شيل الإشارات الأول: 15 و4، وبعدين اجمع.',
+   sol:['|−15| = 15 و |−4| = 4.','15 + 4 = 19.']},
+  {type:'mcq', text:'If |x| = 7, what are the possible values of x?', choices:[
+    {t:'7 and −7', why:'الاتنين بعدهم 7 عن الصفر على خط الأعداد، يبقى القيمة المطلقة بتاعتهم 7 ✓.'},
+    {t:'7 only', why:'فيه حل تاني سالب: −7 كمان قيمته المطلقة 7.'},
+    {t:'−7 only', why:'فيه حل موجب كمان: 7.'},
+    {t:'0 and 7', why:'|0| = 0 مش 7، فالصفر مش حل.'}
+   ], ans:0, hint:'فكر في الاتجاهين على خط الأعداد: يمين وشمال.',
+   sol:['|7| = 7.','|−7| = 7.','يبقى x = 7 أو x = −7.']}
+ ]}
+];
+/* ============ matching + screens ============ */
+function norm(t){
+  return String(t||'').toLowerCase()
+    .replace(/[\u064B-\u0652\u0640]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+    .replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+    .replace(/[^a-z0-9\u0600-\u06FF\s\/\.\-\+\|]/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+function matchSkills(text){
+  var n = norm(text);
+  if(!n) return [];
+  var out = [];
+  KB.forEach(function(sk){
+    var sc = 0, hits = 0;
+    (sk.kw||[]).forEach(function(k){
+      var kn = norm(k);
+      if(kn && n.indexOf(kn) !== -1){ sc += Math.min(kn.length, 18); hits++; }
+    });
+    if(hits) out.push({skill:sk, score:sc, hits:hits});
+  });
+  out.sort(function(a,b){ return b.score - a.score || b.hits - a.hits; });
+  return out;
+}
+function getSkill(id){ for(var i=0;i<KB.length;i++) if(KB[i].id===id) return KB[i]; return null; }
+function lvl(sk){ return S.solved[sk.id] ? 2 : 1; }
+
+function screenLogin(msg){
+  who();
+  render('<div class="card">' +
+    '<div class="h">ادخل الأول</div>' +
+    '<div class="muted">نفس بياناتك اللي على المنصة: الاسم والصف والكود.</div>' +
+    '<label>اسمك</label><input id="in_name" autocomplete="off" placeholder="اكتب اسمك زي ما سجلت">' +
+    '<label>الصف</label><select id="in_grade"><option value="" selected>اختار الصف</option>' +
+      '<option value="G6">جريد ٦</option><option value="G3">جريد ٣</option><option value="P1">بريب ١</option>' +
+      '<option value="P2">بريب ٢</option><option value="S1">أولى ثانوي بكالوريا</option></select>' +
+    '<label>الكود</label><input id="in_code" inputmode="numeric" autocomplete="off" placeholder="٤ أرقام">' +
+    '<div id="msg">' + (msg ? '<div class="err">' + esc(msg) + '</div>' : '') + '</div>' +
+    '<div style="height:14px"></div><button class="btn" onclick="doLogin()">دخول</button>' +
+    '<div style="height:8px"></div><button class="btn ghost" onclick="screenProblem(true)">دخول من غير كود</button>' +
+    '<div class="muted" style="margin-top:10px;text-align:center">مش فاكر الكود؟ كلم مس نسمة وهي بتعملك واحد جديد.</div>' +
+  '</div>' +
+  '<div class="foot"><a href="./index.html">رجوع لمنصة الطلبة</a></div>');
+}
+function doLogin(){
+  var name = el('in_name').value.trim();
+  var grade = el('in_grade').value;
+  var code = el('in_code').value.trim();
+  if(!name || !code){ el('msg').innerHTML = '<div class="err">اكتب الاسم والكود</div>'; return; }
+  if(!grade){ el('msg').innerHTML = '<div class="err">اختار الصف الأول</div>'; return; }
+  el('msg').innerHTML = '<div class="muted">بندخل...</div>';
+  api('apiLogin', name, grade, code).then(function(r){
+    if(!r || !r.ok){ el('msg').innerHTML = '<div class="err">' + esc((r&&r.error)||'مش عارف أدخلك') + '</div>'; return; }
+    S.token = r.token; S.student = r.student;
+    localStorage.setItem('np_token', r.token);
+    localStorage.setItem('np_student', JSON.stringify(r.student));
+    screenProblem();
+  }).catch(function(){ el('msg').innerHTML = '<div class="err">مشكلة في الاتصال، جرب تاني.</div>'; });
+}
+
+function chipsHtml(except){
+  var h = '';
+  KB.forEach(function(sk){
+    if(except && sk.id === except) return;
+    h += '<span class="chip" onclick="openSkill(\'' + sk.id + '\')">' + esc(sk.ar) + '</span>';
+  });
+  return h;
+}
+
+function screenProblem(noLogin){
+  who();
+  var nm = (S.student && S.student.name) ? (' يا ' + esc(S.student.name.split(' ')[0])) : '';
+  render(
+    '<div class="card gold">' +
+      '<div class="kicker">MY PROBLEM → MY REVISION</div>' +
+      '<div class="h">إيه الحاجة اللي مش عارف تحلها' + nm + '؟</div>' +
+      '<div class="muted">اكتب مشكلتك بكلامك العادي، والمنصة تجهّز لك ريفيجن عليها: شرح، مثال محلول، وسؤال تتحل عليه ويتصحح لوحده.</div>' +
+      '<label>مشكلتي</label>' +
+      '<textarea id="prob" rows="4" placeholder="مثال: مش فاهم إزاي أجيب الـ G.C.F من رقمين"></textarea>' +
+      '<div id="pmsg"></div>' +
+      '<div style="height:12px"></div>' +
+      '<button class="btn" onclick="doMatch()">اعمل لي الريفيجن</button>' +
+      '<div style="height:10px"></div><button class="btn ghost small" style="width:100%" onclick="showChips()">أو اختار من المواضيع</button>' +
+      '<div id="chipbox" style="display:none;margin-top:8px">' + chipsHtml(null) + '</div>' +
+    '</div>' +
+    (S.student ? '<div class="card"><div class="row"><div class="muted">لسه مش لاقي مشكلتك؟</div></div>' +
+      '<button class="btn ghost" onclick="askNesma()">ابعت السؤال لمس نسمة</button></div>' : '') +
+    '<div class="foot"><a href="./index.html">رجوع لمنصة الطلبة</a> · ' + (S.student ? '<a href="#" onclick="logout();return false;">تغيير الطالب</a>' : '') + '</div>'
+  );
+}
+function showChips(){ el('chipbox').style.display = 'block'; }
+function logout(){
+  S.token=''; S.student=null;
+  localStorage.removeItem('np_token'); localStorage.removeItem('np_student');
+  screenLogin();
+}
+function doMatch(){
+  var t = el('prob').value.trim();
+  if(t.length < 3){ el('pmsg').innerHTML = '<div class="err">اكتب مشكلتك الأول، ولو بكلمتين.</div>'; return; }
+  var res = matchSkills(t);
+  if(!res.length || res[0].score < 3){ screenNoMatch(t, res); return; }
+  var best = res[0].skill;
+  var alts = res.slice(1,4).map(function(x){ return x.skill; });
+  if(res[0].score >= 12 || !alts.length){ openSkill(best.id); return; }
+  render('<div class="card">' +
+    '<div class="h">فهمت إن مشكلتك في: ' + esc(best.ar) + ' <span class="term">' + esc(best.en) + '</span></div>' +
+    '<div class="muted">' + esc(best.unit) + '</div>' +
+    '<div style="height:12px"></div><button class="btn" onclick="openSkill(\'' + best.id + '\')">آه، ده بالظبط</button>' +
+    '<div style="height:10px"></div><div class="muted">لو مش ده، اختار الصح:</div>' +
+    alts.map(function(a){ return '<span class="chip" onclick="openSkill(\'' + a.id + '\')">' + esc(a.ar) + '</span>'; }).join('') +
+    '<div style="height:12px"></div><button class="btn ghost" onclick="screenProblem()">رجوع</button>' +
+  '</div>');
+}
+function screenNoMatch(text, res){
+  var guess = (res && res.length) ? res.slice(0,4).map(function(x){ return x.skill; }) : KB.slice(0,4);
+  render('<div class="card">' +
+    '<div class="h">مش لاقي المشكلة دي في المواضيع اللي جاهزة</div>' +
+    '<div class="muted">المواضيع الجاهزة دلوقتي: Unit 1 و Unit 2 لجريد ٦. اختار أقرب حاجة، أو ابعت سؤالك لمس نسمة وهي هترد عليك.</div>' +
+    '<div style="height:10px"></div>' + guess.map(function(a){ return '<span class="chip" onclick="openSkill(\'' + a.id + '\')">' + esc(a.ar) + '</span>'; }).join('') +
+    (S.student ? '<div style="height:12px"></div><button class="btn ghost" onclick="askNesma()">ابعت سؤال لمس نسمة</button>' : '') +
+    '<div style="height:10px"></div><button class="btn" onclick="screenProblem()">رجوع</button>' +
+  '</div>');
+}
+function askNesma(){
+  var t = (el('prob') && el('prob').value.trim()) || '';
+  if(!S.token){ screenLogin('محتاج تدخل الأول عشان تبعت سؤال.'); return; }
+  if(t.length < 3){ screenProblem(); setTimeout(function(){ el('pmsg').innerHTML = '<div class="err">اكتب سؤالك الأول في الخانة.</div>'; }, 50); return; }
+  api('apiAsk', S.token, 'سؤال من صفحة الريفيجن: ' + t).then(function(r){
+    if(r && r.ok){ screenProblem(); setTimeout(function(){ el('pmsg').innerHTML = '<div class="ok">وصل السؤال لمس نسمة، وهتلاقي الرد في «اسأل مس نسمة».</div>'; }, 50); }
+    else { el('pmsg').innerHTML = '<div class="err">' + esc((r&&r.error)||'مش عارف أبعت') + '</div>'; }
+  }).catch(function(){ el('pmsg').innerHTML = '<div class="err">مشكلة في الاتصال.</div>'; });
+}
+
+function openSkill(id){
+  var sk = getSkill(id);
+  if(!sk){ screenProblem(); return; }
+  S.skill = sk.id; S.qIndex = 0;
+  screenRev();
+}
+function screenRev(){
+  var sk = getSkill(S.skill);
+  var q = sk.qs[S.qIndex];
+  var total = sk.qs.length;
+  var solvedHere = S.solved[sk.id] ? total : 0;
+  var html = '<div class="card">' +
+    '<div class="kicker">' + esc(sk.unit) + '</div>' +
+    '<div class="h">' + esc(sk.ar) + '</div>' +
+    '<div class="term" style="font-size:14px">' + esc(sk.en) + '</div>' +
+    '<div class="bar"><i style="width:' + (q ? 0 : 100) + '%"></i></div>' +
+    '<div class="muted">' + (solvedHere ? 'خلصت الريفيجن ده ✓' : 'الخطوات: الشرح، مثال محلول، وبعدين سؤال عليك.') + '</div>' +
+  '</div>';
+  html += '<div class="card"><div class="kicker">١ · الشرح</div>' +
+    sk.explain.map(function(x){ return '<div style="margin:8px 0">' + x + '</div>'; }).join('') + '</div>';
+  html += '<div class="card"><div class="kicker">٢ · مثال محلول خطوة بخطوة</div>' +
+    '<div class="ex">' + esc(sk.example.q) + '</div>' +
+    sk.example.steps.map(function(st){ return '<div class="step"><span class="n">' + esc(st.n) + '</span>' + st.t + '</div>'; }).join('') +
+    '<div class="ok"><b>الإجابة: </b>' + esc(sk.example.ans) + '</div></div>';
+  html += '<div class="card gold" id="qcard"><div class="kicker">٣ · دلوقتي دورك</div>' +
+    '<div class="qnum">سؤال ' + (S.qIndex+1) + ' من ' + total + '</div>' +
+    '<div style="font-weight:700;font-size:16.5px;margin:6px 0 4px" class="qtext">' + esc(q.text) + '</div>' +
+    '<div id="qbody"></div><div id="qmsg"></div></div>';
+  html += '<div class="foot"><button class="btn ghost" onclick="screenProblem()">مشكلتي حاجة تانية</button></div>';
+  render(html);
+  renderQuestion();
+}
+function renderQuestion(){
+  var sk = getSkill(S.skill);
+  var q = sk.qs[S.qIndex];
+  var box = el('qbody');
+  if(q.type === 'mcq'){
+    var h = '<div class="muted">اختار إجابة واحدة.</div>';
+    q.choices.forEach(function(c,i){
+      h += '<button class="opt ltr" id="opt' + i + '" onclick="pickOpt(' + i + ')">' + esc(c.t) + '</button>';
+    });
+    h += '<div style="height:6px"></div><button class="btn ghost small" style="width:100%" onclick="showHint()">عايز تلميح؟</button>';
+    box.innerHTML = h;
+  } else {
+    box.innerHTML = '<label>اكتب الناتج (أرقام إنجليزي)</label>' +
+      '<input id="numans" inputmode="decimal" placeholder="الناتج" onkeydown="if(event.key===\'Enter\')checkNum()">' +
+      '<div style="height:10px"></div><button class="btn" onclick="checkNum()">اتأكد من إجابتي</button>' +
+      '<div style="height:6px"></div><button class="btn ghost small" style="width:100%" onclick="showHint()">عايز تلميح؟</button>';
+  }
+}
+function showHint(){
+  var sk = getSkill(S.skill), q = sk.qs[S.qIndex];
+  if(q.hint) el('qmsg').innerHTML = '<div class="warn"><b>تلميح: </b>' + q.hint + '</div>';
+}
+function pickOpt(i){
+  var sk = getSkill(S.skill), q = sk.qs[S.qIndex];
+  var correct = (i === q.ans);
+  q.choices.forEach(function(c,j){
+    var b = el('opt' + j); if(!b) return;
+    b.disabled = true;
+    if(j === q.ans) b.className = 'opt ltr right';
+    if(j === i && !correct) b.className = 'opt ltr wrong';
+  });
+  if(correct){
+    S.solved[sk.id] = true;
+    el('qmsg').innerHTML = '<div class="ok"><b>برافو، إجابة صح ✓</b><div style="margin-top:6px">' +
+      (q.sol ? q.sol.map(function(s){ return '· ' + s; }).join('<br>') : '') + '</div></div>' + afterCorrect();
+  } else {
+    el('qmsg').innerHTML = '<div class="err"><b>الإجابة دي غلط. إيه اللي غلط فيها:</b><div style="margin-top:6px">' + (q.choices[i].why || 'راجع خطواتك.') + '</div></div>' +
+      '<button class="btn ghost small" style="width:100%;margin-top:8px" onclick="showSolution()">وريني الحل بالخطوات</button>' +
+      '<button class="btn small" style="width:100%;margin-top:8px" onclick="retryQ()">جرّب تاني</button>';
+  }
+}
+function checkNum(){
+  var sk = getSkill(S.skill), q = sk.qs[S.qIndex];
+  var raw = (el('numans').value || '').replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+    .replace(/[,\s]/g,'').replace(/[−–]/g,'-');
+  if(raw === '' || isNaN(Number(raw))){ el('qmsg').innerHTML = '<div class="err">اكتب رقم الأول.</div>'; return; }
+  var v = Number(raw);
+  if(Math.abs(v - q.ans) <= (q.tol || 0.0001)){
+    S.solved[sk.id] = true;
+    el('numans').disabled = true;
+    el('qmsg').innerHTML = '<div class="ok"><b>صح ✓</b><div style="margin-top:6px">' +
+      (q.sol ? q.sol.map(function(s){ return '· ' + s; }).join('<br>') : '') + '</div></div>' + afterCorrect();
+    return;
+  }
+  var cm = null;
+  (q.common || []).forEach(function(c){ if(Math.abs(v - c.v) <= (q.tol || 0.0001)) cm = c; });
+  el('qmsg').innerHTML = '<div class="err"><b>مش الناتج الصح. إيه اللي حصل:</b><div style="margin-top:6px">' +
+    (cm ? cm.why : 'راجع خطواتك على المثال المحلول فوق، وبعدين جرّب تاني.') + '</div></div>' +
+    '<button class="btn ghost small" style="width:100%;margin-top:8px" onclick="showSolution()">وريني الحل بالخطوات</button>' +
+    '<button class="btn small" style="width:100%;margin-top:8px" onclick="retryQ()">جرّب تاني</button>';
+}
+function retryQ(){ renderQuestion(); el('qmsg').innerHTML = ''; }
+function showSolution(){
+  var sk = getSkill(S.skill), q = sk.qs[S.qIndex];
+  var correctText = (q.type === 'mcq') ? q.choices[q.ans].t : String(q.ans);
+  el('qmsg').innerHTML = '<div class="ok"><b>الحل: ' + esc(correctText) + '</b><div style="margin-top:6px">' +
+    (q.sol ? q.sol.map(function(s){ return '· ' + s; }).join('<br>') : '') + '</div></div>' + afterCorrect(true);
+}
+function afterCorrect(wasShown){
+  var sk = getSkill(S.skill);
+  var more = (S.qIndex + 1 < sk.qs.length);
+  var h = '<div style="height:8px"></div>';
+  if(more) h += '<button class="btn gold" onclick="nextQ()">سؤال تاني على نفس الحاجة</button>';
+  h += '<div style="height:8px"></div><button class="btn ghost" onclick="screenProblem()">مشكلتي حاجة تانية</button>';
+  if(S.student) h += '<div style="height:8px"></div><button class="btn ghost small" style="width:100%" onclick="askNesma()">ابعت مشكلتك لمس نسمة</button>';
+  return h;
+}
+function nextQ(){
+  var sk = getSkill(S.skill);
+  if(S.qIndex + 1 < sk.qs.length){ S.qIndex++; screenRev(); }
+}
+(function boot(){
+  who();
+  if(S.student && S.student.name){ screenProblem(); } else { screenLogin(); }
+})();
+</script>
+</body>
+</html>
