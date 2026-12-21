@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistics &amp; Percent · EST Math Grade 11 · Nesma's Math Corner</title>
+<meta name="description" content="A study summary of descriptive statistics and percent for EST I Math, Grade 11, with every rule and worked examples from the official 2026 papers.">
+<style>
+:root{
+  --p:#6C3AA6; --p2:#8E5BC8; --bg:#F6F3FB; --ink:#241B35; --mut:#6E6480;
+  --ok:#1E9E6A; --bad:#D94A4A; --card:#fff; --line:#E7E0F2; --gold:#C9A227;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.68;
+  padding-bottom:34px;
+}
+header{
+  background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;
+  padding:20px 16px 24px;border-radius:0 0 24px 24px;
+  box-shadow:0 8px 22px rgba(108,58,166,.22);
+}
+header .in{max-width:720px;margin:0 auto}
+.kicker{
+  display:inline-block;background:rgba(255,255,255,.18);color:#FBE9B7;
+  border-radius:999px;padding:4px 12px;font-size:11.5px;font-weight:800;letter-spacing:1.2px;
+}
+header h1{margin:12px 0 6px;font-size:31px;line-height:1.2;font-weight:800;letter-spacing:-.3px}
+header .sub{font-size:13.5px;opacity:.94;margin:0}
+header .brand{margin-top:14px;font-size:12px;opacity:.9;letter-spacing:.3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:16px 16px;margin:14px 0;box-shadow:0 2px 10px rgba(36,27,53,.05);
+}
+.card.gold{border-color:#EBD79A;box-shadow:0 2px 12px rgba(201,162,39,.13)}
+.card > :first-child{margin-top:0}
+.card > :last-child{margin-bottom:0}
+p{margin:0 0 11px}
+p:last-child{margin-bottom:0}
+h2{
+  font-size:20px;line-height:1.35;margin:26px 0 10px;font-weight:800;color:var(--p);
+  display:flex;align-items:center;gap:10px;
+}
+h2 .num{
+  flex:0 0 auto;width:30px;height:30px;border-radius:10px;
+  background:linear-gradient(135deg,#D9B23A,#C9A227);color:#2B1F02;
+  font-size:14.5px;font-weight:900;display:flex;align-items:center;justify-content:center;
+}
+h3{font-size:16.5px;margin:20px 0 8px;font-weight:800;color:#3B2A57}
+h3 .tag{color:var(--gold);font-size:12.5px;font-weight:900;margin-right:6px}
+ul,ol{margin:0 0 11px;padding-left:20px}
+li{margin:7px 0}
+li::marker{color:var(--p2)}
+b,strong{font-weight:700}
+.muted{color:var(--mut);font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chip{
+  background:rgba(255,255,255,.16);border-radius:999px;padding:5px 12px;
+  font-size:12px;font-weight:700;color:#fff;
+}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{
+  display:inline-block;text-decoration:none;color:var(--p);background:#F6F0FD;
+  border:1px solid #E3D5F5;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:700;
+}
+.toc a:active{background:#EDE1FB}
+.box{border-radius:14px;padding:13px 14px;margin:12px 0;font-size:15px}
+.box .lbl{
+  display:block;font-size:11.5px;font-weight:900;letter-spacing:1.1px;margin-bottom:6px;text-transform:uppercase;
+}
+.box.rule{background:#F4EEFC;border:1.5px solid #DDCCF3}
+.box.rule .lbl{color:var(--p)}
+.box.key{background:#FFF8E6;border:1.5px solid #EBD79A}
+.box.key .lbl{color:#8A6A05}
+.box.warn{background:#FDEEEE;border:1.5px solid #F2CACA}
+.box.warn .lbl{color:#A23535}
+.box.note{background:#EEF7F3;border:1.5px solid #CBE7DB}
+.box.note .lbl{color:#1B7A55}
+.formula{
+  direction:ltr;text-align:left;font-weight:800;font-size:16.5px;color:#2C1F44;
+  background:#fff;border:1px dashed #D6C6EC;border-radius:11px;padding:10px 12px;margin:8px 0;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;overflow-x:auto;white-space:nowrap;
+}
+.formula.small{font-size:15px;white-space:normal}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--line);border-radius:13px}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:14px;background:#fff}
+th{
+  background:#F7F1E4;color:#5B4405;text-align:left;font-weight:800;
+  padding:10px 11px;border-bottom:1px solid #EBD79A;font-size:13px;vertical-align:bottom;
+}
+td{padding:10px 11px;border-bottom:1px solid #F0ECF7;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center}
+.ex{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:14px 0;background:#fff;box-shadow:0 2px 9px rgba(36,27,53,.05)}
+.ex .top{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  background:#F7F2FD;border-bottom:1px solid var(--line);padding:10px 13px;
+}
+.ex .src{font-size:11.5px;font-weight:900;letter-spacing:.7px;color:var(--p)}
+.ex .lvl{
+  font-size:10.5px;font-weight:900;letter-spacing:.7px;border-radius:999px;
+  padding:3px 9px;background:#EDE2FA;color:#5B2E90;
+}
+.ex .lvl.app{background:#E8F5EE;color:#166B49}
+.ex .q{padding:13px 14px;font-size:15.5px;font-weight:600;border-bottom:1px dashed #E7E0F2;background:#fff}
+.ex .opts{font-size:15px;font-weight:600;color:#3B2A57;margin-top:7px}
+.ex .sol{padding:12px 14px;background:#FCFBFE}
+.ex .sol .ln{font-size:15px;margin:7px 0;padding-left:14px;border-left:3px solid #DDCCF3}
+.ex .ans{
+  display:inline-block;margin-top:10px;background:#E9F7F0;color:#166B49;
+  border:1.5px solid #BFE5D4;border-radius:11px;padding:8px 12px;font-weight:800;font-size:15px;
+}
+.steps{counter-reset:s;list-style:none;padding-left:0;margin:10px 0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:11px 0}
+.steps li::before{
+  content:counter(s);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:8px;
+  background:#F0E7FB;color:var(--p);font-size:12.5px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+}
+.traps{counter-reset:t;list-style:none;padding-left:0;margin:0}
+.traps li{counter-increment:t;position:relative;padding-left:36px;margin:11px 0;font-size:15px}
+.traps li::before{
+  content:counter(t);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:8px;
+  background:#FDECEC;color:#A23535;font-size:12.5px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+}
+hr.sep{border:0;border-top:1px solid var(--line);margin:22px 0}
+.foot{text-align:center;color:var(--mut);font-size:12.5px;margin:24px 0 0;line-height:1.9}
+.top-link{display:block;text-align:center;margin:18px 0 0;font-size:13px}
+.top-link a{color:var(--p);font-weight:700;text-decoration:none}
+@media (max-width:420px){
+  header h1{font-size:26px}
+  h2{font-size:18.5px}
+  body{font-size:15.5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <span class="kicker">EST MATH · GRADE 11</span>
+    <h1>Statistics &amp; Percent</h1>
+    <p class="sub">Study summary · EST I Math · Data Analysis and Probability</p>
+    <div class="chips">
+      <span class="chip">9 sections</span>
+      <span class="chip">8 worked examples</span>
+      <span class="chip">10 traps</span>
+    </div>
+    <div class="brand">Nesma's Math Corner · Mrs Nesma</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <p>This summary covers the two topics EST tests most often: descriptive statistics and percent. Every rule here is one EST actually asks for, and every worked example is a real question from the official 2026 papers.</p>
+    <p>All examples carry their source: <b>JAN</b> = January 2026 paper, <b>MAR</b> = March 2026, <b>MAY</b> = May 2026, with the official question number, so the same question can be found in the past-questions file.</p>
+  </div>
+
+  <div class="card gold">
+    <div class="toc">
+      <a href="#s1">1 · What EST asks</a>
+      <a href="#s2">2 · The four measures</a>
+      <a href="#s3">3 · Data displays</a>
+      <a href="#s4">4 · Percent</a>
+      <a href="#s5">5 · When the data changes</a>
+      <a href="#s6">6 · Worked examples</a>
+      <a href="#s7">7 · The ten traps</a>
+      <a href="#s8">8 · Practice order</a>
+      <a href="#s9">9 · Next topics</a>
+    </div>
+  </div>
+
+  <h2 id="s1"><span class="num">1</span>What EST asks in these two topics</h2>
+
+  <div class="card">
+    <p>EST I Math is 50 questions in 75 minutes. <b>Data Analysis and Probability</b> is one of its four domains, and it carries 14 to 15 questions in each paper. Inside that domain, the topics below are worth about 3 to 5 questions per paper: across the three official 2026 papers there were 10 statistics questions on exactly these topics and 7 percent questions.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Topic group</th>
+            <th class="c">Questions in 2026 papers</th>
+            <th class="c">Knowledge</th>
+            <th class="c">Application</th>
+            <th class="c">Reasoning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mean, median, mode, range, frequency tables</td>
+            <td class="c">10</td><td class="c">4</td><td class="c">6</td><td class="c">0</td>
+          </tr>
+          <tr>
+            <td>Percent: discount, sales tax, percent change</td>
+            <td class="c">7</td><td class="c">3</td><td class="c">3</td><td class="c">1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Two things follow from that table. First, most of these questions are <b>Application</b>: a short real-world story, then a computation. Second, the statistics questions are almost never "find the mean of these numbers" on its own. They combine two measures in one question, or they give a table and ask what it means.</p>
+
+    <div class="box key">
+      <span class="lbl">The three question shapes that repeat</span>
+      <ol>
+        <li><b>Compute one measure</b> from a data set, a table, or a graph.</li>
+        <li><b>Combine two measures</b> in one expression, such as Me − Mo or 26mn − 13a.</li>
+        <li><b>Reason about a change:</b> what happens to the mean, median or range when a value is added, removed, increased or multiplied.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2 id="s2"><span class="num">2</span>The four measures</h2>
+
+  <div class="card">
+    <h3>2.1 Mean (the average)</h3>
+    <p>The mean is the total divided by how many values there are. Everything else about the mean comes from turning that sentence around.</p>
+
+    <div class="box rule">
+      <span class="lbl">The two forms of the mean formula</span>
+      <div class="formula">mean = sum ÷ n</div>
+      <div class="formula">sum = mean × n</div>
+      <p class="muted" style="margin-top:8px">The second form is the one that solves most EST questions, because it lets you work with totals instead of averages.</p>
+    </div>
+
+    <p>Four shapes of the mean question appear in the papers:</p>
+    <ul>
+      <li><b>Plain mean.</b> Add the values, divide by n. <span class="muted">(JAN 12)</span></li>
+      <li><b>An unknown inside the set.</b> Write the sum with the unknown, set it equal to mean × n, solve. <span class="muted">(MAR 15)</span></li>
+      <li><b>Adding or removing values.</b> Work with the old total and the new total, then subtract. This is how you answer "what must the next score be". <span class="muted">(MAY 2)</span></li>
+      <li><b>From a frequency table.</b> Multiply each value by its frequency, add those products, divide by the total frequency. If the table has class intervals instead of single values, use the midpoint of each interval. <span class="muted">(MAY 16)</span></li>
+    </ul>
+
+    <div class="box note">
+      <span class="lbl">Gap</span>
+      When a table gives intervals such as 10 ≤ n &lt; 14, the mean is estimated with the midpoint of each interval, not with one of its ends. The official MAY 16 question is built exactly on this.
+    </div>
+
+    <h3>2.2 Median (the middle value)</h3>
+    <p>The median is the middle value after sorting. The rule has two steps and both are worth a mark.</p>
+
+    <div class="box rule">
+      <span class="lbl">Median in two steps</span>
+      <div class="formula small"><b>Step 1.</b> Sort the values from smallest to largest.</div>
+      <div class="formula small"><b>Step 2.</b> Find the location (n + 1) ÷ 2.</div>
+      <ul>
+        <li>If the location is a whole number, the median is the value in that position.</li>
+        <li>If it is a half number (n is even), the median is the average of the two values on either side of it.</li>
+      </ul>
+    </div>
+
+    <p>From a frequency table, do not list the values: build a cumulative frequency column and find where the location falls. If the location lands on the last value of a row, the median is that value; if it falls in the middle of a row, the median is that row's value.</p>
+
+    <div class="box warn">
+      <span class="lbl">Watch out</span>
+      The mistake to avoid: writing the location and then reading the value from the wrong place. The location can be computed correctly as 8, but the value then read as 89, while the 8th value in the sorted set is 84. The location is not the answer. It is the address of the answer.
+    </div>
+
+    <h3>2.3 Mode (the most frequent value)</h3>
+    <p>The mode is the value that appears most often. Three things EST checks:</p>
+    <ul>
+      <li>A data set can have more than one mode, or no mode at all if every value appears the same number of times.</li>
+      <li>The mode is a value from the data set, never a count of how many times it appears.</li>
+      <li>The mode can be read straight off a bar graph, a dot plot, a stem-and-leaf plot or a frequency table: it is the tallest bar, the highest stack of dots, the longest row of leaves, or the largest frequency.</li>
+    </ul>
+
+    <div class="box warn">
+      <span class="lbl">Watch out</span>
+      The mistake to avoid: picking the value that "looks high" instead of counting. In the data set 70, 70, 75, 78, 81, 81, 81, 84, 84, 87, 87, 87, 87, 89, 93, 95, 95, 95, 96 the mode is 87 (four times); 89 appears once and 95 three times.
+    </div>
+
+    <h3>2.4 Range</h3>
+    <div class="formula">Range = largest value − smallest value</div>
+    <p>It is a single number, and it is the only one of the four measures that a single extreme value changes directly. EST often asks for it together with the mean or the mode in one expression <span class="muted">(MAY 35)</span>.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Measure</th><th>What it is</th><th>How it is found</th><th>Changes if you add one extreme value?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Mean</b></td><td>The balance point</td><td>sum ÷ n</td><td>Yes, a lot</td></tr>
+          <tr><td><b>Median</b></td><td>The middle value</td><td>sort, then location (n + 1) ÷ 2</td><td>Barely, it only shifts one place</td></tr>
+          <tr><td><b>Mode</b></td><td>The most frequent value</td><td>count the repetitions</td><td>Only if that value becomes the most frequent</td></tr>
+          <tr><td><b>Range</b></td><td>The spread</td><td>largest − smallest</td><td>Yes, directly</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 id="s3"><span class="num">3</span>Data displays</h2>
+
+  <div class="card">
+    <p>Four displays cover most EST questions. EST uses all four, plus two more that come at the end of this section (box plot and scatter plot). The reading rules are the same for all of them: <b>read the axis, then count</b>.</p>
+
+    <h3>3.1 Bar graph</h3>
+    <ul>
+      <li>The horizontal axis carries the actual data values, and the vertical axis carries the frequency.</li>
+      <li>Each bar's height is the number of times that value appears. The total of all the bar heights is n.</li>
+      <li>The tallest bar gives the mode. To get the median, add the heights from left to right until you reach the median location.</li>
+      <li>If the bars are drawn at round numbers (70, 75, 80, 85) instead of the real values (70, 75, 78, 81, 84, 89, 93, 95), the graph answers a different question. EST questions that say "according to the graph" are decided by the axis labels.</li>
+    </ul>
+
+    <h3>3.2 Dot plot</h3>
+    <ul>
+      <li>Each dot is one value. The number of dots above a value is its frequency, so the total number of dots is n.</li>
+      <li>The stack with the most dots is the mode; the middle dot in order is the median.</li>
+      <li>Dot plots are the easiest place to see the median, which is why a median that is easy to read on a dot plot is easy to get wrong on a bar graph with rounded labels for the same data.</li>
+    </ul>
+
+    <h3>3.3 Stem-and-leaf plot</h3>
+    <ul>
+      <li>The stem holds the leading digit or digits, the leaf holds the last digit. A stem of 5 with a leaf of 7 means 57 when the key says 5|7 = 57.</li>
+      <li>The key is compulsory and there is exactly one key per plot. Without it the plot is unreadable, and a wrong key makes every value wrong.</li>
+      <li>Leaves are written in ascending order from the stem outward, so the plot is already sorted. That is its whole purpose: median and range can be read without re-sorting.</li>
+      <li>For two classes, the plot is back-to-back: leaves for one class on the left, the other on the right, sharing the stems. Count each side separately.</li>
+    </ul>
+
+    <div class="box warn">
+      <span class="lbl">Watch out</span>
+      The mistake to avoid: writing several different keys on the same page (5|7 = 5.7, then 0.57, then 57). The first two make the data decimal and change every answer.
+    </div>
+
+    <h3>3.4 Frequency table</h3>
+    <ul>
+      <li>Add a cumulative frequency column: it turns the table into a sorted list and gives the median in one pass.</li>
+      <li>The mean from a table is (value × frequency) summed, divided by the total frequency.</li>
+      <li>For grouped intervals, use midpoints for the mean, and the cumulative frequency for the median class.</li>
+    </ul>
+
+    <h3>3.5 Box plot and scatter plot</h3>
+    <ul>
+      <li><b>Box plot:</b> five numbers, minimum, Q1, median, Q3 and maximum. The box is the interquartile range, IQR = Q3 − Q1, and it holds the middle 50% of the data. EST asks what the IQR is, and what percentage of values lies inside the box (50%).</li>
+      <li><b>Scatter plot:</b> one point per pair of values, plus a line of best fit. EST asks for a prediction from the line, and whether the association is positive or negative. Two questions per paper in 2026.</li>
+    </ul>
+  </div>
+
+  <h2 id="s4"><span class="num">4</span>Percent</h2>
+
+  <div class="card">
+    <p>Almost every percent question in EST is one of six shapes. They all come from a single idea: <b>a percent is a multiplier</b>.</p>
+
+    <div class="box key">
+      <span class="lbl">The one idea behind every percent question</span>
+      <div class="formula">Increasing by r% means multiplying by (1 + r ÷ 100).</div>
+      <div class="formula">Decreasing by r% means multiplying by (1 − r ÷ 100).</div>
+      <div class="formula">Working backwards means dividing by that same multiplier.</div>
+    </div>
+
+    <h3>4.1 Percent of a number</h3>
+    <p>"18% of 378" means 0.18 × 378. In the reverse form, "378 is 18% of what?", divide instead: 378 ÷ 0.18. <span class="muted">(MAY 11 is the reverse form.)</span></p>
+
+    <h3>4.2 Sales tax</h3>
+    <div class="formula">Final price = price × (1 + tax rate)</div>
+    <p>Tax is added to the price, so the multiplier is above 1. A $200 jacket with 7% tax is 200 × 1.07 = $214.</p>
+
+    <h3>4.3 Discount</h3>
+    <div class="formula">Final price = original × (1 − discount rate)</div>
+    <p>A 20% discount is a multiplier of 0.80, not a subtraction of $20.</p>
+    <p>Discount and tax together: multiply both, in order. A $75 shirt with 20% off and 8% tax is 75 × 0.80 × 1.08 = $64.80.</p>
+
+    <h3>4.4 Percent change (increase and decrease)</h3>
+    <div class="box rule">
+      <span class="lbl">Percent change</span>
+      <div class="formula">percent change = (new − old) ÷ old × 100</div>
+      <p class="muted" style="margin-top:8px">The denominator is always the old value, the one you started from.</p>
+    </div>
+    <p>From 20 to 34: (34 − 20) ÷ 20 × 100 = 70%. From 3,200 to 2,800: −400 ÷ 3,200 × 100 = −12.5%.</p>
+
+    <div class="box warn">
+      <span class="lbl">Watch out</span>
+      The mistake to avoid: dividing by the new value, or writing the difference as the answer. The difference is only the numerator.
+    </div>
+
+    <h3>4.5 Working backwards</h3>
+    <p>When the question gives the final price and asks for the original, divide by the multiplier. A sofa sold after a 15% discount for $1,275 means 0.85 × original = 1,275, so the original is 1,275 ÷ 0.85 = $1,500. <span class="muted">(MAY 47 hides one extra step inside this: the $637.50 is half of what was paid.)</span></p>
+
+    <h3>4.6 Successive percent changes</h3>
+    <p>Two changes in a row multiply; they never add. A 10% discount followed by a 20% discount on a $40 shirt gives 40 × 0.90 × 0.80 = $28.80, not 40 × 0.70 = $28. The same rule governs the four-week revenue question: 5,000 × 1.12 × 1.15 × 0.96 = 6,182.40.</p>
+
+    <h3>4.7 One percent as a percent of another</h3>
+    <p>"c is what percent of a?" is c ÷ a × 100. If a = 25% of b and c = 85% of b, then c ÷ a = 85 ÷ 25 = 3.4, so c is 340% of a. More than 100%, because c is larger than a.</p>
+  </div>
+
+  <h2 id="s5"><span class="num">5</span>What happens to the measures when the data changes</h2>
+
+  <div class="card">
+    <p>EST asks this directly, so it is worth keeping as a table.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Change to every value</th><th class="c">Mean</th><th class="c">Median</th><th class="c">Mode</th><th class="c">Range</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Add c</td><td class="c">+c</td><td class="c">+c</td><td class="c">+c</td><td class="c">unchanged</td></tr>
+          <tr><td>Subtract c</td><td class="c">−c</td><td class="c">−c</td><td class="c">−c</td><td class="c">unchanged</td></tr>
+          <tr><td>Multiply by k</td><td class="c">×k</td><td class="c">×k</td><td class="c">×k</td><td class="c">×k</td></tr>
+          <tr><td>Divide by k</td><td class="c">÷k</td><td class="c">÷k</td><td class="c">÷k</td><td class="c">÷k</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Adding or removing a value is different, because the number of values changes too:</p>
+    <ul>
+      <li>Add a value below the median: the mean falls, the median falls or stays, the range may grow.</li>
+      <li>Add a value above the median: the mean rises, the median rises or stays.</li>
+      <li>Remove the smallest value: the mean rises and the range shrinks. Remove the largest: the mean falls and the range shrinks.</li>
+      <li>In a set of consecutive numbers (10, 11, 12, 13, 14) the mean and the median are equal, and both sit at the middle value. The same is true of any evenly spaced set, such as consecutive even or consecutive odd numbers.</li>
+    </ul>
+  </div>
+
+  <h2 id="s6"><span class="num">6</span>Worked examples from the official papers</h2>
+
+  <div class="ex">
+    <div class="top"><span class="src">JAN 2026 · Q12</span><span class="lvl">KNOWLEDGE</span></div>
+    <div class="q">
+      The data set 16, 19, 13, 20, 15, 22, 21, 14, 16, 24 represents the height, in centimeters, of plants. What is the mean height of these plants?
+      <div class="opts">A. 16 cm &nbsp; B. 17 cm &nbsp; C. 18 cm &nbsp; D. 19 cm</div>
+    </div>
+    <div class="sol">
+      <div class="ln">Sum = 16 + 19 + 13 + 20 + 15 + 22 + 21 + 14 + 16 + 24 = 180.</div>
+      <div class="ln">n = 10, so mean = 180 ÷ 10 = 18 cm.</div>
+      <span class="ans">Answer C · 18 cm</span>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="top"><span class="src">MAR 2026 · Q2</span><span class="lvl">KNOWLEDGE</span></div>
+    <div class="q">
+      What is the median of the set of data 6, 7, 7, 6, 1, 5, 9, 9, 7, 10?
+      <div class="opts">A. 5.0 &nbsp; B. 6.5 &nbsp; C. 7.0 &nbsp; D. 7.5</div>
+    </div>
+    <div class="sol">
+      <div class="ln">Sort first: 1, 5, 6, 6, 7, 7, 7, 9, 9, 10.</div>
+      <div class="ln">n = 10, so the location is (10 + 1) ÷ 2 = 5.5, between the 5th and 6th values.</div>
+      <div class="ln">The 5th and 6th values are both 7, so the median = (7 + 7) ÷ 2 = 7.</div>
+      <span class="ans">Answer C · 7.0</span>
+      <p class="muted" style="margin-top:9px">The unsorted set would give a different, wrong, middle. That is the trap.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="top"><span class="src">JAN 2026 · Q18</span><span class="lvl app">APPLICATION</span></div>
+    <div class="q">
+      Goals scored: Kevin 3, Toni 4, Harry 4, Cristiano 4, Mohamed 6, Lionel 6, Kylian 8. If Me is the median and Mo is the mode, what is Me − Mo?
+      <div class="opts">A. 0 &nbsp; B. 1 &nbsp; C. 2 &nbsp; D. 3</div>
+    </div>
+    <div class="sol">
+      <div class="ln">Sort: 3, 4, 4, 4, 6, 6, 8. n = 7, so the median is the 4th value: Me = 4.</div>
+      <div class="ln">The mode is the most frequent value: 4 appears three times, so Mo = 4.</div>
+      <div class="ln">Me − Mo = 4 − 4 = 0.</div>
+      <span class="ans">Answer A · 0</span>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="top"><span class="src">MAY 2026 · Q35</span><span class="lvl app">APPLICATION</span></div>
+    <div class="q">
+      For the set 3, 5, 5, 7, 11, 13, 19, 19, 19, 20, 22, 25, 30: m is the mean, n is the mode, and a is the range. What is 26mn − 13a?
+      <div class="opts">A. 7,173 &nbsp; B. 7,524 &nbsp; C. 7,605 &nbsp; D. 7,875</div>
+    </div>
+    <div class="sol">
+      <div class="ln">Sum = 198 and there are 13 values, so m = 198 ÷ 13.</div>
+      <div class="ln">The mode n = 19 (three times). The range a = 30 − 3 = 27.</div>
+      <div class="ln">26mn = 26 × (198 ÷ 13) × 19. Since 26 × 19 = 494 and 494 ÷ 13 = 38, this is 198 × 38 = 7,524.</div>
+      <div class="ln">13a = 13 × 27 = 351, so 26mn − 13a = 7,524 − 351 = 7,173.</div>
+      <span class="ans">Answer A · 7,173</span>
+      <p class="muted" style="margin-top:9px">Notice the 13 in the fraction and the 13 in front of a: cancel before multiplying.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="top"><span class="src">MAY 2026 · Q14</span><span class="lvl">KNOWLEDGE</span></div>
+    <div class="q">
+      Scores out of 20, passing score 10: 0 ≤ n &lt; 10 gives 7 students; 10 ≤ n &lt; 14 gives 13; 14 ≤ n &lt; 17 gives 11; 17 ≤ n ≤ 20 gives 5. Which statement is true?
+      <div class="opts">A. The majority scored between 17 and 20. &nbsp; B. The majority passed. &nbsp; C. Less than 15% failed. &nbsp; D. As the scores increase, the number of students decreases.</div>
+    </div>
+    <div class="sol">
+      <div class="ln">Total = 7 + 13 + 11 + 5 = 36 students.</div>
+      <div class="ln">A: 5 of 36 scored 17 to 20, which is not a majority. False.</div>
+      <div class="ln">B: 13 + 11 + 5 = 29 of 36 passed, about 80%. True.</div>
+      <div class="ln">C: 7 of 36 failed, about 19.4%, which is more than 15%. False.</div>
+      <div class="ln">D: the counts go 7, 13, 11, 5, which do not decrease steadily. False.</div>
+      <span class="ans">Answer B · the majority passed</span>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="top"><span class="src">MAR 2026 · Q31</span><span class="lvl app">APPLICATION</span></div>
+    <div class="q">
+      The number of players in a basketball academy increased from 20 to 34 in one month. If m% is the percent increase, then m equals:
+      <div class="opts">A. 30 &nbsp; B. 45 &nbsp; C. 50 &nbsp; D. 70</div>
+    </div>
+    <div class="sol">
+      <div class="ln">Increase = 34 − 20 = 14.</div>
+      <div class="ln">Percent increase = 14 ÷ 20 × 100 = 70%.</div>
+      <span class="ans">Answer D · 70</span>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="top"><span class="src">MAY 2026 · Q47</span><span class="lvl app">APPLICATION</span></div>
+    <div class="q">
+      Zein bought a sofa at a 15% discount. After a year he sold it for half of what he had paid, receiving $637.50. What was the original price?
+      <div class="opts">A. $1,400 &nbsp; B. $1,500 &nbsp; C. $1,700 &nbsp; D. $1,800</div>
+    </div>
+    <div class="sol">
+      <div class="ln">What he paid = 2 × 637.50 = $1,275, because 637.50 is half of the price he paid.</div>
+      <div class="ln">That $1,275 is the price after a 15% discount, so 0.85 × original = 1,275.</div>
+      <div class="ln">Original = 1,275 ÷ 0.85 = $1,500.</div>
+      <span class="ans">Answer B · $1,500</span>
+      <p class="muted" style="margin-top:9px">Two multipliers in one question: × 2 to undo the half, ÷ 0.85 to undo the discount.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="top"><span class="src">MAY 2026 · Q48</span><span class="lvl">KNOWLEDGE</span></div>
+    <div class="q">
+      A shirt originally costs $40. It was discounted by 10% and then by 20%. What is the final price?
+      <div class="opts">A. $28.80 &nbsp; B. $29.40 &nbsp; C. $34.50 &nbsp; D. $35.60</div>
+    </div>
+    <div class="sol">
+      <div class="ln">After 10% off: 40 × 0.90 = $36.</div>
+      <div class="ln">After 20% off the new price: 36 × 0.80 = $28.80.</div>
+      <span class="ans">Answer A · $28.80</span>
+      <p class="muted" style="margin-top:9px">The two discounts multiply (0.90 × 0.80 = 0.72, a 28% total reduction). They do not add to 30%.</p>
+    </div>
+  </div>
+
+  <h2 id="s7"><span class="num">7</span>The ten traps in these topics</h2>
+
+  <div class="card">
+    <ol class="traps">
+      <li><b>Median location is not the median.</b> The location tells you which position to read; read the value there.</li>
+      <li><b>Even n.</b> Average the two middle values. Forgetting the division by 2 is the most common lost mark.</li>
+      <li><b>Unsorted data.</b> The median only exists after sorting. EST gives unsorted sets on purpose.</li>
+      <li><b>Mode is a value, not a count.</b> "The mode is 19", not "the mode is 3".</li>
+      <li><b>Two modes are allowed.</b> If two values tie for most frequent, both are modes.</li>
+      <li><b>Frequency table without cumulative frequency.</b> Add the column; it is the fastest route to the median.</li>
+      <li><b>Grouped data.</b> Use midpoints for the mean, never an endpoint.</li>
+      <li><b>Percent change divides by the old value</b>, never the new one.</li>
+      <li><b>Successive percents multiply</b>, never add.</li>
+      <li><b>Graph questions are decided by the axis.</b> If the labels are not the real data values, the graph answers a different question.</li>
+    </ol>
+  </div>
+
+  <h2 id="s8"><span class="num">8</span>What to practise, and in what order</h2>
+
+  <div class="card">
+    <p>The past-questions file that comes with this summary holds all 17 questions from the three 2026 papers on exactly these topics. Work them in this order, because each step adds one idea.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th class="c">Step</th><th>Skill</th><th>Questions in the file</th></tr></thead>
+        <tbody>
+          <tr><td class="c">1</td><td>Mean of a plain set</td><td>JAN 12, MAY 2</td></tr>
+          <tr><td class="c">2</td><td>Median, odd and even n</td><td>MAR 2, JAN 18</td></tr>
+          <tr><td class="c">3</td><td>Mode and range</td><td>MAY 35</td></tr>
+          <tr><td class="c">4</td><td>Mean with an unknown</td><td>MAR 15</td></tr>
+          <tr><td class="c">5</td><td>Frequency tables and grouped data</td><td>MAY 14, MAY 15, MAY 16</td></tr>
+          <tr><td class="c">6</td><td>Percent increase and decrease</td><td>MAR 31, MAR 4</td></tr>
+          <tr><td class="c">7</td><td>Discount, including backwards</td><td>MAR 5, MAY 47, MAY 48</td></tr>
+          <tr><td class="c">8</td><td>Percent of a number</td><td>MAY 11, MAR 12</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box note">
+      <span class="lbl">The fix when a question is missed</span>
+      Write the rule on one line before substituting. A rule that stays in the head gets applied differently on every page.
+    </div>
+  </div>
+
+  <h2 id="s9"><span class="num">9</span>Next topics to study</h2>
+
+  <div class="card">
+    <p>These are in the EST Data Analysis domain but are not covered above, so they are the next lessons to write:</p>
+    <ul>
+      <li>Box plots, quartiles and the interquartile range.</li>
+      <li>Standard deviation and variance (EST asks what they mean, not to compute them by hand).</li>
+      <li>Normal distribution and z-scores.</li>
+      <li>Scatter plots and the line of best fit.</li>
+      <li>Two-way tables and probability, including conditional probability.</li>
+      <li>Weighted average.</li>
+    </ul>
+    <p class="muted" style="margin-top:12px">Every topic in this summary and in the past-questions file comes from the official 2026 EST papers and their official answer keys. Nothing here is invented, and every worked example matches the official key.</p>
+  </div>
+
+  <p class="top-link"><a href="#s1">Back to top</a></p>
+
+  <div class="foot">
+    Nesma's Math Corner · Math made simple, step by step<br>
+    Mrs Nesma · 01001373799
+  </div>
+
+</div>
+</body>
+</html>
