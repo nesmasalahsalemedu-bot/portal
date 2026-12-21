@@ -608,7 +608,7 @@ function screenRev(){
     '<div class="qnum">سؤال ' + (S.qIndex+1) + ' من ' + total + '</div>' +
     '<div style="font-weight:700;font-size:16.5px;margin:6px 0 4px" class="qtext">' + esc(q.text) + '</div>' +
     '<div id="qbody"></div><div id="qmsg"></div></div>';
-  html += '<div class="foot"><button class="btn ghost" onclick="screenProblem()">مشكلتي حاجة تانية</button></div>';
+  html += '<div class="foot">' + (S.student ? '' : '<a href="./index.html">رجوع لمنصة الطلبة</a>') + '</div>';
   render(html);
   renderQuestion();
 }
