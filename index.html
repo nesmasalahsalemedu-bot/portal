@@ -70,6 +70,9 @@
 .fr .n{display:block;border-bottom:1px solid currentColor;padding:0 2px}
 .fr .d{display:block;padding:0 2px}
   .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
+  .av{width:52px;height:52px;border-radius:50%;background:#F3EDFB;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto;font-weight:800;color:var(--p);font-size:18px;cursor:pointer}
+  .av img{width:100%;height:100%;object-fit:cover;display:block}
+  .av.big{width:150px;height:150px;font-size:40px;margin:0 auto;cursor:default}
 </style>
 <title>Nesma's Math Corner</title>
 </head>
@@ -83,7 +86,7 @@
 <script>
 var S = { token: localStorage.getItem('np_token') || '', student: JSON.parse(localStorage.getItem('np_student') || 'null'), assign: null, answers: {}, admin: localStorage.getItem('np_admin') || '' };
 
-var API_URL = 'https://script.google.com/macros/s/AKfycbx9U2egLb6JeVsgwBGmpJF0m_7R4DNrt0OZfPhqxKwTZ5PpCnmXHDQeZkt4lZEw1SHpiQ/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbwxq1Gtx71qiTul2RgTUcU4z_0Mixi7zlj-d72tGqjvlgEvaCUVDEopFW2B5LiQYCeAOQ/exec';
 function apiJsonp(fn, args){
   return new Promise(function(res, rej){
     window.__jpn = window.__jpn || 0;
@@ -215,9 +218,12 @@ function screenList(){
     var ms = res[3] || {unread:0};
     var st = (res[4] && res[4].ok && res[4].list) ? res[4].list : [];
     if(!r || !r.ok){ localStorage.removeItem('np_token'); S.token=''; screenLogin((r&&r.error)||''); return; }
-    var html = '<div class="card"><div class="row"><div><div style="font-weight:800">أهلاً ' + esc(S.student.name.split(' ')[0]) + '</div>' +
-      '<div class="muted">واجباتك في ' + esc(S.student.gradeLabel||'') + ' · ' + esc(S.student.trackLabel||'') + '</div></div>' +
+    var html = '<div class="card"><div class="row"><div style="display:flex;align-items:center;gap:10px">' +
+      '<div id="avBox" class="av" onclick="screenPhoto()">' + esc(String(S.student.name||'?').charAt(0)) + '</div>' +
+      '<div><div style="font-weight:800">أهلاً ' + esc(S.student.name.split(' ')[0]) + '</div>' +
+      '<div class="muted">واجباتك في ' + esc(S.student.gradeLabel||'') + ' · ' + esc(S.student.trackLabel||'') + '</div></div></div>' +
       '<button class="btn ghost small" onclick="logout()">خروج</button></div>' +
+      '<div style="margin-top:10px"><button class="btn ghost small" onclick="screenPhoto()">صورة البروفايل</button></div>' +
       '<div style="margin-top:8px"><span class="pill">نقاطك: ' + (r.points||0) + '</span>' +
       '<span class="muted" style="margin-inline-start:8px">النقاط على الالتزام والتحسن، مش على السرعة</span></div></div>';
     html += '<div class="card" style="border-color:#C9A227;background:linear-gradient(180deg,#FFF9E8,#fff)">' +
@@ -297,6 +303,7 @@ function screenList(){
       (q.open > 0 ? '<div class="muted" style="margin-top:8px">عندك ' + q.open + ' سؤال مستني الرد</div>' : '') + '</div>';
     html += '<div class="foot">Nesma\'s Math Corner · الرياضيات</div>';
     render(html);
+    loadMyPhoto('avBox');
   }).catch(function(){ screenLogin('في مشكلة في الاتصال. جرب تدخل تاني.'); });
 }
 
@@ -760,7 +767,8 @@ function adminStudents(){
         '<div class="muted">' + esc(s.gradeLabel) + ' · الكود: <b>' + esc(s.code) + '</b></div>' +
         '<div class="muted">' + (s.lastLogin ? 'آخر دخول ' + esc(s.lastLogin) : 'لسه ما دخلش') + '</div></div>' +
         '<button class="btn ghost small" onclick="resetCode(\'' + s.id + '\',this)">كود جديد</button>' +
-        '<button class="btn ghost small" style="margin-inline-start:6px" onclick="adminErrors(\'' + s.id + '\')">تقرير الأخطاء</button></div>' +
+        '<button class="btn ghost small" style="margin-inline-start:6px" onclick="adminErrors(\'' + s.id + '\')">تقرير الأخطاء</button>' +
+        '<button class="btn ghost small" style="margin-inline-start:6px" onclick="adminPhoto(\'' + s.id + '\')">الصورة</button></div>' +
         '<div style="margin-top:8px"><select onchange="setTrack(\'' + s.id + '\', this.value, this)">' +
         '<option value="national"' + (s.track==='national'?' selected':'') + '>ناشيونال</option>' +
         '<option value="international"' + (s.track==='international'?' selected':'') + '>إنترناشونال</option>' +
@@ -1162,7 +1170,91 @@ function adminResults(){
   });
 }
 
- 
+
+/* ===== صورة البروفايل ===== */
+function loadMyPhoto(target){
+  var id = target || 'avBox';
+  var box = document.getElementById(id);
+  if(!box || !S.token) return;
+  api('apiMyPhoto', S.token).then(function(r){
+    var b = document.getElementById(id);
+    if(!b) return;
+    if(r && r.ok && r.photo){ b.innerHTML = '<img src="' + r.photo + '" alt="">'; }
+  }).catch(function(){});
+}
+function screenPhoto(){
+  render(
+    '<div class="card">' +
+      '<div style="font-weight:800;font-size:18px">صورة البروفايل</div>' +
+      '<div class="muted" style="margin-top:6px">صورتك بتظهر لك ولـ مس نسمة بس. مش بتظهر لأي طالب تاني، ومش في أي صفحة عامة.</div>' +
+      '<div style="text-align:center;margin:18px 0"><div id="phPrev" class="av big">؟</div></div>' +
+      '<input type="file" id="phFile" accept="image/*" style="display:none" onchange="pickPhoto(this)">' +
+      '<button class="btn" onclick="pickPhotoClick()">اختار صورة من الموبايل</button>' +
+      '<div id="phMsg" class="muted" style="margin-top:12px;text-align:center">أحسن صورة: وشك واضح، مربعة، مش كبيرة.</div>' +
+      '<div style="height:10px"></div><button class="btn ghost" onclick="screenList()">رجوع</button>' +
+    '</div>'
+  );
+  loadMyPhoto('phPrev');
+}
+function pickPhotoClick(){
+  var f = document.getElementById('phFile');
+  if(f) f.click();
+}
+function pickPhoto(inp){
+  var f = inp.files && inp.files[0];
+  var msg = document.getElementById('phMsg');
+  if(!f) return;
+  if(!/^image\//.test(f.type || '')){ if(msg) msg.innerHTML = '<div class="err">اختار صورة (JPG أو PNG).</div>'; return; }
+  if(msg) msg.textContent = 'بنجهّز الصورة...';
+  var rd = new FileReader();
+  rd.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      try{
+        var side = 400, cv = document.createElement('canvas');
+        var s2 = Math.min(img.width || side, img.height || side);
+        cv.width = side; cv.height = side;
+        var cx = cv.getContext('2d');
+        cx.drawImage(img, (img.width - s2) / 2, (img.height - s2) / 2, s2, s2, 0, 0, side, side);
+        var out = cv.toDataURL('image/jpeg', 0.82);
+        var prev = document.getElementById('phPrev');
+        if(prev) prev.innerHTML = '<img src="' + out + '" alt="">';
+        if(msg) msg.textContent = 'بنرفع...';
+        api('apiSetPhoto', S.token, out).then(function(r){
+          var m2 = document.getElementById('phMsg');
+          if(r && r.ok){
+            if(m2) m2.innerHTML = '<div style="color:#1E9E6A;font-weight:700">اتحفظت</div>';
+          } else if(m2){
+            m2.innerHTML = '<div class="err">' + esc((r && r.error) || 'مش عارف أحفظ الصورة') + '</div>';
+          }
+        }).catch(function(){
+          var m3 = document.getElementById('phMsg');
+          if(m3) m3.innerHTML = '<div class="err">النت ضعيف. جرب تاني.</div>';
+        });
+      }catch(e){
+        if(msg) msg.innerHTML = '<div class="err">الصورة دي مش بتتقرأ. جرب صورة تانية.</div>';
+      }
+    };
+    img.onerror = function(){ if(msg) msg.innerHTML = '<div class="err">الصورة دي مش بتتقرأ. جرب صورة تانية.</div>'; };
+    img.src = rd.result;
+  };
+  rd.onerror = function(){ if(msg) msg.innerHTML = '<div class="err">مش عارف أقرا الملف.</div>'; };
+  rd.readAsDataURL(f);
+}
+function adminPhoto(id){
+  el('pane').innerHTML = '<div class="card muted">بجيب الصورة...</div>';
+  api('apiAdminPhoto', S.admin, id).then(function(r){
+    var inner = (r && r.ok && r.photo)
+      ? '<div class="av big"><img src="' + r.photo + '" alt=""></div>'
+      : '<div class="muted">مفيش صورة لسه.</div>';
+    el('pane').innerHTML = '<div class="card"><div class="row"><div style="font-weight:800">صورة الطالب</div>' +
+      '<button class="btn ghost small" onclick="adminTab(2)">رجوع</button></div>' +
+      '<div style="text-align:center;margin-top:16px">' + inner + '</div></div>';
+  }).catch(function(){
+    el('pane').innerHTML = '<div class="card"><div class="err">مش عارف أجيب الصورة. جرب تاني.</div></div>';
+  });
+}
+
 (function start(){
   var h = (location.hash || '') + (location.search || '');
   if(h.indexOf('admin') > -1){ return screenAdmin(); }
