@@ -51,6 +51,9 @@
   .item:first-child{border-top:0}
   .tag{font-weight:800;font-size:13px}
   .tag.ok{color:var(--ok)} .tag.bad{color:var(--bad)}
+  .qrow{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+  .qrow .txt{flex:1 1 auto}
+  .mk{flex:0 0 auto;background:#F3EDFB;color:#6C3AA6;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap;margin-top:2px}
   .tabs{display:flex;gap:8px;margin:12px 0}
   .tabs button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-family:inherit;font-size:14px;font-weight:700;color:var(--mut);cursor:pointer}
   .tabs button.on{background:var(--p);color:#fff;border-color:var(--p)}
@@ -132,7 +135,7 @@ function mfr(t){
 }
 function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function render(html){ el('app').innerHTML = html; window.scrollTo(0,0); }
+function render(html){ if(S.repTimer){ clearInterval(S.repTimer); S.repTimer = null; } el('app').innerHTML = html; window.scrollTo(0,0); }
 function who(){ el('who').textContent = S.student ? (S.student.name + ' · ' + (S.student.gradeLabel||'')) : ''; }
 
  
@@ -226,6 +229,10 @@ function screenList(){
       '<div style="margin-top:10px"><button class="btn ghost small" onclick="screenPhoto()">صورة البروفايل</button></div>' +
       '<div style="margin-top:8px"><span class="pill">نقاطك: ' + (r.points||0) + '</span>' +
       '<span class="muted" style="margin-inline-start:8px">النقاط على الالتزام والتحسن، مش على السرعة</span></div></div>';
+    html += '<div class="card" style="border-color:#6C3AA6"><div class="row"><div>' +
+      '<div style="font-weight:800">📊 تحليل أدائي</div>' +
+      '<div class="muted" style="margin-top:4px">أكتر حاجة بتغلط فيها إيه، والخطة اللي تصلحها.</div></div>' +
+      '<button class="btn small" onclick="screenAnalysis()">افتح</button></div></div>';
     html += '<div class="card" style="border-color:#C9A227;background:linear-gradient(180deg,#FFF9E8,#fff)">' +
       '<div style="font-weight:800">ريفيجن على مقاسك</div>' +
       '<div class="muted" style="margin-top:4px">اكتب الحاجة اللي مش عارف تحلها، والمنصة تجهّز لك شرح ومثال محلول وسؤال تتحل عليه.</div>' +
@@ -265,9 +272,9 @@ function screenList(){
         (a.due ? '<div class="muted" style="margin-top:6px">آخر ميعاد: ' + esc(a.due) + '</div>' : '') +
         '<div style="height:12px"></div>' +
         (String(a.kind||'') === 'exam'
-          ? (a.done ? '<div class="muted">النتيجة عند مس نسمة.</div>' : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الامتحان</button>')
+          ? (a.done ? '<div class="muted">النتيجة عند مس نسمة.</div>' + repBtn(a) : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الامتحان</button>')
           : (a.done
-            ? ((hid ? '<div class="muted">تم التسليم · النتيجة عند مس نسمة.</div>' : '<button class="btn ghost" onclick="screenResult(\'' + a.submissionId + '\')">شوف نتيجتك</button>') + (a.retake ? '<div style="height:8px"></div><button class="btn" onclick="openAssign(\'' + a.id + '\')">حل تاني</button>' : ''))
+            ? ((hid ? '<div class="muted">تم التسليم · النتيجة عند مس نسمة.</div>' + repBtn(a) : '<button class="btn ghost" onclick="screenResult(\'' + a.submissionId + '\')">شوف نتيجتك</button>') + (a.retake ? '<div style="height:8px"></div><button class="btn" onclick="openAssign(\'' + a.id + '\')">حل تاني</button>' : ''))
             : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الواجب</button>')) +
         '</div>';
     });
@@ -450,8 +457,10 @@ function loadAssign(id, exam){
   api('apiGetAssignment', S.token, id).then(function(r){
     if(!r || !r.ok){ alert((r&&r.error)||'مش موجود'); return; }
     S.assign = r.assignment; S.answers = {};
+    var totalMarks = 0;
+    S.assign.questions.forEach(function(q){ totalMarks += (Number(q.marks) || 1); });
     var html = '<div class="card"><div class="row"><div><div style="font-weight:800;font-size:17px">' + esc(S.assign.title) + '</div>' +
-      '<div class="muted">' + S.assign.questions.length + ' أسئلة · جاوب وبعدها اضغط تسليم</div></div>' +
+      '<div class="muted">' + S.assign.questions.length + ' أسئلة · ' + totalMarks + ' درجة · جاوب وبعدها اضغط تسليم</div></div>' +
       '<button class="btn ghost small" onclick="screenList()">رجوع</button></div></div>';
     if(S.assign.notes && S.assign.notes.length){
       html += '<div class="card"><div style="font-weight:800;margin-bottom:6px">الشرح قبل ما تبدأ</div>';
@@ -462,8 +471,10 @@ function loadAssign(id, exam){
       html += '</div>';
     }
     S.assign.questions.forEach(function(q, i){
+      var _mk = Number(q.marks) || 1;
       html += '<div class="card q" data-qid="' + q.id + '">';
-      html += '<div class="txt" dir="auto">' + (i+1) + '. ' + mfr(q.text) + '</div>';
+      html += '<div class="qrow"><div class="txt" dir="auto">' + (i+1) + '. ' + mfr(q.text) + '</div>' +
+        '<span class="mk">' + mkLabel(_mk) + '</span></div>';
       if(q.type === 'numeric'){
         html += '<input inputmode="decimal" autocomplete="off" placeholder="اكتب الرقم" oninput="setAns(\'' + q.id + '\', this.value)">';
       } else {
@@ -542,11 +553,11 @@ function submitAll(auto){
     if(!r || !r.ok){ submitFailed((r&&r.error)||'مش عارف أسلم'); return; }
     try{ localStorage.removeItem('ans_' + asg); }catch(e){}
     S.submitting = false;
+    if(r.hidden){ screenReportGate(r.submissionId, asg); return; }
     if(S.examMode){
       render('<div class="card" style="text-align:center"><div style="font-size:34px">✅</div><div style="font-weight:800;margin-top:8px">تم التسليم</div><div class="muted" style="margin-top:6px">إجاباتك وصلت. النتيجة عند مس نسمة.</div><div style="height:12px"></div><button class="btn" onclick="screenList()">رجوع</button></div>');
       return;
     }
-    if(r.hidden){ screenSubmitted(); return; }
     screenResult(r.submissionId);
   }).catch(function(){ submitFailed('مشكلة في الاتصال'); });
 }
@@ -612,6 +623,181 @@ function screenResult(subId){
 }
 
  
+/* ---------- ريبورت الأخطاء + تحليل الأداء ---------- */
+
+function mkLabel(n){
+  n = Number(n) || 1;
+  if(n === 1) return 'درجة';
+  if(n === 2) return 'درجتين';
+  if(n <= 10) return n + ' درجات';
+  return n + ' درجة';
+}
+function hm(ms){
+  try{
+    var d = new Date(ms), h = d.getHours(), m = d.getMinutes();
+    var ap = h < 12 ? 'ص' : 'م', h12 = h % 12; if(!h12) h12 = 12;
+    return h12 + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
+  }catch(e){ return ''; }
+}
+function leftLabel(sec){
+  sec = Math.max(0, Math.round(sec));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  if(m >= 60) return Math.floor(m / 60) + ' ساعة و' + (m % 60) + ' دقيقة';
+  return m + ':' + (s < 10 ? '0' : '') + s;
+}
+function repBtn(a){
+  if(!a || !a.submissionId) return '';
+  return '<div style="height:8px"></div><button class="btn ghost" onclick="screenReportGate(\'' + a.submissionId + '\',\'' + a.id + '\')">ريبورت الأخطاء</button>';
+}
+
+function screenReportGate(subId, asgId){
+  who();
+  if(S.repTimer){ clearInterval(S.repTimer); S.repTimer = null; }
+  render('<div class="card" style="text-align:center"><div style="font-size:34px">⏳</div><div style="font-weight:800;margin-top:8px">بنجهز ريبورت أخطائك…</div></div>');
+  loadReport(subId, asgId);
+}
+
+function loadReport(subId, asgId){
+  if(S.repTimer){ clearInterval(S.repTimer); S.repTimer = null; }
+  api('apiMyReport', S.token, subId).then(function(r){
+    if(!r || !r.ok){
+      render('<div class="card"><div class="err">' + esc((r&&r.error)||'مش عارف أجيب الريبورت') + '</div>' +
+        '<div style="height:10px"></div><button class="btn" onclick="loadReport(\'' + subId + '\',\'' + (asgId||'') + '\')">جرب تاني</button>' +
+        '<div style="height:8px"></div><button class="btn ghost" onclick="screenList()">رجوع</button></div>');
+      return;
+    }
+    if(r.pending){ screenReportPending(subId, asgId, r); return; }
+    screenMyReport(subId, r);
+  }).catch(function(){
+    render('<div class="card"><div class="err">مشكلة في الاتصال. جرب تاني.</div><div style="height:10px"></div>' +
+      '<button class="btn" onclick="loadReport(\'' + subId + '\',\'' + (asgId||'') + '\')">جرب تاني</button>' +
+      '<div style="height:8px"></div><button class="btn ghost" onclick="screenList()">رجوع</button></div>');
+  });
+}
+
+function screenReportPending(subId, asgId, r){
+  var left = Math.max(0, Math.round((r.readyAt - Date.now()) / 1000));
+  var html = '<div class="card" style="text-align:center"><div style="font-size:34px">✅</div>' +
+    '<div style="font-weight:800;margin-top:8px">تم التسليم</div>' +
+    '<div class="muted" style="margin-top:6px">إجاباتك وصلت. النتيجة عند مس نسمة.</div></div>' +
+    '<div class="card" style="border-color:#6C3AA6"><div style="font-weight:800">ريبورت أخطائك هيكون جاهز بعد شوية</div>' +
+    '<div class="muted" style="margin-top:6px">ريبورتك هيفتح الساعة <b>' + esc(hm(r.readyAt)) + '</b>، وهتلاقيه هنا وفي واجباتك.</div>' +
+    '<div style="margin-top:10px;background:#F3EDFB;border-radius:12px;padding:10px;text-align:center;font-weight:800;color:#6C3AA6">فاضل <span id="repLeft">' + leftLabel(left) + '</span></div>' +
+    '<div style="height:12px"></div><button class="btn" onclick="loadReport(\'' + subId + '\',\'' + (asgId||'') + '\')">شوف الريبورت دلوقتي</button>' +
+    '<div style="height:8px"></div><button class="btn ghost" onclick="screenList()">رجوع لواجباتي</button></div>';
+  render(html);
+  if(left > 0){
+    var end = Date.now() + left * 1000;
+    S.repTimer = setInterval(function(){
+      var s = Math.max(0, Math.round((end - Date.now()) / 1000));
+      var box = el('repLeft'); if(box) box.textContent = leftLabel(s);
+      if(s <= 0){ clearInterval(S.repTimer); S.repTimer = null; loadReport(subId, asgId); }
+    }, 1000);
+  }
+}
+
+function screenMyReport(subId, r){
+  who();
+  var html = '<div class="card"><div class="row"><div><div style="font-weight:800;font-size:17px">ريبورت أخطائك</div>' +
+    '<div class="muted">' + esc(r.title || '') + '</div></div><button class="btn ghost small" onclick="screenList()">رجوع</button></div>';
+  if(r.score !== undefined && r.total !== undefined){
+    html += '<div class="muted" style="margin-top:8px">درجتك: <b>' + r.score + ' من ' + r.total + '</b></div>';
+  }
+  if(r.allRight){
+    html += '<div class="ok" style="margin-top:10px">مفيش أخطاء — كل الأسئلة صح. مس نسمة عندها النتيجة.</div></div>' +
+      '<div style="height:8px"></div><button class="btn ghost" onclick="screenAnalysis()">تحليل أدائي</button>';
+    render(html);
+    return;
+  }
+  html += '<div style="margin-top:10px;background:#F3EDFB;border-radius:10px;padding:10px;font-weight:700;color:#6C3AA6">' +
+    'أكتر حاجة محتاجة شغل: ' + esc(r.weakest || '') + ' · ' + (r.totalWrong || 0) + ' سؤال غلط</div>' +
+    '<div class="muted" style="margin-top:8px">الريبورت ده أخطاء بس، من غير درجات. الدرجة عند مس نسمة.</div></div>';
+  (r.skills || []).forEach(function(sk){
+    html += '<div class="card"><div class="row"><div style="font-weight:800;color:#6C3AA6">' + esc(sk.skill) + '</div>' +
+      '<span class="pill">' + sk.wrong + ' غلط من ' + sk.total + '</span></div>';
+    if(sk.problem) html += '<div style="margin-top:8px;font-weight:600" dir="auto">' + esc(sk.problem) + '</div>';
+    (sk.items || []).forEach(function(it){
+      html += '<div class="item"><div dir="auto" style="font-weight:600">' + mfr(it.text) + '</div>' +
+        '<div class="muted" style="margin-top:4px">إجابتك: <b dir="auto" style="display:inline-block">' + esc(it.given || 'مفيش') + '</b> · الصح: <b dir="auto" style="display:inline-block">' + mfr(it.correct) + '</b></div>' +
+        (it.explain ? '<div class="muted" style="margin-top:4px"><div>ليه:</div><div dir="auto" style="margin-top:2px">' + esc(it.explain) + '</div></div>' : '') + '</div>';
+    });
+    if(sk.note && sk.note.body){
+      html += '<div class="item"><div style="font-weight:700">اقرا الأول: ' + esc(sk.note.title || sk.skill) + '</div>' +
+        '<div style="margin-top:4px;line-height:1.9" dir="auto">' + esc(sk.note.body).replace(/\n/g, '<br>') + '</div></div>';
+    }
+    if(sk.plan && sk.plan.length){
+      html += '<div class="item"><div style="font-weight:700">خطة قصيرة</div>';
+      sk.plan.forEach(function(pp, i){ html += '<div class="muted" style="margin-top:4px">' + (i + 1) + '. ' + esc(pp) + '</div>'; });
+      html += '</div>';
+    }
+    html += '</div>';
+  });
+  html += '<div style="height:6px"></div><button class="btn" onclick="screenAnalysis()">تحليل أدائي كله</button>' +
+    '<div style="height:8px"></div><button class="btn ghost" onclick="screenList()">رجوع لواجباتي</button>';
+  render(html);
+}
+
+function screenAnalysis(){
+  who();
+  render('<div class="card muted">بنجهز تحليل أدائك…</div>');
+  api('apiMyAnalysis', S.token).then(function(r){
+    if(!r || !r.ok){
+      render('<div class="card"><div class="err">' + esc((r&&r.error)||'مش عارف أجيب التحليل') + '</div>' +
+        '<div style="height:10px"></div><button class="btn ghost" onclick="screenList()">رجوع</button></div>');
+      return;
+    }
+    var html = '<div class="card"><div class="row"><div><div style="font-weight:800;font-size:18px">📊 تحليل أدائي</div>' +
+      '<div class="muted">بيتحدّث بعد كل واجب وامتحان.</div></div><button class="btn ghost small" onclick="screenList()">رجوع</button></div>';
+    if(!r.n){
+      html += '<div class="muted" style="margin-top:10px">لسه مفيش تسليمات. سلّم أول واجب والتحليل يتبني لوحده.</div></div>';
+      render(html);
+      return;
+    }
+    html += '</div>';
+    if(r.weakest){
+      html += '<div class="card" style="border-color:#6C3AA6"><div style="font-weight:800;color:#6C3AA6">أكتر حاجة بتغلط فيها: ' + esc(r.weakest.skill) + '</div>' +
+        '<div class="muted" style="margin-top:6px">' + r.weakest.wrong + ' غلط من ' + r.weakest.total + '</div>';
+      if(r.weakest.problem) html += '<div style="margin-top:8px;font-weight:600" dir="auto">' + esc(r.weakest.problem) + '</div>';
+      if(r.weakest.note && r.weakest.note.body){
+        html += '<div class="item"><div style="font-weight:700">الشرح في سطرين</div>' +
+          '<div style="margin-top:4px;line-height:1.9" dir="auto">' + esc(r.weakest.note.body).replace(/\n/g, '<br>') + '</div></div>';
+      }
+      if(r.weakest.plan && r.weakest.plan.length){
+        html += '<div class="item"><div style="font-weight:700">الخطة</div>';
+        r.weakest.plan.forEach(function(pp, i){ html += '<div class="muted" style="margin-top:4px">' + (i + 1) + '. ' + esc(pp) + '</div>'; });
+        html += '</div>';
+      }
+      html += '</div>';
+    } else {
+      html += '<div class="card"><div class="ok">مفيش مهارة بتغلط فيها بشكل متكرر — كمّل كده.</div></div>';
+    }
+    if(r.improvement && r.improvement.delta !== null && r.improvement.delta !== undefined){
+      var d = r.improvement.delta;
+      var txt = d > 0 ? ('اتحسّنت بنسبة ' + d + '% في آخر تسليمات')
+        : (d < 0 ? ('نزلت ' + Math.abs(d) + '% في آخر تسليمات — راجع الخطة فوق') : 'مستواك ثابت في آخر تسليمات');
+      var bg = d > 0 ? '#E9F7F0' : (d < 0 ? '#FDECEC' : '#F3EDFB');
+      var fg = d > 0 ? '#166B49' : (d < 0 ? '#9B2C2C' : '#6C3AA6');
+      html += '<div class="card" style="background:' + bg + ';color:' + fg + ';font-weight:800">' + esc(txt) + '</div>';
+    }
+    if(r.skills && r.skills.length){
+      html += '<div class="card"><div style="font-weight:700;margin-bottom:8px">مهاراتك (الأضعف الأول)</div>';
+      r.skills.forEach(function(s){
+        var band = s.band === 'weak' ? 'محتاجة شغل' : (s.band === 'mid' ? 'متوسطة' : 'قوية');
+        var bbg = s.band === 'weak' ? '#FDECEC' : (s.band === 'mid' ? '#FFF4E0' : '#E9F7F0');
+        var bfg = s.band === 'weak' ? '#9B2C2C' : (s.band === 'mid' ? '#8A5B00' : '#166B49');
+        html += '<div class="item"><div class="row"><div dir="auto">' + esc(s.skill) + '</div>' +
+          '<span class="pill" style="background:' + bbg + ';color:' + bfg + '">' + band + ' · ' + s.wrong + ' من ' + s.total + ' غلط</span></div></div>';
+      });
+      html += '</div>';
+    }
+    html += '<button class="btn ghost" onclick="screenList()">رجوع لواجباتي</button>';
+    render(html);
+  }).catch(function(){
+    render('<div class="card"><div class="err">مشكلة في الاتصال. جرب تاني.</div><div style="height:10px"></div><button class="btn ghost" onclick="screenList()">رجوع</button></div>');
+  });
+}
+
+
 function screenAdmin(){
   if(!S.admin){ return adminLoginScreen(); }
   render('<div class="card"><div class="row"><div style="font-weight:800">لوحة مس نسمة</div>' +
