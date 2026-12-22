@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EST Math - Part 2 (Q21-50) - Mrs Nesma</title>
+<style>
+:root{--p:#5b2a86;--p2:#7b3fa8;--p3:#9b5cc4;--bg:#faf7fd;--line:#e6dcf2;--ok:#2f9e5f;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#241b2e;font-size:16px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.hero{background:linear-gradient(150deg,#5b2a86 0%,#7b3fa8 60%,#9b5cc4 100%);color:#fff;border-radius:16px;padding:22px 20px;margin-bottom:16px}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.hero h1{margin:8px 0 6px;font-size:24px;line-height:1.25}
+.hero p{margin:0;font-size:14px;opacity:.95}
+.hero .meta{margin-top:10px;font-size:12px;opacity:.85}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.intro{background:#f4ecfc;border:1px solid var(--line)}
+.intro h2{margin:0 0 8px;font-size:16px;color:var(--p)}
+.intro ul{margin:0;padding-left:20px;font-size:14px}
+.intro li{margin-bottom:5px}
+.bar{position:sticky;top:0;z-index:9;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:600;box-shadow:0 2px 8px rgba(91,42,134,.06)}
+.bar .t{color:var(--p);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar .p{color:#6b5b7b;font-size:13px;white-space:nowrap}
+.bar .t.warn{color:var(--bad)}
+.pbar{height:7px;background:#efe4fa;border-radius:6px;overflow:hidden;margin-bottom:14px}
+.pbar i{display:block;height:100%;background:var(--p2);width:0;transition:width .2s}
+.flash{display:none;background:#fff6e8;border:1px solid #f0d9b5;border-radius:10px;padding:8px 12px;font-size:13.5px;color:#7a4b00;margin-bottom:12px}
+.flash.on{display:block}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.q .top{display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--p3);font-weight:700;margin-bottom:8px}
+.q .top .tgt{color:#8a7a99;letter-spacing:0;text-transform:none;font-weight:600;white-space:nowrap}
+.q .stem{font-size:16px;font-weight:600;margin-bottom:12px;white-space:pre-wrap}
+.q .qintro{background:#f4ecfc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px;margin-bottom:10px}
+.q .fig{background:#fcfaff;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:12px}
+.q .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:12px}
+.q table.tt{width:100%;border-collapse:collapse;font-size:13.5px;min-width:300px}
+.q table.tt th,.q table.tt td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.q table.tt th{background:#f4ecfc;color:var(--p);font-weight:700}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer;font-size:15px}
+.opt:hover{background:#faf5ff}
+.opt .l{font-weight:700;color:var(--p);flex:0 0 auto}
+.opt span.tx{flex:1}
+.opt.sel{border-color:var(--p2);background:#f6eefc;box-shadow:0 0 0 2px #efe4fa inset}
+.opt.correct{border-color:var(--ok);background:#eefaf1}
+.opt.wrong{border-color:var(--bad);background:#fdeeee}
+button.main{width:100%;background:var(--p);color:#fff;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:700;margin-top:6px}
+button.main:disabled{opacity:.5}
+button.main.ghost{background:#fff;color:var(--p);border:1.5px solid var(--line)}
+.res{display:none}
+.score{text-align:center;background:linear-gradient(150deg,#5b2a86,#9b5cc4);color:#fff;border-radius:16px;padding:24px 18px;margin-bottom:14px}
+.score .n{font-size:44px;font-weight:800;line-height:1}
+.score .d{font-size:14px;opacity:.9;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--p);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td.r,th.r{text-align:right}
+.weak{color:var(--bad);font-weight:700}
+.foot{text-align:center;font-size:12px;color:#8a7a99;margin-top:24px}
+.namebox{display:flex;gap:8px;margin-bottom:10px}
+.namebox input{flex:1;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px}
+.hide{display:none!important}
+.fr{display:inline-flex;flex-direction:column;vertical-align:-0.55em;text-align:center;line-height:1.1;margin:0 2px;font-size:.92em}
+.fr i{font-style:normal;display:block;padding:0 3px}
+.fr i:first-child{border-bottom:1.4px solid currentColor}
+sup{font-size:.72em;line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="kick">EST I &middot; Math &middot; High School</div>
+    <h1>Full Exam &mdash; Part 2</h1>
+    <p>Questions 21 to 50 &middot; 30 questions &middot; one question at a time</p>
+    <div class="meta">Mrs Nesma &middot; 01001373799</div>
+  </div>
+
+  <div id="start">
+    <div class="card intro">
+      <h2>Before you start</h2>
+      <ul>
+        <li>30 multiple-choice questions &mdash; the last 30 of the full exam (Q21 to Q50).</li>
+        <li><b>One question on the screen at a time.</b> You cannot go back to a question.</li>
+        <li><b>90 seconds for each question.</b> When the time is up, the question is saved as blank and the next one opens by itself.</li>
+        <li>Every question is timed on its own, so Mrs Nesma sees exactly which ones took you long.</li>
+        <li>A calculator is allowed for the whole exam.</li>
+        <li>Write your name exactly as Mrs Nesma knows it.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="namebox"><input id="nm" value="Mariam" placeholder="Your name" autocomplete="off"></div>
+      <button class="main" id="go">Start</button>
+    </div>
+  </div>
+
+  <div id="exam" class="hide">
+    <div class="bar"><span class="t" id="clock">1:30 left</span><span class="p" id="prog">Question 1 of 30</span></div>
+    <div class="pbar"><i id="pfill"></i></div>
+    <div class="flash" id="flash">Time is up &mdash; this question was saved and the next one opened.</div>
+    <div id="qhost"></div>
+    <button class="main" id="next">Next question</button>
+    <div class="foot">Nesma's Math Corner &mdash; Math made simple, step by step</div>
+  </div>
+
+  <div id="done" class="res">
+    <div class="score"><div class="n" id="sn">0 / 30</div><div class="d" id="sd"></div></div>
+    <div class="card"><h2 style="margin:0 0 10px;font-size:16px;color:#5b2a86">By topic</h2><table id="tt"></table></div>
+    <div class="card" id="weakbox"></div>
+    <div class="card"><h2 style="margin:0 0 10px;font-size:16px;color:#5b2a86">Your answers</h2><table id="rv"></table></div>
+    <div class="foot">Nesma's Math Corner &mdash; Math made simple, step by step &middot; Mrs Nesma &middot; 01001373799</div>
+  </div>
+</div>
+
+<script>
+var QS = [{"topic":"Exponential & Half-life","skill":"Application","src":"New","q":"A car is bought for $25,000. Its value depreciates by 12% each year. What is the value of the car after 3 years, to the nearest dollar?","opts":["$15,488","$17,037","$19,480","$22,000"],"ans":"B","steps":["الـ decay factor كل سنة = 1 − 0.12 = 0.88.","القيمة = 25,000 × (0.88)³ = 25,000 × 0.681472 = 17,036.8.","لأقرب دولار = $17,037."],"res":"الإجابة B — $17,037.","n":21},{"topic":"Exponential & Half-life","skill":"Knowledge","src":"New","q":"A radioactive sample has a mass of 80 mg and a half-life of 6 days. What mass of the sample remains after 18 days?","opts":["10 mg","13.3 mg","20 mg","26.7 mg"],"ans":"A","steps":["عدد الـ half-lives = {18|6} = 3.","80 → 40 → 20 → 10 mg."],"res":"الإجابة A — 10 mg.","n":22},{"topic":"Exponential & Half-life","skill":"Application","src":"New","q":"A radioactive substance has a half-life of 5 years. How many years does it take for 400 g of the substance to decay to 50 g?","opts":["10","15","20","40"],"ans":"B","steps":["{400|50} = 8 = 2³ → 3 half-lives.","الزمن = 3 × 5 = 15 سنة."],"res":"الإجابة B — 15 years.","n":23},{"topic":"Bank Interest","skill":"Knowledge","src":"Mar 2026 Q14","q":"Jalal invested $4,500 for 2 years at an annual compound interest rate of 2%. How much interest did he earn at the end of the 2 years?","opts":["$90.0","$180.0","$181.8","$300.2"],"ans":"C","steps":["الـ compound: A = P(1 + r)ᵗ = 4,500(1.02)² = 4,500 × 1.0404 = 4,681.80.","الـ interest = 4,681.80 − 4,500 = $181.80."],"res":"الإجابة C — $181.8.","n":24},{"topic":"Bank Interest","skill":"Knowledge","src":"New","q":"$2,400 is invested at 5% simple interest per year for 3 years. What is the total amount in the account at the end of the 3 years?","opts":["$2,520","$2,640","$2,760","$3,600"],"ans":"C","steps":["الـ simple interest: I = P r t = 2,400 × 0.05 × 3 = $360.","الـ total = 2,400 + 360 = $2,760."],"res":"الإجابة C — $2,760.","n":25},{"topic":"Complex Numbers","skill":"Application","src":"Jan 2026 Q42","q":"The simplified form of the expression 2 × {3 + 4i|1 − i} is:","opts":["−7 + i","−1 + 7i","1 + 7i","7 − i"],"ans":"B","steps":["نضرب البسط والمقام في الـ conjugate (1 + i): {3 + 4i|1 − i} = {(3 + 4i)(1 + i)|1 + 1}.","البسط = 3 + 3i + 4i + 4i² = 3 + 7i − 4 = −1 + 7i → الكسر = {−1 + 7i|2}.","نضرب في 2: −1 + 7i."],"res":"الإجابة B — −1 + 7i.","n":26},{"topic":"Complex Numbers","skill":"Application","src":"Mar 2026 Q44","q":"Given i = √−1, (2i + 5)(i − 1) =","opts":["−7 + 3i","−7 − 3i","−3 + 3i","3 + 3i"],"ans":"A","steps":["2i × i = 2i² = −2، و 2i × (−1) = −2i.","5 × i = 5i، و 5 × (−1) = −5.","نجمع: (−2 − 5) + (−2i + 5i) = −7 + 3i."],"res":"الإجابة A — −7 + 3i.","n":27},{"topic":"Complex Numbers","skill":"Reasoning","src":"May 2026 Q20","q":"If i = √−1, which of the following is/are equivalent to A = 2i(i − 3)(3i − 1)?\nI. A = 2i(−10i)\nII. A = 2i(−6 − 10i)\nIII. A = 20","opts":["I only","I and II","I and III","None of the statements is equivalent to A."],"ans":"C","steps":["(i − 3)(3i − 1) = 3i² − i − 9i + 3 = −3 − 10i + 3 = −10i → العبارة I صح، و II غلط.","A = 2i(−10i) = −20i² = 20 → العبارة III صح.","يبقى I و III بس."],"res":"الإجابة C — I and III.","n":28},{"topic":"Domain & Range","skill":"Application","src":"May 2026 Q21","q":"Which of the following is not correct regarding the graph of f with equation f(x) = √(3x − 9)?","opts":["It has a vertical asymptote at x = 3.","It passes through (3, 0).","Its domain is all real numbers greater than or equal to 3.","Its range is [0, +∞)."],"ans":"A","steps":["الشرط: 3x − 9 ≥ 0 → x ≥ 3 → الـ domain = [3, ∞).","f(3) = 0 → الرسمة بتبدأ عند (3, 0) → مفيش vertical asymptote، دي بداية الرسمة مش خط تقاربي.","الـ √ دايم ≥ 0 → الـ range = [0, ∞)."],"res":"الإجابة A — الجملة الغلط هي الـ vertical asymptote.","n":29},{"topic":"Domain & Range","skill":"Knowledge","src":"May 2026 Q22","q":"What is the local minimum of the graph of g(x) = 2|2x − 1|?","opts":["(1, 0)","(0.5, 0)","(0, 0)","(−0.5, 0)"],"ans":"B","steps":["أصغر قيمة للـ |  | هي 0، ودي بتحصل لما 2x − 1 = 0.","2x = 1 → x = 0.5، وعندها g = 0.","الـ local minimum = (0.5, 0)."],"res":"الإجابة B — (0.5, 0).","n":30},{"topic":"Domain & Range","skill":"Reasoning","src":"May 2026 Q50","q":"Which of the following statements is true about A(x) = {2x|(3x − 1)²}?","opts":["It is always negative for all real numbers x.","It is always positive for all real numbers x.","It is equal to zero when x = 0 or x = {1|3}","It is negative for all values of x < 0."],"ans":"D","steps":["المقام مربع → دايم موجب (ما عدا عند x = {1|3} الدالة مش موجودة).","يبقى إشارة A هي إشارة البسط 2x.","2x سالب لما x < 0 → A سالبة لكل x < 0."],"res":"الإجابة D — سالبة لكل x < 0.","n":31},{"topic":"Domain & Range","skill":"Knowledge","src":"New","q":"What is the domain of f(x) = {1|√(x − 4)}?","opts":["x ≥ 4","x > 4","x ≤ 4","All real numbers except 4"],"ans":"B","steps":["اللي تحت الـ √ لازم يكون ≥ 0، وبما إنه في المقام مينفعش يساوي 0.","x − 4 > 0 → x > 4."],"res":"الإجابة B — x > 4.","n":32},{"topic":"Exponential & Half-life","skill":"Application","src":"Mar 2026 Q38","q":"If 25^{3x − 1} = 125^{x}, then x =","opts":["−{1|3}","0","{2|3}","1"],"ans":"C","steps":["نوحّد الأساس: 25 = 5² و 125 = 5³.","5^{2(3x − 1)} = 5^{3x} → 6x − 2 = 3x.","3x = 2 → x = {2|3}."],"res":"الإجابة C — x = {2|3}.","n":33},{"topic":"Lines & Angles","skill":"Application","src":"May 2026 Q27","q":"The sum of two adjacent angles is 66°. If one angle measures (x + 3)° and the other is twice the first, what is the value of x?","opts":["6","9","14","19"],"ans":"D","steps":["التانية ضعف الأولى → (x + 3) + 2(x + 3) = 66.","3(x + 3) = 66 → x + 3 = 22.","x = 19."],"res":"الإجابة D — x = 19.","n":34},{"topic":"Lines & Angles","skill":"Knowledge","src":"New","q":"Two parallel lines are cut by a transversal. One of the two interior angles on the same side of the transversal measures 72°. What is the measure of the other one?","opts":["18°","72°","108°","144°"],"ans":"C","steps":["الزاويتين الداخليتين على نفس جهة الـ transversal متكاملتين (مجموعهم 180°).","180 − 72 = 108°."],"res":"الإجابة C — 108°.","n":35},{"topic":"Triangles","skill":"Application","src":"Jan 2026 Q44","q":"In a triangle, the angles measure (4x − 20)°, (2x + 15)°, and (x + 45)°. What is the measure of the largest angle?","opts":["65°","60°","55°","20°"],"ans":"A","steps":["مجموع زوايا المثلث 180°: (4x − 20) + (2x + 15) + (x + 45) = 180.","7x + 40 = 180 → 7x = 140 → x = 20.","الزوايا: 60°، 55°، 65° → الأكبر 65°."],"res":"الإجابة A — 65°.","n":36},{"topic":"Triangles","skill":"Reasoning","src":"New","q":"In triangle ABC, angle B = 50° and angle C = 60°. Side AB is extended through B to point D. What is the measure of angle CBD?","opts":["70°","110°","120°","130°"],"ans":"D","steps":["الزاوية A = 180 − 50 − 60 = 70°.","الـ exterior angle عند B = مجموع الزاويتين الداخليتين البعيدتين = A + C = 70 + 60 = 130°.","(أو 180 − 50 = 130° لأنها متكاملة مع الزاوية الداخلية عند B.)"],"res":"الإجابة D — 130°.","n":37},{"topic":"Trig Ratios","skill":"Application","src":"Jan 2026 Q47","q":"A ball is launched with an initial velocity of 30 m/s at an angle of 60°. Using h = {v² sin²(θ)|2g} with g ≈ 9.8 m/s², what is the maximum height the ball reaches?","opts":["28.5 m","34.4 m","39.7 m","45.2 m"],"ans":"B","steps":["sin 60° = 0.866 → sin²60° = 0.75، و v² = 900.","البسط = 900 × 0.75 = 675، والمقام = 2 × 9.8 = 19.6.","h = {675|19.6} = 34.4 m."],"res":"الإجابة B — 34.4 m.","n":38},{"topic":"Trig Ratios","skill":"Application","src":"New","q":"In right triangle ABC, angle C = 90°, AB = 15, and BC = 9. What is the value of sin A?","opts":["0.6","0.75","0.8","1.25"],"ans":"A","steps":["sin A = {opposite|hypotenuse} = {BC|AB}.","sin A = {9|15} = 0.6."],"res":"الإجابة A — sin A = 0.6.","n":39},{"topic":"Similar & Congruent","skill":"Application","src":"New","q":"Triangle ABC is similar to triangle DEF. In triangle ABC, AB = 6, BC = 8, and AC = 10. In triangle DEF, the longest side is 25. What is the perimeter of triangle DEF?","opts":["48","54","60","62.5"],"ans":"C","steps":["أطول ضلع في ABC هو AC = 10، والمناظر له في DEF = 25 → معامل التشابه = {25|10} = 2.5.","محيط ABC = 6 + 8 + 10 = 24.","محيط DEF = 24 × 2.5 = 60."],"res":"الإجابة C — 60.","n":40},{"topic":"Similar & Congruent","skill":"Knowledge","src":"New","q":"Which of the following is not sufficient to prove that two triangles are congruent?","opts":["SSS","SAS","AAA","ASA"],"ans":"C","steps":["SSS و SAS و ASA كلهم بيضمنوا التطابق.","AAA بيضمن التشابه بس — الأطوال ممكن تكون مختلفة، فمش كفاية للتطابق."],"res":"الإجابة C — AAA.","n":41},{"topic":"Quadrilaterals & Polygons","skill":"Application","src":"May 2026 Q45","q":"x°, (2x + 1)°, (3x − 15)°, and (x + 4)° are the measures of the angles in a quadrilateral. What is the value of x, to the nearest tenth?","opts":["51.5","52.3","52.9","53.6"],"ans":"C","steps":["مجموع زوايا الـ quadrilateral = 360°: x + (2x + 1) + (3x − 15) + (x + 4) = 360.","7x − 10 = 360 → 7x = 370.","x = {370|7} = 52.857 ≈ 52.9."],"res":"الإجابة C — x ≈ 52.9.","n":42},{"topic":"Quadrilaterals & Polygons","skill":"Knowledge","src":"New","q":"The sum of the interior angles of a regular polygon is 1,440°. How many sides does the polygon have?","opts":["8","9","10","12"],"ans":"C","steps":["مجموع الزوايا الداخلية = (n − 2) × 180.","(n − 2) × 180 = 1,440 → n − 2 = 8.","n = 10 أضلاع."],"res":"الإجابة C — 10 sides.","n":43},{"topic":"Solids & Volume","skill":"Knowledge","src":"Mar 2026 Q28","q":"The volume of a sphere of radius 12 cm is kπ cm³. The value of k is:","opts":["192","576","2,304","6,912"],"ans":"C","steps":["V = {4|3} π r³ = {4|3} π (12)³.","(12)³ = 1,728 → V = {4 × 1,728|3} π = 2,304π.","k = 2,304."],"res":"الإجابة C — k = 2,304.","n":44},{"topic":"Solids & Volume","skill":"Knowledge","src":"New","q":"A cone has a radius of 6 cm and a height of 10 cm. What is its volume, in terms of π?","opts":["60π cm^{3}","120π cm^{3}","360π cm^{3}","720π cm^{3}"],"ans":"B","steps":["V = {1|3} π r² h.","r² = 36 → V = {1|3} π (36)(10) = 120π."],"res":"الإجابة B — 120π cm³.","n":45},{"topic":"Circle Theorems","skill":"Knowledge","src":"New","q":"In a circle, a central angle measures 84°. What is the measure of the inscribed angle that subtends the same arc?","opts":["21°","42°","84°","168°"],"ans":"B","steps":["الـ inscribed angle = نص الـ central angle اللي على نفس الـ arc.","{84|2} = 42°."],"res":"الإجابة B — 42°.","n":46},{"topic":"Tangent & Secant","skill":"Application","src":"New","q":"From an external point P, a tangent segment PT = 8 cm is drawn to a circle, and a secant through P cuts the circle at A and B, with PA = 4 cm. What is the length of PB?","opts":["8 cm","12 cm","16 cm","20 cm"],"ans":"C","steps":["قاعدة الـ tangent-secant: (PT)² = PA × PB.","64 = 4 × PB.","PB = 16 cm."],"res":"الإجابة C — 16 cm.","n":47},{"topic":"Sectors & Arcs","skill":"Reasoning","src":"May 2026 Q30","q":"A circle C has a radius of 4 cm. Arc MN has a length of 2π cm. What is the area of the sector of this arc?","opts":["{π|2} cm^{2}","π cm^{2}","3π cm^{2}","4π cm^{2}"],"ans":"D","steps":["مساحة الـ sector = {1|2} × r × L (نص × نصف القطر × طول الـ arc).","= {1|2} × 4 × 2π.","= 4π cm²."],"res":"الإجابة D — 4π cm².","n":48},{"topic":"Sectors & Arcs","skill":"Application","src":"New","q":"A circle has a radius of 9 cm. An arc subtends a central angle of 80°. What is the length of the arc, in terms of π?","opts":["2π cm","4π cm","8π cm","18π cm"],"ans":"B","steps":["طول الـ arc = {θ|360} × 2πr.","= {80|360} × 2π(9) = {2|9} × 18π.","= 4π cm."],"res":"الإجابة B — 4π cm.","n":49},{"topic":"Equation of the Circle","skill":"Application","src":"New","q":"A circle has center (−2, 3) and passes through the point (4, 3). Which equation represents this circle?","opts":["(x − 2)^{2} + (y + 3)^{2} = 36","(x + 2)^{2} + (y − 3)^{2} = 36","(x + 2)^{2} + (y − 3)^{2} = 6","(x − 2)^{2} + (y + 3)^{2} = 6"],"ans":"B","steps":["الـ radius = المسافة بين (−2, 3) و (4, 3) = 4 − (−2) = 6.","معادلة الدائرة: (x − h)² + (y − k)² = r²، و h = −2، k = 3، r² = 36.","(x + 2)² + (y − 3)² = 36."],"res":"الإجابة B — (x + 2)² + (y − 3)² = 36.","n":50}];
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbzxCv8TH1QaYBv2abG-soUzkHpi0vwVpivH-ftfxt19uN815L-vwe8pAuW1hOlhM0XB/exec";
+var L = ['A','B','C','D'];
+var TARGET = 90;                                  // seconds per question (same pace as the full exam)
+var EXAM = 'EST Full Exam - Part 1 (Q21-50)';     // name shown in Mrs Nesma's timing report
+
+var answers = {}, shown = {}, answered = {}, expired = {};
+var idx = 0, t0 = null, ticker = null, startedAt = null, submitted = false;
+
+function r1(n){ return Math.round(n*10)/10; }
+function nowSec(){ return (Date.now() - t0)/1000; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function fmtMath(s){
+  s = esc(s);
+  s = s.replace(/\{([^{}]*?)\|([^{}]*?)\}/g, function(m,a,b){ return '<span class="fr"><i>'+a+'</i><i>'+b+'</i></span>'; });
+  s = s.replace(/\^\{([^{}]*?)\}/g, function(m,a){ return '<sup>'+a+'</sup>'; });
+  return s;
+}
+function fmt(s){ s = Math.max(0, Math.ceil(s)); return Math.floor(s/60)+':'+(s%60<10?'0':'')+(s%60); }
+
+document.getElementById('go').onclick = function(){
+  var nm = document.getElementById('nm').value.trim();
+  if(nm.length < 3){ alert('Please write your name first.'); return; }
+  startedAt = new Date();
+  t0 = Date.now();
+  document.getElementById('start').classList.add('hide');
+  document.getElementById('exam').classList.remove('hide');
+  idx = 0;
+  render();
+  window.scrollTo(0,0);
+};
+
+function render(){
+  var q = QS[idx];
+  shown[idx] = r1(nowSec());
+  var h = '<div class="q" data-q="'+idx+'">';
+  h += '<div class="top"><span>Question '+(idx+1)+' of '+QS.length+'</span><span class="tgt">'+esc(q.topic)+'</span></div>';
+  if(q.intro) h += '<div class="qintro">'+fmtMath(q.intro)+'</div>';
+  if(q.table){
+    h += '<div class="tw"><table class="tt"><tr>'+q.table.header.map(function(c){return '<th>'+fmtMath(c)+'</th>';}).join('')+'</tr>'
+      + q.table.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+fmtMath(c)+'</td>';}).join('')+'</tr>';}).join('')+'</table></div>';
+  }
+  if(q.svg) h += '<div class="fig">'+q.svg+'</div>';
+  h += '<div class="stem">'+fmtMath(q.q)+'</div>';
+  q.opts.forEach(function(o,k){
+    var sel = (answers[idx] === L[k]) ? ' sel' : '';
+    h += '<div class="opt'+sel+'" id="o'+idx+'_'+k+'" onclick="pick('+k+')"><b class="l">'+L[k]+'.</b><span class="tx">'+fmtMath(o)+'</span></div>';
+  });
+  h += '</div>';
+  document.getElementById('qhost').innerHTML = h;
+  document.getElementById('prog').textContent = 'Question '+(idx+1)+' of '+QS.length;
+  document.getElementById('pfill').style.width = Math.round(100*idx/QS.length)+'%';
+  document.getElementById('flash').classList.remove('on');
+  updateBtn();
+  startTick();
+}
+
+function pick(k){
+  if(answered[idx] != null) return;
+  answers[idx] = L[k];
+  for(var j=0;j<4;j++){
+    var el = document.getElementById('o'+idx+'_'+j);
+    if(el) el.className = 'opt' + (j===k ? ' sel' : '');
+  }
+  updateBtn();
+}
+
+function updateBtn(){
+  var b = document.getElementById('next');
+  var has = (answers[idx] != null);
+  if(idx === QS.length-1) b.textContent = has ? 'Submit my answers' : 'Submit (this one is blank)';
+  else b.textContent = has ? 'Next question \u2192' : 'Skip this question \u2192';
+}
+
+function startTick(){
+  stopTick();
+  paintClock();
+  ticker = setInterval(function(){
+    var left = TARGET - (nowSec() - shown[idx]);
+    paintClock(left);
+    if(left <= 0){ expire(); }
+  }, 200);
+}
+function stopTick(){ if(ticker){ clearInterval(ticker); ticker = null; } }
+function paintClock(left){
+  if(left === undefined) left = TARGET - (nowSec() - shown[idx]);
+  left = Math.max(0, left);
+  var el = document.getElementById('clock');
+  el.textContent = fmt(left) + ' left';
+  if(left <= 15) el.classList.add('warn'); else el.classList.remove('warn');
+}
+
+// the question is closed: time ran out, or she pressed next
+function closeQuestion(){
+  if(answered[idx] == null) answered[idx] = r1(nowSec());
+  stopTick();
+}
+
+function expire(){
+  if(answered[idx] != null) return;
+  closeQuestion();
+  expired[idx] = true;
+  document.getElementById('flash').classList.add('on');
+  advance();
+}
+
+function advance(){
+  closeQuestion();
+  if(idx < QS.length-1){
+    idx++;
+    render();
+    window.scrollTo(0,0);
+  } else {
+    finish();
+  }
+}
+
+document.getElementById('next').onclick = function(){ if(!submitted) advance(); };
+
+function timings(){
+  return QS.map(function(q,i){
+    var s = (shown[i] == null) ? null : r1(shown[i]);
+    var a = (answered[i] == null) ? null : r1(answered[i]);
+    return {
+      i: i+1,
+      topic: q.topic || '',
+      skill: q.skill || '',
+      ans: answers[i] || '-',
+      key: q.ans || '',
+      correct: (answers[i] === q.ans),
+      seen: s,
+      answered: a,
+      seconds: (s == null || a == null) ? null : r1(a - s),
+      target: TARGET
+    };
+  });
+}
+
+function finish(){
+  if(submitted) return;
+  submitted = true;
+  stopTick();
+  closeQuestion();
+
+  var per = {}, score = 0, rows = '';
+  var topics = [];
+  QS.forEach(function(q){ if(topics.indexOf(q.topic)<0) topics.push(q.topic); });
+  topics.forEach(function(t){ per[t] = {c:0, n:0}; });
+  QS.forEach(function(q,i){
+    var a = answers[i] || '-';
+    var ok = (a === q.ans);
+    per[q.topic].n++; if(ok) per[q.topic].c++;
+    if(ok) score++;
+    rows += '<tr><td>'+(i+1)+'</td><td>'+esc(q.topic)+'</td><td class="r">'+a+'</td><td class="r">'+(ok?'<span style="color:#2f9e5f;font-weight:700">&#10003;</span>':'<span style="color:#c0392b">'+q.ans+'</span>')+'</td></tr>';
+  });
+  var weakest = null;
+  topics.forEach(function(t){ var r = per[t].c/per[t].n; if(weakest===null || r < weakest.r) weakest = {t:t, r:r}; });
+
+  var tt = '<tr><th>Topic</th><th class="r">Correct</th><th class="r">Out of</th></tr>';
+  topics.forEach(function(t){ tt += '<tr><td>'+esc(t)+'</td><td class="r">'+per[t].c+'</td><td class="r">'+per[t].n+'</td></tr>'; });
+  document.getElementById('tt').innerHTML = tt;
+  document.getElementById('sn').textContent = score + ' / ' + QS.length;
+  var pct = Math.round(100*score/QS.length);
+  document.getElementById('sd').textContent = pct + '%  -  ' + (pct>=80?'Excellent':pct>=60?'Good, keep going':'Needs another pass');
+  document.getElementById('rv').innerHTML = '<tr><th>#</th><th>Topic</th><th class="r">Yours</th><th class="r">Key</th></tr>' + rows;
+  var wt = weakest.t + ' (' + per[weakest.t].c + ' / ' + per[weakest.t].n + ')';
+  document.getElementById('weakbox').innerHTML = '<h2 style="margin:0 0 8px;font-size:16px;color:#5b2a86">Start here next</h2><p style="margin:0">Your weakest topic is <span class="weak">'+esc(wt)+'</span>. Read that lesson in the booklet, then redo its questions.</p><p style="margin:8px 0 0;font-size:13px;color:#6b5b7b">Your answers and the time you spent on each question have been sent to Mrs Nesma.</p>';
+
+  document.getElementById('exam').classList.add('hide');
+  document.getElementById('done').style.display = 'block';
+  window.scrollTo(0,0);
+
+  var payload = {
+    name: document.getElementById('nm').value.trim(),
+    score: score, total: QS.length,
+    duration: Math.round((Date.now() - startedAt.getTime())/1000),
+    perTopic: per,
+    answers: QS.map(function(q,i){ return answers[i] || '-'; }).join(','),
+    weakest: weakest.t,
+    exam: EXAM,
+    target: TARGET,
+    timings: timings()
+  };
+  try{
+    var sink = document.getElementById('sink');
+    if(!sink){ sink = document.createElement('iframe'); sink.name='sink'; sink.id='sink'; sink.style.display='none'; document.body.appendChild(sink); }
+    var f = document.createElement('form');
+    f.method = 'POST'; f.action = ENDPOINT; f.target = 'sink'; f.style.display='none';
+    var inp = document.createElement('input');
+    inp.type = 'hidden'; inp.name = 'payload'; inp.value = JSON.stringify(payload);
+    f.appendChild(inp); document.body.appendChild(f); f.submit();
+  }catch(e){}
+}
+</script>
+</body>
+</html>
