@@ -214,8 +214,12 @@ function expire(){
   if(answered[idx] != null) return;
   closeQuestion();
   expired[idx] = true;
-  document.getElementById('flash').classList.add('on');
   advance();
+  if(!submitted){
+    var f = document.getElementById('flash');
+    f.classList.add('on');
+    setTimeout(function(){ f.classList.remove('on'); }, 2600);
+  }
 }
 
 function advance(){
