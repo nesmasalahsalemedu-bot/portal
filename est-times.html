@@ -175,17 +175,29 @@ function show(id){
   if(!rows.length) return;
   var answered = rows.filter(function(r){ return r.secs != null; });
   var target = (rows[0] && rows[0].target) || 90;
-  var total = answered.reduce(function(s,r){ return s + r.secs; }, 0);
+
+  // الوقت الفعلي لكل سؤال: من لحظة ما يبدأ (مش قبل آخر إجابة) لحد ما يتجاوب.
+  // كده الأسئلة اللي بتبقى ظاهرة في نفس الوقت ما تتحسبش مرتين، والمجموع
+  // يساوي زمن الامتحان الحقيقي.
+  var seq = answered.slice().sort(function(a,b){ return a.answered - b.answered; });
+  var prev = 0;
+  seq.forEach(function(r){
+    var start = Math.max(r.seen == null ? 0 : r.seen, prev);
+    r.spent = Math.max(0, r.answered - start);
+    prev = r.answered;
+  });
+
+  var total = answered.reduce(function(s,r){ return s + r.spent; }, 0);
   var avg = answered.length ? total/answered.length : null;
-  var over = answered.filter(function(r){ return r.secs > target; });
-  var way = answered.filter(function(r){ return r.secs > 2*target; });
-  var slowest = answered.slice().sort(function(a,b){ return b.secs - a.secs; })[0];
+  var over = answered.filter(function(r){ return r.spent > target; });
+  var way = answered.filter(function(r){ return r.spent > 2*target; });
+  var slowest = answered.slice().sort(function(a,b){ return b.spent - a.spent; })[0];
 
   document.getElementById('meta').textContent = rows.length + ' سؤال · الهدف ' + target + ' ثانية للسؤال · ' + rows[0].name + ' · ' + rows[0].when;
-  document.getElementById('tnote').textContent = 'المتوسط محسوب على الأسئلة اللي اتجاوبت. «فوق الهدف» = السؤال خد أكتر من ' + target + ' ثانية.';
+  document.getElementById('tnote').textContent = 'الوقت محسوب لكل سؤال من لحظة ما تبدأ فيه لحد ما تجاوبه (من غير تداخل). «فوق الهدف» = السؤال خد أكتر من ' + target + ' ثانية. أي وقفة أثناء الامتحان بتتحسب على السؤال اللي كانت واقفة عنده.';
 
   document.getElementById('stats').innerHTML =
-    '<div class="stat"><b>' + mmss(total) + '</b><span>الوقت الكلي للأسئلة</span></div>' +
+    '<div class="stat"><b>' + mmss(total) + '</b><span>الوقت على الأسئلة اللي اتحلت</span></div>' +
     '<div class="stat"><b>' + (avg == null ? '—' : Math.round(avg) + ' ث') + '</b><span>متوسط السؤال</span></div>' +
     '<div class="stat"><b>' + over.length + ' / ' + answered.length + '</b><span>أسئلة فوق الهدف</span></div>' +
     '<div class="stat"><b>' + way.length + '</b><span>أسئلة خدت ضعف الهدف</span></div>';
@@ -197,10 +209,10 @@ function show(id){
     if(!byTopic[t]) byTopic[t] = { secs: [], over: 0, all: 0, slow: null, skill: {} };
     byTopic[t].all++;
     if(r.skill) byTopic[t].skill[r.skill] = (byTopic[t].skill[r.skill]||0)+1;
-    if(r.secs != null){
-      byTopic[t].secs.push(r.secs);
-      if(r.secs > target) byTopic[t].over++;
-      if(!byTopic[t].slow || r.secs > byTopic[t].slow.secs) byTopic[t].slow = r;
+    if(r.spent != null){
+      byTopic[t].secs.push(r.spent);
+      if(r.spent > target) byTopic[t].over++;
+      if(!byTopic[t].slow || r.spent > byTopic[t].slow.spent) byTopic[t].slow = r;
     }
   });
   var topics = Object.keys(byTopic).map(function(t){
@@ -230,12 +242,12 @@ function show(id){
   var qh = '<tr><th class="n">#</th><th>الدرس</th><th class="n">الوقت</th><th class="n">الهدف</th><th class="n">الفرق</th><th class="n">الإجابة</th></tr>';
   rows.forEach(function(r){
     var cls = '';
-    if(r.secs != null && r.secs > 2*target) cls = ' class="way"';
-    else if(r.secs != null && r.secs > target) cls = ' class="over"';
-    var diff = (r.secs == null) ? '—' : (r.secs - target >= 0 ? '+' : '−') + Math.abs(Math.round(r.secs - target)) + ' ث';
+    if(r.spent != null && r.spent > 2*target) cls = ' class="way"';
+    else if(r.spent != null && r.spent > target) cls = ' class="over"';
+    var diff = (r.spent == null) ? '—' : (r.spent - target >= 0 ? '+' : '−') + Math.abs(Math.round(r.spent - target)) + ' ث';
     var ans = (r.ans && r.ans !== '-') ? (r.correct ? '<span class="pill ok">صح ' + esc(r.ans) + '</span>' : '<span class="pill hot">' + esc(r.ans) + ' / ' + esc(r.key) + '</span>') : '<span class="pill">فاضي</span>';
     qh += '<tr' + cls + '><td class="n">' + r.q + '</td><td>' + esc(r.topic) + '</td><td class="n">' +
-      (r.secs == null ? '—' : mmss(r.secs)) + '</td><td class="n">' + mmss(target) + '</td><td class="n">' + diff + '</td><td class="n">' + ans + '</td></tr>';
+      (r.spent == null ? '—' : mmss(r.spent)) + '</td><td class="n">' + mmss(target) + '</td><td class="n">' + diff + '</td><td class="n">' + ans + '</td></tr>';
   });
   document.getElementById('qTbl').innerHTML = qh;
 
@@ -246,7 +258,7 @@ function show(id){
     v += '<p style="margin:0 0 6px">أطول الدروس: ' + top + '.</p>';
   }
   if(slowest){
-    v += '<p style="margin:0 0 6px">أطول سؤال: <b>سؤال ' + slowest.q + '</b> — ' + esc(slowest.topic) + ' — ' + mmss(slowest.secs) + ' (الهدف ' + mmss(target) + ').</p>';
+    v += '<p style="margin:0 0 6px">أطول سؤال: <b>سؤال ' + slowest.q + '</b> — ' + esc(slowest.topic) + ' — ' + mmss(slowest.spent) + ' (الهدف ' + mmss(target) + ').</p>';
   }
   if(avg != null && avg > target){
     v += '<div class="warnbox">متوسط السؤال أعلى من الهدف بـ ' + Math.round(avg - target) + ' ثانية. ده اللي بيخلّي الوقت يخلص — نشتغل على النوع اللي فوق.</div>';
