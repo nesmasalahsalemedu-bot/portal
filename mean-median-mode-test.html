@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mean / Median / Mode - Practice Sheet 3 - Mrs Nesma</title>
+<style>
+:root{--p:#5b2a86;--p2:#7b3fa8;--p3:#9b5cc4;--bg:#faf7fd;--line:#e6dcf2;--ok:#2f9e5f;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#241b2e;font-size:16px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.hero{background:linear-gradient(150deg,#5b2a86 0%,#7b3fa8 60%,#9b5cc4 100%);color:#fff;border-radius:16px;padding:22px 20px;margin-bottom:16px}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.hero h1{margin:8px 0 6px;font-size:24px;line-height:1.25}
+.hero p{margin:0;font-size:14px;opacity:.95}
+.hero .meta{margin-top:10px;font-size:12px;opacity:.85}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px;margin-bottom:12px}
+.intro{background:#f4ecfc;border:1px solid var(--line)}
+.intro h2{margin:0 0 8px;font-size:16px;color:var(--p)}
+.intro ul{margin:0;padding-left:20px;font-size:14px}
+.intro li{margin-bottom:4px}
+.bar{position:sticky;top:0;z-index:9;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;box-shadow:0 2px 8px rgba(91,42,134,.06)}
+.bar .t{color:var(--p)}
+.bar .warn{color:var(--bad)}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.q .top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--p3);font-weight:700;margin-bottom:8px}
+.q .stem{font-size:16px;font-weight:600;margin-bottom:12px;white-space:pre-wrap}
+.q .data{background:#f4ecfc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px;font-weight:700;letter-spacing:.06em;margin-bottom:10px;text-align:center;color:var(--p)}
+.q .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:12px}
+.q table.tt{width:100%;border-collapse:collapse;font-size:13.5px;min-width:280px}
+.q table.tt th,.q table.tt td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.q table.tt th{background:#f4ecfc;color:var(--p);font-weight:700}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-size:15px}
+.opt:hover{background:#faf5ff}
+.opt input{margin-top:3px;accent-color:var(--p);width:18px;height:18px}
+.opt.sel{border-color:var(--p2);background:#f6eefc}
+.opt .l{font-weight:700;color:var(--p)}
+button.main{width:100%;background:var(--p);color:#fff;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:700;margin-top:6px}
+button.main:disabled{opacity:.5}
+.res{display:none}
+.done{text-align:center;background:linear-gradient(150deg,#5b2a86,#9b5cc4);color:#fff;border-radius:16px;padding:26px 18px;margin-bottom:14px}
+.done .big{font-size:22px;font-weight:800;line-height:1.3}
+.done .d{font-size:14px;opacity:.92;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--p);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.foot{text-align:center;font-size:12px;color:#8a7a99;margin-top:24px}
+.namebox{display:flex;gap:8px;margin-bottom:10px}
+.namebox input{flex:1;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px}
+.hide{display:none!important}
+.ar{direction:rtl;text-align:right}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="kick">EST Math &middot; High School &middot; Practice Sheet 3</div>
+    <h1>Mean / Median / Mode</h1>
+    <p>15 questions &middot; 20 minutes &middot; 80 seconds a question</p>
+    <div class="meta">Mrs Nesma &middot; 01001373799</div>
+  </div>
+
+  <div id="start">
+    <div class="card intro">
+      <h2>Before you start</h2>
+      <ul>
+        <li>Write your name exactly as Mrs Nesma knows it.</li>
+        <li>One answer per question. You can change an answer before you submit.</li>
+        <li>You have 20 minutes. The timer starts when you press Start, and the sheet closes itself when the time is up.</li>
+        <li>A calculator is allowed.</li>
+        <li>If a question passes 90 seconds and there is no clear way in, take your best guess and keep going.</li>
+      </ul>
+      <p class="ar" style="margin:10px 0 0;font-size:14px">الآلة الحاسبة مسموحة. لو سؤال عّدى 90 ثانية ومفيش طريق واضح: خدي أحسن تخمين وكمّلي.</p>
+    </div>
+    <div class="card">
+      <div class="namebox"><input id="nm" placeholder="Your name" autocomplete="off"></div>
+      <button class="main" id="go">Start the sheet</button>
+    </div>
+  </div>
+
+  <div id="exam" class="hide">
+    <div class="bar"><span class="t" id="clock">20:00 left</span><span id="prog">0 / 15 answered</span></div>
+    <div id="qs"></div>
+    <button class="main" id="sub">Submit my answers</button>
+    <div class="foot">Nesma's Math Corner &mdash; Math made simple, step by step</div>
+  </div>
+
+  <div id="done" class="res">
+    <div class="done">
+      <div class="big">تم تسليم إجاباتك</div>
+      <div class="d">Your answers have been sent to Mrs Nesma. The mark stays with her.</div>
+      <div class="d" id="tm"></div>
+    </div>
+    <div class="card" id="slowbox"></div>
+    <div class="card">
+      <h2 style="margin:0 0 10px;font-size:16px;color:#5b2a86">What next</h2>
+      <p style="margin:0;font-size:14px">Any question that took you more than 90 seconds is the one we work on in the next lesson. Write down how you solved it before we meet.</p>
+    </div>
+    <div class="foot">Nesma's Math Corner &mdash; Math made simple, step by step &middot; Mrs Nesma &middot; 01001373799</div>
+  </div>
+</div>
+
+<script src="exam-timing.js"></script>
+<script>
+var SHEET_TAB = 'MMM Responses';
+var EXAM_NAME = 'Mean / Median / Mode';
+var TARGET = 80;
+var MINUTES = 20;
+
+var QS = [{"topic": "Median", "skill": "Knowledge", "data": "4, 9, 2, 11, 7, 5, 8", "table": null, "q": "What is the median of the set of data above?", "opts": ["7", "9", "8", "5"], "ans": "A"}, {"topic": "Median", "skill": "Knowledge", "data": "12, 7, 9, 14, 9, 11, 15, 8", "table": null, "q": "What is the median of the set of data above?", "opts": ["9", "11", "9.5", "10"], "ans": "D"}, {"topic": "Median", "skill": "Knowledge", "data": "3, 3, 4, 4, 4, 5, 6, 6, 7, 9", "table": null, "q": "What is the median of the set of data above?", "opts": ["4.75", "4", "5", "4.5"], "ans": "D"}, {"topic": "Mean", "skill": "Knowledge", "data": "8, 11, 14, 9, 12, 6", "table": null, "q": "What is the mean of the set of data above?", "opts": ["10.5", "9.5", "9", "10"], "ans": "D"}, {"topic": "Mean", "skill": "Application", "data": "", "table": null, "q": "The mean of 7 numbers is 15. One of the numbers, 21, is removed. What is the mean of the remaining 6 numbers?", "opts": ["14", "12", "15", "13"], "ans": "A"}, {"topic": "Mean vs Median", "skill": "Reasoning", "data": "5, 6, 6, 7, 46", "table": null, "q": "What is the median of the set of data above?", "opts": ["14", "6", "7", "46"], "ans": "B"}, {"topic": "Mode", "skill": "Knowledge", "data": "2, 5, 5, 7, 7, 7, 9, 9", "table": null, "q": "What is the mode of the set of data above?", "opts": ["7", "5", "6", "6.5"], "ans": "A"}, {"topic": "Mode", "skill": "Knowledge", "data": "4, 6, 6, 8, 8, 9", "table": null, "q": "What is the mode of the set of data above?", "opts": ["There is no mode", "6 and 8", "8", "6"], "ans": "B"}, {"topic": "Frequency tables", "skill": "Knowledge", "data": "", "table": {"header": ["Value", "1", "2", "3", "4"], "rows": [["Frequency", "8", "12", "9", "5"]]}, "q": "What is the mode?", "opts": ["3", "4", "2", "1"], "ans": "C"}, {"topic": "Frequency tables", "skill": "Application", "data": "", "table": {"header": ["Value", "1", "2", "3", "4"], "rows": [["Frequency", "8", "12", "9", "5"]]}, "q": "What is the mean, rounded to the nearest hundredth?", "opts": ["2.25", "2.50", "2.32", "2.00"], "ans": "C"}, {"topic": "Frequency tables", "skill": "Application", "data": "", "table": {"header": ["Value", "1", "2", "3", "4"], "rows": [["Frequency", "8", "12", "9", "5"]]}, "q": "What is the median?", "opts": ["1.5", "2", "3", "1"], "ans": "B"}, {"topic": "Mean", "skill": "Application", "data": "", "table": null, "q": "Rana took 4 tests and her average score was 78. She will take one more test. If all tests carry equal weight, what is the minimum score she must get so that her overall average is at least 82?", "opts": ["98", "99", "100", "96"], "ans": "A"}, {"topic": "Mean", "skill": "Application", "data": "", "table": null, "q": "Six numbers have a mean of 20. One more number is added so that the mean of the seven numbers becomes 21. What is the number added?", "opts": ["25", "21", "27", "33"], "ans": "C"}, {"topic": "Mean vs Median", "skill": "Reasoning", "data": "", "table": null, "q": "A data set of 10 values has one more value added that is much larger than all the others. Which measure changes the most?", "opts": ["the median", "none of them", "the mean", "the mode"], "ans": "C"}, {"topic": "Median", "skill": "Knowledge", "data": "1, 2, 2, 3, 4, 4, 5, 6, 7, 7, 8, 9", "table": null, "q": "What is the median of the set of data above?", "opts": ["4", "4.5", "5", "4.25"], "ans": "B"}];
+
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbzxCv8TH1QaYBv2abG-soUzkHpi0vwVpivH-ftfxt19uN815L-vwe8pAuW1hOlhM0XB/exec";
+var L = ['A','B','C','D'];
+var topics = [];
+QS.forEach(function(q){ if(topics.indexOf(q.topic)<0) topics.push(q.topic); });
+var answers = {}, startedAt = null, timer = null, left = MINUTES*60;
+
+function fmt(s){ var m=Math.floor(s/60), x=s%60; return m+":"+(x<10?"0":"")+x; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+document.getElementById('go').onclick = function(){
+  var nm = document.getElementById('nm').value.trim();
+  if(nm.length < 3){ alert('Please write your name first.'); return; }
+  startedAt = new Date();
+  document.getElementById('start').classList.add('hide');
+  document.getElementById('exam').classList.remove('hide');
+  build();
+  if (window.ExamTiming) window.ExamTiming.start({ target: TARGET, exam: EXAM_NAME });
+  timer = setInterval(function(){
+    left--;
+    var c = document.getElementById('clock');
+    c.textContent = fmt(Math.max(left,0)) + ' left';
+    if(left <= 180) c.classList.add('warn');
+    if(left <= 0){ clearInterval(timer); submit(); }
+  }, 1000);
+  window.scrollTo(0,0);
+};
+
+function build(){
+  var h = '';
+  QS.forEach(function(q,i){
+    h += '<div class="q" id="q'+i+'" data-q="'+i+'"><div class="top"><span>Question '+(i+1)+' of '+QS.length+'</span><span>'+esc(q.topic)+'</span></div>';
+    if(q.data) h += '<div class="data">'+esc(q.data)+'</div>';
+    if(q.table) h += '<div class="tw"><table class="tt"><tr>'+q.table.header.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr>'
+      + q.table.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</table></div>';
+    h += '<div class="stem">'+esc(q.q)+'</div>';
+    q.opts.forEach(function(o,k){
+      h += '<label class="opt" id="o'+i+'_'+k+'" onclick="pick('+i+','+k+')"><input type="radio" name="q'+i+'" value="'+L[k]+'"><span><b class="l">'+L[k]+'.</b> '+esc(o)+'</span></label>';
+    });
+    h += '</div>';
+  });
+  document.getElementById('qs').innerHTML = h;
+}
+
+function pick(i,k){
+  answers[i] = L[k];
+  if (window.ExamTiming) window.ExamTiming.answer(i);
+  for(var j=0;j<4;j++){ var el=document.getElementById('o'+i+'_'+j); if(el) el.classList.toggle('sel', j===k); }
+  document.getElementById('prog').textContent = Object.keys(answers).length + ' / ' + QS.length + ' answered';
+}
+
+document.getElementById('sub').onclick = function(){
+  var n = Object.keys(answers).length;
+  if(n < QS.length && !confirm('You answered ' + n + ' of ' + QS.length + '. Submit anyway?')) return;
+  submit();
+};
+
+function submit(){
+  if(timer) clearInterval(timer);
+  document.getElementById('sub').disabled = true;
+
+  var per = {}, score = 0;
+  topics.forEach(function(t){ per[t] = {c:0, n:0}; });
+  QS.forEach(function(q,i){
+    var a = answers[i] || '-';
+    var ok = (a === q.ans);
+    per[q.topic].n++; if(ok) per[q.topic].c++;
+    if(ok) score++;
+  });
+  var weakest = null;
+  topics.forEach(function(t){ var r = per[t].c/per[t].n; if(weakest===null || r < weakest.r) weakest = {t:t, r:r}; });
+
+  var timings = (window.ExamTiming ? window.ExamTiming.collect(QS, answers) : []);
+  var total = Math.round((Date.now() - startedAt.getTime())/1000);
+
+  // the mark stays with Mrs Nesma; the student only sees her time
+  document.getElementById('tm').textContent = 'Your time: ' + fmt(total) + ' of ' + MINUTES + ':00.';
+  var slow = [];
+  timings.forEach(function(t){ if(t.seconds != null && t.seconds > 90) slow.push((t.i) + ' (' + Math.round(t.seconds) + 's)'); });
+  document.getElementById('slowbox').innerHTML = slow.length
+    ? '<h2 style="margin:0 0 8px;font-size:16px;color:#5b2a86">Questions that took more than 90 seconds</h2><p style="margin:0;font-size:14px">Question ' + slow.join(' &middot; question ') + '</p><p style="margin:8px 0 0;font-size:13px;color:#6b5b7b">We will work on these in the next lesson.</p>'
+    : '<h2 style="margin:0 0 8px;font-size:16px;color:#5b2a86">Pace</h2><p style="margin:0;font-size:14px">No question took you more than 90 seconds. That is exam pace.</p>';
+
+  document.getElementById('exam').classList.add('hide');
+  document.getElementById('done').style.display = 'block';
+  window.scrollTo(0,0);
+
+  var payload = {
+    name: document.getElementById('nm').value.trim(),
+    exam: EXAM_NAME,
+    target: TARGET,
+    sheet: SHEET_TAB,
+    score: score, total: QS.length,
+    duration: total,
+    perTopic: per,
+    answers: QS.map(function(q,i){ return answers[i] || '-'; }).join(','),
+    weakest: weakest.t,
+    timings: timings
+  };
+  try{
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run.saveResult(payload);
+      return;
+    }
+  }catch(e){}
+  try{
+    var sink = document.getElementById('sink');
+    if(!sink){ sink = document.createElement('iframe'); sink.name='sink'; sink.id='sink'; sink.style.display='none'; document.body.appendChild(sink); }
+    var f = document.createElement('form');
+    f.method = 'POST'; f.action = ENDPOINT; f.target = 'sink'; f.style.display='none';
+    var inp = document.createElement('input');
+    inp.type = 'hidden'; inp.name = 'payload'; inp.value = JSON.stringify(payload);
+    f.appendChild(inp); document.body.appendChild(f); f.submit();
+  }catch(e){}
+}
+</script>
+</body>
+</html>
