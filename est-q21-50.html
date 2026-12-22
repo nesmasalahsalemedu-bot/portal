@@ -231,6 +231,23 @@ function advance(){
 
 document.getElementById('next').onclick = function(){ if(!submitted) advance(); };
 
+// keyboard: arrows or 1-4 / A-D to answer, Enter / Space to go on (handy on a laptop)
+document.addEventListener('keydown', function(e){
+  if(document.getElementById('exam').classList.contains('hide')) return;
+  var map = {'1':0,'2':1,'3':2,'4':3,'a':0,'b':1,'c':2,'d':3,'A':0,'B':1,'C':2,'D':3};
+  if(map.hasOwnProperty(e.key)){ e.preventDefault(); pick(map[e.key]); return; }
+  if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+    e.preventDefault();
+    if(answered[idx] != null) return;
+    var cur = answers[idx] ? L.indexOf(answers[idx]) : -1;
+    var nxt = (e.key === 'ArrowDown') ? Math.min(cur + 1, 3) : Math.max(cur - 1, 0);
+    if(cur < 0) nxt = (e.key === 'ArrowDown') ? 0 : 3;
+    pick(nxt);
+    return;
+  }
+  if(e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight'){ e.preventDefault(); if(!submitted) advance(); }
+});
+
 function timings(){
   return QS.map(function(q,i){
     var s = (shown[i] == null) ? null : r1(shown[i]);
