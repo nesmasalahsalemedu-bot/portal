@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EST Math - Practice Test - Mrs Nesma</title>
+<style>
+:root{--p:#5b2a86;--p2:#7b3fa8;--p3:#9b5cc4;--bg:#faf7fd;--line:#e6dcf2;--ok:#2f9e5f;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#241b2e;font-size:16px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.hero{background:linear-gradient(150deg,#5b2a86 0%,#7b3fa8 60%,#9b5cc4 100%);color:#fff;border-radius:16px;padding:22px 20px;margin-bottom:16px}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.hero h1{margin:8px 0 6px;font-size:24px;line-height:1.25}
+.hero p{margin:0;font-size:14px;opacity:.95}
+.hero .meta{margin-top:10px;font-size:12px;opacity:.85}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px;margin-bottom:12px}
+.intro{background:#f4ecfc;border:1px solid var(--line)}
+.intro h2{margin:0 0 8px;font-size:16px;color:var(--p)}
+.intro ul{margin:0;padding-left:20px;font-size:14px}
+.intro li{margin-bottom:4px}
+.bar{position:sticky;top:0;z-index:9;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;box-shadow:0 2px 8px rgba(91,42,134,.06)}
+.bar .t{color:var(--p)}
+.bar .warn{color:var(--bad)}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.q .top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--p3);font-weight:700;margin-bottom:8px}
+.q .stem{font-size:16px;font-weight:600;margin-bottom:12px;white-space:pre-wrap}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-size:15px}
+.opt:hover{background:#faf5ff}
+.opt input{margin-top:3px;accent-color:var(--p);width:18px;height:18px}
+.opt.sel{border-color:var(--p2);background:#f6eefc}
+.opt.correct{border-color:var(--ok);background:#eefaf1}
+.opt.wrong{border-color:var(--bad);background:#fdeeee}
+.opt .l{font-weight:700;color:var(--p)}
+button.main{width:100%;background:var(--p);color:#fff;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:700;margin-top:6px}
+button.main:disabled{opacity:.5}
+.res{display:none}
+.score{text-align:center;background:linear-gradient(150deg,#5b2a86,#9b5cc4);color:#fff;border-radius:16px;padding:24px 18px;margin-bottom:14px}
+.score .n{font-size:44px;font-weight:800;line-height:1}
+.score .d{font-size:14px;opacity:.9;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--p);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td.r,th.r{text-align:right}
+.weak{color:var(--bad);font-weight:700}
+.foot{text-align:center;font-size:12px;color:#8a7a99;margin-top:24px}
+.namebox{display:flex;gap:8px;margin-bottom:10px}
+.namebox input{flex:1;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="kick">EST Math &middot; High School &middot; Practice Test</div>
+    <h1>Statistics, Percent &amp; Ratio</h1>
+    <p>25 questions &middot; 40 minutes &middot; 25 marks</p>
+    <div class="meta">Mrs Nesma &middot; 01001373799</div>
+  </div>
+
+  <div id="start">
+    <div class="card intro">
+      <h2>Before you start</h2>
+      <ul>
+        <li>Write your name exactly as Mrs Nesma knows it.</li>
+        <li>One answer per question. You can change an answer before you submit.</li>
+        <li>You have 40 minutes. The timer starts when you press Start.</li>
+        <li>When you submit you will see your score and which topics need work.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="namebox"><input id="nm" placeholder="Your name" autocomplete="off"></div>
+      <button class="main" id="go">Start the test</button>
+    </div>
+  </div>
+
+  <div id="exam" class="hide">
+    <div class="bar"><span class="t" id="clock">40:00 left</span><span id="prog">0 / 25 answered</span></div>
+    <div id="qs"></div>
+    <button class="main" id="sub">Submit my answers</button>
+    <div class="foot">Nesma's Math Corner &mdash; Math made simple, step by step</div>
+  </div>
+
+  <div id="done" class="res">
+    <div class="score"><div class="n" id="sn">0 / 25</div><div class="d" id="sd"></div></div>
+    <div class="card"><h2 style="margin:0 0 10px;font-size:16px;color:#5b2a86">By topic</h2><table id="tt"></table></div>
+    <div class="card" id="weakbox"></div>
+    <div class="card"><h2 style="margin:0 0 10px;font-size:16px;color:#5b2a86">Your answers</h2><table id="rv"></table></div>
+    <div class="foot">Nesma's Math Corner &mdash; Math made simple, step by step &middot; Mrs Nesma &middot; 01001373799</div>
+  </div>
+</div>
+
+<script>
+var QS = [{"topic": "Mean, Median & Mode", "q": "The data set 16, 19, 13, 20, 15, 22, 21, 14, 16, 24 represents the height, in centimeters, of plants. What is the mean height of these plants?", "opts": ["16 cm", "17 cm", "18 cm", "19 cm"], "ans": "C", "src": "Jan 2026 Q12", "skill": "Knowledge"}, {"topic": "Mean, Median & Mode", "q": "Given the data (goals scored): Kevin 3, Toni 4, Harry 4, Cristiano 4, Mohamed 6, Lionel 6, Kylian 8. If Me is the median and Mo is the mode, what is the value of Me − Mo?", "opts": ["0", "1", "2", "3"], "ans": "A", "src": "Jan 2026 Q18", "skill": "Application"}, {"topic": "Mean, Median & Mode", "q": "What is the median of the set of data 6, 7, 7, 6, 1, 5, 9, 9, 7, 10?", "opts": ["5.0", "6.5", "7.0", "7.5"], "ans": "C", "src": "Mar 2026 Q2", "skill": "Knowledge"}, {"topic": "Mean, Median & Mode", "q": "The average of the set of data 2k, k + 10, 3k + 2, 4k − 4 is 5. What is the value of k?", "opts": ["0.6", "0.8", "1.2", "1.4"], "ans": "C", "src": "Mar 2026 Q15", "skill": "Application"}, {"topic": "Mean, Median & Mode", "q": "Ghassan took three Chemistry tests in Term 1 and achieved an average score of 88 out of 100. In Term 2, he took two tests, scoring 90 and 88. In Term 3, he will take one final test. If all tests carry equal weight, what is the minimum score he must obtain so that his overall average is greater than or equal to 90?", "opts": ["95", "96", "98", "99"], "ans": "C", "src": "May 2026 Q2", "skill": "Application"}, {"topic": "Mode, Range & Data Changes", "q": "For the set 3, 5, 5, 7, 11, 13, 19, 19, 19, 20, 22, 25, 30: m is the mean, n is the mode, and a is the range. What is the value of 26mn − 13a?", "opts": ["7,173", "7,524", "7,605", "7,875"], "ans": "A", "src": "May 2026 Q35", "skill": "Application"}, {"topic": "Tables & Graphs", "q": "Scores out of 20, passing score 10: 0 ≤ n < 10 → 7 students\n10 ≤ n < 14 → 13\n14 ≤ n < 17 → 11\n17 ≤ n ≤ 20 → 5. Which statement is true about the data?", "opts": ["The majority scored between 17 and 20.", "The majority passed the literature exam.", "Less than 15% of the students failed the literature exam.", "As the scores are increasing, the number of students is decreasing."], "ans": "B", "src": "May 2026 Q14", "skill": "Knowledge"}, {"topic": "Tables & Graphs", "q": "The teacher bought chocolate bars for each student who scored 14 or more. If each chocolate bar costs $3.11, how much did the teacher pay?", "opts": ["$15.55", "$34.21", "$40.87", "$49.76"], "ans": "D", "src": "May 2026 Q15", "skill": "Knowledge"}, {"topic": "Tables & Graphs", "q": "The mean is found by multiplying the midpoint of each class by its frequency, adding these products, then dividing the total by the sum of the frequencies. What is the mean of the scores recorded?", "opts": ["11.78", "12.61", "12.81", "13.05"], "ans": "B", "src": "May 2026 Q16", "skill": "Application"}, {"topic": "Percent", "q": "At the end of the year, the company paid 11% of its total revenue to the government as taxes. What was the total amount paid as taxes for the year?", "opts": ["$14,784.0", "$37,052.4", "$50,770.6", "$63,386.4"], "ans": "D", "src": "Mar 2026 Q4", "skill": "Application"}, {"topic": "Percent", "q": "The company offered the embassy a 20% discount on all Jeep rentals. What will be the new monthly rental cost per Jeep for the second year?", "opts": ["$800", "$840", "$850", "$900"], "ans": "B", "src": "Mar 2026 Q5", "skill": "Reasoning"}, {"topic": "Percent", "q": "378 is 18% of:", "opts": ["1,800", "1,950", "2,100", "2,250"], "ans": "C", "src": "May 2026 Q11", "skill": "Knowledge"}, {"topic": "Percent", "q": "Zein bought a sofa at a 15% discount. After a year, he sold it for half the price he had paid, receiving $637.50. What was the original price of the sofa?", "opts": ["$1,400", "$1,500", "$1,700", "$1,800"], "ans": "B", "src": "May 2026 Q47", "skill": "Application"}, {"topic": "Percent", "q": "A shirt originally costs $40. It was discounted by 10% the first time, then by 20%. What is the final price of the shirt?", "opts": ["$28.80", "$29.40", "$34.50", "$35.60"], "ans": "A", "src": "May 2026 Q48", "skill": "Knowledge"}, {"topic": "Percent Increase & Decrease", "q": "The number of players in a basketball academy increased from 20 to 34 in one month. If m% is the percent increase, then m is equal to:", "opts": ["30", "45", "50", "70"], "ans": "D", "src": "Mar 2026 Q31", "skill": "Application"}, {"topic": "Percent Increase & Decrease", "q": "The price of a mobile phone increased by 40%, resulting in a final price of $308. What was the original price of the mobile phone before the increase?", "opts": ["$220", "$250", "$280", "$288"], "ans": "A", "src": "Mar 2026 Q12", "skill": "Knowledge"}, {"topic": "Ratio & Proportion", "q": "A printer produces 120 pages in 15 minutes. What is the unit rate in pages per minute?", "opts": ["6", "8", "10", "12"], "ans": "B", "src": "Jan 2026 Q20", "skill": "Knowledge"}, {"topic": "Ratio & Proportion", "q": "A company can produce 20 shirts every day at a cost of $10 per shirt. What is the total cost for producing shirts during 70 days?", "opts": ["$200", "$700", "$1,400", "$14,000"], "ans": "D", "src": "Jan 2026 Q11", "skill": "Application"}, {"topic": "Ratio & Proportion", "q": "A car rental company leased 54 cars. The table shows: Hyundai 14 cars, revenue $134,400\nToyota 8, $85,440\nJeep 19, $239,400\nHonda 13, $117,000. What is the monthly rental cost paid by the embassy for each Hyundai car?", "opts": ["$750", "$760", "$775", "$800"], "ans": "D", "src": "Mar 2026 Q3", "skill": "Application"}, {"topic": "Ratio & Proportion", "q": "Bashar travelled to Dubai for 5 days. He had $3,400 at the beginning of the trip and returned home with $150 left. On average, how much money did he spend per day?", "opts": ["$550", "$650", "$700", "$750"], "ans": "B", "src": "May 2026 Q38", "skill": "Knowledge"}, {"topic": "Ratio & Proportion", "q": "For a certain rectangular region, the ratio of its length to its width is 35 : 10. If the width increases by 7 units, by how many units must the length increase to keep the same ratio?", "opts": ["12.5", "14.0", "24.5", "28.0"], "ans": "C", "src": "Jan 2026 Q6", "skill": "Reasoning"}, {"topic": "Ratio & Proportion", "q": "An amount of $14,000 is divided among three sisters, Layla, Yasmine, and Aya, in the ratio 1 : 2 : 4. How much did Yasmine receive?", "opts": ["$2,000", "$4,000", "$7,000", "$8,000"], "ans": "B", "src": "Mar 2026 Q1", "skill": "Application"}, {"topic": "Ratio & Proportion", "q": "The perimeter of a triangle is 126 cm. The sides of this triangle are in the ratio 4 : 6 : 8. What is the measure of the longest side?", "opts": ["28 cm", "35 cm", "42 cm", "56 cm"], "ans": "D", "src": "May 2026 Q46", "skill": "Knowledge"}, {"topic": "Ratio & Proportion", "q": "10-A: 28 students (25% failed), 10-B: 25 students (32% failed), 11-A: 30 students (20% failed), 11-B: 24 students (50% failed). What is the ratio of failing students in grade 11 to passing students in grade 10?", "opts": ["8 : 15", "9 : 18", "9 : 19", "15 : 13"], "ans": "C", "src": "Jan 2026 Q24", "skill": "Reasoning"}, {"topic": "Variation", "q": "If y varies inversely as x² and y = 12 when x = 5, what is the value of y when x = 4?", "opts": ["18.25", "18.75", "19.0", "19.75"], "ans": "B", "src": "May 2026 Q29", "skill": "Application"}];
+var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzxCv8TH1QaYBv2abG-soUzkHpi0vwVpivH-ftfxt19uN815L-vwe8pAuW1hOlhM0XB/exec';
+var L = ['A','B','C','D'];
+var topics = [];
+QS.forEach(function(q){ if(topics.indexOf(q.topic)<0) topics.push(q.topic); });
+var answers = {}, startedAt = null, timer = null, left = 40*60;
+
+function fmt(s){ var m=Math.floor(s/60), x=s%60; return m+":"+(x<10?"0":"")+x; }
+
+document.getElementById('go').onclick = function(){
+  var nm = document.getElementById('nm').value.trim();
+  if(nm.length < 3){ alert('Please write your name first.'); return; }
+  startedAt = new Date();
+  document.getElementById('start').classList.add('hide');
+  document.getElementById('exam').classList.remove('hide');
+  build();
+  timer = setInterval(function(){
+    left--;
+    var c = document.getElementById('clock');
+    c.textContent = fmt(Math.max(left,0)) + ' left';
+    if(left <= 300) c.classList.add('warn');
+    if(left <= 0){ clearInterval(timer); submit(); }
+  }, 1000);
+  window.scrollTo(0,0);
+};
+
+function build(){
+  var h = '';
+  QS.forEach(function(q,i){
+    h += '<div class="q" id="q'+i+'"><div class="top"><span>Question '+(i+1)+'</span><span>'+q.topic+'</span></div>'
+      +  '<div class="stem">'+esc(q.q)+'</div>';
+    q.opts.forEach(function(o,k){
+      h += '<label class="opt" id="o'+i+'_'+k+'" onclick="pick('+i+','+k+')"><input type="radio" name="q'+i+'" value="'+L[k]+'"><span><b class="l">'+L[k]+'.</b> '+esc(o)+'</span></label>';
+    });
+    h += '</div>';
+  });
+  document.getElementById('qs').innerHTML = h;
+}
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function pick(i,k){
+  answers[i] = L[k];
+  for(var j=0;j<4;j++){ var el=document.getElementById('o'+i+'_'+j); if(el) el.classList.toggle('sel', j===k); }
+  document.getElementById('prog').textContent = Object.keys(answers).length + ' / ' + QS.length + ' answered';
+}
+
+document.getElementById('sub').onclick = function(){
+  var n = Object.keys(answers).length;
+  if(n < QS.length && !confirm('You answered ' + n + ' of ' + QS.length + '. Submit anyway?')) return;
+  submit();
+};
+
+function submit(){
+  if(timer) clearInterval(timer);
+  document.getElementById('sub').disabled = true;
+  var per = {}, score = 0, rows = '';
+  topics.forEach(function(t){ per[t] = {c:0, n:0}; });
+  QS.forEach(function(q,i){
+    var a = answers[i] || '-';
+    var ok = (a === q.ans);
+    per[q.topic].n++; if(ok) per[q.topic].c++;
+    if(ok) score++;
+    rows += '<tr><td>'+(i+1)+'</td><td>'+esc(q.topic)+'</td><td class="r">'+a+'</td><td class="r">'+(ok?'<span style="color:#2f9e5f;font-weight:700">&#10003;</span>':'<span style="color:#c0392b">'+q.ans+'</span>')+'</td></tr>';
+  });
+  var weakest = null;
+  topics.forEach(function(t){ var r = per[t].c/per[t].n; if(weakest===null || r < weakest.r) weakest = {t:t, r:r}; });
+  var tt = '<tr><th>Topic</th><th class="r">Correct</th><th class="r">Out of</th></tr>';
+  topics.forEach(function(t){ tt += '<tr><td>'+esc(t)+'</td><td class="r">'+per[t].c+'</td><td class="r">'+per[t].n+'</td></tr>'; });
+  document.getElementById('tt').innerHTML = tt;
+  document.getElementById('sn').textContent = score + ' / ' + QS.length;
+  var pct = Math.round(100*score/QS.length);
+  document.getElementById('sd').textContent = pct + '%  -  ' + (pct>=80?'Excellent':pct>=60?'Good, keep going':'Needs another pass');
+  document.getElementById('rv').innerHTML = '<tr><th>#</th><th>Topic</th><th class="r">Yours</th><th class="r">Key</th></tr>' + rows;
+  var wt = weakest.t + ' (' + per[weakest.t].c + ' / ' + per[weakest.t].n + ')';
+  document.getElementById('weakbox').innerHTML = '<h2 style="margin:0 0 8px;font-size:16px;color:#5b2a86">Start here next</h2><p style="margin:0">Your weakest topic is <span class="weak">'+esc(wt)+'</span>. Read that section in the study summary, then redo the questions on it in the past-questions file.</p><p style="margin:8px 0 0;font-size:13px;color:#6b5b7b">Your result has been sent to Mrs Nesma.</p>';
+  document.getElementById('exam').classList.add('hide');
+  document.getElementById('done').style.display = 'block';
+  window.scrollTo(0,0);
+
+  var payload = {
+    name: document.getElementById('nm').value.trim(),
+    score: score, total: QS.length,
+    duration: Math.round((Date.now() - startedAt.getTime())/1000),
+    perTopic: per,
+    answers: QS.map(function(q,i){ return answers[i] || '-'; }).join(','),
+    weakest: weakest.t
+  };
+  try{
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run.saveResult(payload);
+      return;
+    }
+  }catch(e){}
+  try{
+    var sink = document.getElementById('sink');
+    if(!sink){ sink = document.createElement('iframe'); sink.name='sink'; sink.id='sink'; sink.style.display='none'; document.body.appendChild(sink); }
+    var f = document.createElement('form');
+    f.method = 'POST'; f.action = ENDPOINT; f.target = 'sink'; f.style.display='none';
+    var inp = document.createElement('input');
+    inp.type = 'hidden'; inp.name = 'payload'; inp.value = JSON.stringify(payload);
+    f.appendChild(inp); document.body.appendChild(f); f.submit();
+  }catch(e){}
+}
+</script>
+</body>
+</html>
