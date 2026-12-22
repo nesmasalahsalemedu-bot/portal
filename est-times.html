@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أوقات الأسئلة — مس نسمة</title>
+<style>
+:root{--p:#5b2a86;--p2:#7b3fa8;--p3:#9b5cc4;--bg:#faf7fd;--line:#e6dcf2;--ok:#2f9e5f;--bad:#c0392b;--warn:#b26a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#241b2e;font-size:15px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.hero{background:linear-gradient(150deg,#5b2a86 0%,#7b3fa8 60%,#9b5cc4 100%);color:#fff;border-radius:16px;padding:20px 18px;margin-bottom:14px}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.hero h1{margin:6px 0 4px;font-size:23px}
+.hero p{margin:0;font-size:14px;opacity:.95}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:16px;color:var(--p)}
+.muted{color:#6b5b7b;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,input{font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:#241b2e;max-width:100%}
+button{font:inherit;background:var(--p);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+button.ghost{background:#fff;color:var(--p);border:1.5px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:#f6eefc;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:20px;color:var(--p);line-height:1.2}
+.stat span{font-size:12px;color:#6b5b7b}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--p);font-size:12px;background:#f9f4fe}
+td.n,th.n{text-align:left;direction:ltr;font-variant-numeric:tabular-nums}
+tr.over td{background:#fff6e8}
+tr.way td{background:#fdeeee}
+.bar{height:8px;background:#efe4fa;border-radius:6px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--p2)}
+.bar i.hot{background:var(--bad)}
+.pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:20px;border:1px solid var(--line);color:#6b5b7b}
+.pill.ok{color:var(--ok);border-color:#cdebd8;background:#eefaf1}
+.pill.hot{color:var(--bad);border-color:#f5cdc8;background:#fdeeee}
+.topic{font-weight:600}
+.hide{display:none!important}
+.foot{text-align:center;font-size:12px;color:#8a7a99;margin-top:20px}
+.warnbox{background:#fff6e8;border:1px solid #f0d9b5;border-radius:12px;padding:12px;font-size:14px;color:#7a4b00}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="kick">Nesma's Math Corner · تقرير المدرّسة</div>
+    <h1>أوقات الأسئلة</h1>
+    <p>كل سؤال خد كام ثانية، ومتوسط كل درس — من الأطول للأقصر.</p>
+  </div>
+
+  <div id="lock" class="card hide">
+    <h2>اللينك ناقص</h2>
+    <p class="muted">التقرير ده خاص. افتحيه من اللينك الكامل اللي فيه المفتاح (بعد علامة #).</p>
+  </div>
+
+  <div id="main" class="hide">
+    <div class="card">
+      <div class="row">
+        <select id="pick"></select>
+        <button class="ghost" id="reload">تحديث</button>
+      </div>
+      <div class="muted" id="meta" style="margin-top:8px"></div>
+    </div>
+
+    <div id="empty" class="card hide">
+      <h2>مفيش بيانات لسه</h2>
+      <p class="muted">أول ما الطالب يسلّم الامتحان، أوقات الأسئلة هتظهر هنا أوتوماتيك.</p>
+    </div>
+
+    <div id="body" class="hide">
+      <div class="card">
+        <h2>الملخّص</h2>
+        <div class="stats" id="stats"></div>
+        <div id="verdict" style="margin-top:12px"></div>
+      </div>
+
+      <div class="card">
+        <h2>متوسط الوقت لكل درس (من الأطول للأقصر)</h2>
+        <div style="overflow-x:auto">
+          <table id="topicTbl"></table>
+        </div>
+        <p class="muted" style="margin:10px 0 0">المتوسط محسوب على الأسئلة اللي اتجاوبت. «فوق الهدف» = السؤال خد أكتر من 90 ثانية.</p>
+      </div>
+
+      <div class="card">
+        <h2>وقت كل سؤال</h2>
+        <div style="overflow-x:auto">
+          <table id="qTbl"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">Nesma's Math Corner — Math made simple, step by step · Mrs Nesma · 01001373799</div>
+</div>
+
+<script>
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbzxCv8TH1QaYBv2abG-soUzkHpi0vwVpivH-ftfxt19uN815L-vwe8pAuW1hOlhM0XB/exec";
+var KEY = (function(){
+  var h = (location.hash || '').replace(/^#/,'');
+  var q = (location.search || '').replace(/^\?/,'');
+  function grab(s){
+    var parts = s.split('&');
+    for(var i=0;i<parts.length;i++){
+      var kv = parts[i].split('=');
+      if(kv[0] === 'k') return decodeURIComponent(kv[1] || '');
+    }
+    return '';
+  }
+  return grab(h) || grab(q);
+})();
+var ROWS = [];
+
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function mmss(s){ if(s == null || isNaN(s)) return '—'; s = Math.max(0, Math.round(s)); return Math.floor(s/60) + ':' + (s%60<10?'0':'') + (s%60); }
+function median(a){
+  if(!a.length) return null;
+  var b = a.slice().sort(function(x,y){return x-y;});
+  var m = Math.floor(b.length/2);
+  return b.length % 2 ? b[m] : (b[m-1]+b[m])/2;
+}
+function mean(a){ return a.length ? a.reduce(function(s,x){return s+x;},0)/a.length : null; }
+
+function load(){
+  var cb = '_times' + Math.floor(Math.random()*1e9);
+  window[cb] = function(d){
+    try{ delete window[cb]; }catch(e){ window[cb] = undefined; }
+    if(!d || !d.ok){ document.getElementById('empty').classList.remove('hide'); return; }
+    ROWS = d.rows || [];
+    render();
+  };
+  var s = document.createElement('script');
+  s.src = ENDPOINT + '?view=times&k=' + encodeURIComponent(KEY) + '&callback=' + cb + '&_=' + Date.now();
+  s.onerror = function(){ document.getElementById('empty').classList.remove('hide'); };
+  document.head.appendChild(s);
+}
+
+function keys(){
+  var out = [], seen = {};
+  ROWS.forEach(function(r){
+    var id = r.name + '|' + r.exam + '|' + r.when;
+    if(seen[id]) return;
+    seen[id] = 1;
+    out.push({ id: id, name: r.name, exam: r.exam, when: r.when });
+  });
+  out.sort(function(a,b){ return a.when < b.when ? 1 : a.when > b.when ? -1 : 0; });
+  return out;
+}
+
+function render(){
+  var sel = document.getElementById('pick');
+  var list = keys();
+  if(!list.length){
+    document.getElementById('empty').classList.remove('hide');
+    document.getElementById('body').classList.add('hide');
+    sel.innerHTML = '';
+    document.getElementById('meta').textContent = '';
+    return;
+  }
+  document.getElementById('empty').classList.add('hide');
+  var keep = sel.value;
+  sel.innerHTML = list.map(function(k){
+    return '<option value="'+esc(k.id)+'">'+esc(k.name)+' — '+esc(k.exam)+' — '+esc(k.when)+'</option>';
+  }).join('');
+  if(keep && list.some(function(k){return k.id===keep;})) sel.value = keep;
+  document.getElementById('body').classList.remove('hide');
+  show(sel.value);
+}
+
+function show(id){
+  var rows = ROWS.filter(function(r){ return (r.name+'|'+r.exam+'|'+r.when) === id; });
+  rows.sort(function(a,b){ return a.q - b.q; });
+  if(!rows.length) return;
+  var answered = rows.filter(function(r){ return r.secs != null; });
+  var target = (rows[0] && rows[0].target) || 90;
+  var total = answered.reduce(function(s,r){ return s + r.secs; }, 0);
+  var avg = answered.length ? total/answered.length : null;
+  var over = answered.filter(function(r){ return r.secs > target; });
+  var way = answered.filter(function(r){ return r.secs > 2*target; });
+  var slowest = answered.slice().sort(function(a,b){ return b.secs - a.secs; })[0];
+
+  document.getElementById('meta').textContent = rows.length + ' سؤال · الهدف ' + target + ' ثانية للسؤال · ' + rows[0].name + ' · ' + rows[0].when;
+
+  document.getElementById('stats').innerHTML =
+    '<div class="stat"><b>' + mmss(total) + '</b><span>الوقت الكلي للأسئلة</span></div>' +
+    '<div class="stat"><b>' + (avg == null ? '—' : Math.round(avg) + ' ث') + '</b><span>متوسط السؤال</span></div>' +
+    '<div class="stat"><b>' + over.length + ' / ' + answered.length + '</b><span>أسئلة فوق الهدف</span></div>' +
+    '<div class="stat"><b>' + way.length + '</b><span>أسئلة خدت ضعف الهدف</span></div>';
+
+  // per topic
+  var byTopic = {};
+  rows.forEach(function(r){
+    var t = r.topic || 'بدون درس';
+    if(!byTopic[t]) byTopic[t] = { secs: [], over: 0, all: 0, slow: null, skill: {} };
+    byTopic[t].all++;
+    if(r.skill) byTopic[t].skill[r.skill] = (byTopic[t].skill[r.skill]||0)+1;
+    if(r.secs != null){
+      byTopic[t].secs.push(r.secs);
+      if(r.secs > target) byTopic[t].over++;
+      if(!byTopic[t].slow || r.secs > byTopic[t].slow.secs) byTopic[t].slow = r;
+    }
+  });
+  var topics = Object.keys(byTopic).map(function(t){
+    return { t: t, secs: byTopic[t].secs, over: byTopic[t].over, all: byTopic[t].all,
+             slow: byTopic[t].slow, skill: byTopic[t].skill,
+             m: mean(byTopic[t].secs), med: median(byTopic[t].secs) };
+  }).filter(function(o){ return o.m != null; })
+    .sort(function(a,b){ return b.m - a.m; });
+
+  var maxM = topics.length ? topics[0].m : 1;
+  var html = '<tr><th>الدرس</th><th class="n">عدد الأسئلة</th><th class="n">المتوسط</th><th class="n">الوسيط</th><th class="n">فوق الهدف</th><th>النوع</th><th style="width:120px"></th></tr>';
+  topics.forEach(function(o){
+    var hot = o.m > target;
+    html += '<tr' + (hot ? ' class="over"' : '') + '>' +
+      '<td class="topic">' + esc(o.t) + '</td>' +
+      '<td class="n">' + o.secs.length + ' / ' + o.all + '</td>' +
+      '<td class="n"><b>' + Math.round(o.m) + ' ث</b> <span class="muted">(' + mmss(o.m) + ')</span></td>' +
+      '<td class="n">' + Math.round(o.med) + ' ث</td>' +
+      '<td class="n">' + o.over + '</td>' +
+      '<td>' + Object.keys(o.skill).map(function(k){ return '<span class="pill">'+esc(k)+'</span>'; }).join(' ') + '</td>' +
+      '<td><div class="bar"><i class="' + (hot ? 'hot' : '') + '" style="width:' + Math.round(100*o.m/maxM) + '%"></i></div></td>' +
+      '</tr>';
+  });
+  document.getElementById('topicTbl').innerHTML = html;
+
+  // per question
+  var qh = '<tr><th class="n">#</th><th>الدرس</th><th class="n">الوقت</th><th class="n">الهدف</th><th class="n">الفرق</th><th class="n">الإجابة</th></tr>';
+  rows.forEach(function(r){
+    var cls = '';
+    if(r.secs != null && r.secs > 2*target) cls = ' class="way"';
+    else if(r.secs != null && r.secs > target) cls = ' class="over"';
+    var diff = (r.secs == null) ? '—' : (r.secs - target >= 0 ? '+' : '−') + Math.abs(Math.round(r.secs - target)) + ' ث';
+    var ans = (r.ans && r.ans !== '-') ? (r.correct ? '<span class="pill ok">صح ' + esc(r.ans) + '</span>' : '<span class="pill hot">' + esc(r.ans) + ' / ' + esc(r.key) + '</span>') : '<span class="pill">فاضي</span>';
+    qh += '<tr' + cls + '><td class="n">' + r.q + '</td><td>' + esc(r.topic) + '</td><td class="n">' +
+      (r.secs == null ? '—' : mmss(r.secs)) + '</td><td class="n">' + mmss(target) + '</td><td class="n">' + diff + '</td><td class="n">' + ans + '</td></tr>';
+  });
+  document.getElementById('qTbl').innerHTML = qh;
+
+  // verdict
+  var v = '';
+  if(topics.length){
+    var top = topics.slice(0,3).map(function(o){ return '<b>' + esc(o.t) + '</b> (' + Math.round(o.m) + ' ث)'; }).join('، ');
+    v += '<p style="margin:0 0 6px">أطول الدروس: ' + top + '.</p>';
+  }
+  if(slowest){
+    v += '<p style="margin:0 0 6px">أطول سؤال: <b>سؤال ' + slowest.q + '</b> — ' + esc(slowest.topic) + ' — ' + mmss(slowest.secs) + ' (الهدف ' + mmss(target) + ').</p>';
+  }
+  if(avg != null && avg > target){
+    v += '<div class="warnbox">متوسط السؤال أعلى من الهدف بـ ' + Math.round(avg - target) + ' ثانية. ده اللي بيخلّي الوقت يخلص — نشتغل على النوع اللي فوق.</div>';
+  } else if(avg != null){
+    v += '<div class="warnbox" style="background:#eefaf1;border-color:#cdebd8;color:#1e6b42">متوسط السؤال داخل في الهدف (' + Math.round(avg) + ' من ' + target + ' ثانية).</div>';
+  }
+  document.getElementById('verdict').innerHTML = v;
+}
+
+document.getElementById('pick').onchange = function(){ show(this.value); };
+document.getElementById('reload').onclick = function(){ load(); };
+
+if(!KEY){
+  document.getElementById('lock').classList.remove('hide');
+} else {
+  document.getElementById('main').classList.remove('hide');
+  load();
+}
+</script>
+</body>
+</html>

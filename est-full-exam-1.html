@@ -76,7 +76,7 @@ sup{font-size:.72em;line-height:0}
       <h2>Before you start</h2>
       <ul>
         <li>50 multiple-choice questions, 75 minutes &mdash; the timer starts when you press Start.</li>
-        <li>That is <b>90 seconds per question</b> (the real EST pace). Each question shows its own target.</li>
+        <li>That is <b>90 seconds per question</b> (the real EST pace).</li>
         <li>A calculator is allowed for the whole exam.</li>
         <li>One answer per question. You can change an answer before you submit.</li>
         <li>Write your name exactly as Mrs Nesma knows it.</li>
@@ -98,7 +98,6 @@ sup{font-size:.72em;line-height:0}
   <div id="done" class="res">
     <div class="score"><div class="n" id="sn">0 / 50</div><div class="d" id="sd"></div></div>
     <div class="card"><h2 style="margin:0 0 10px;font-size:16px;color:#5b2a86">By topic</h2><table id="tt"></table></div>
-    <div class="card" id="timebox"></div>
     <div class="card" id="weakbox"></div>
     <div class="card"><h2 style="margin:0 0 10px;font-size:16px;color:#5b2a86">Your answers</h2><table id="rv"></table></div>
     <div class="foot">Nesma's Math Corner &mdash; Math made simple, step by step &middot; Mrs Nesma &middot; 01001373799</div>
@@ -147,7 +146,7 @@ document.getElementById('go').onclick = function(){
 function build(){
   var h = '';
   QS.forEach(function(q,i){
-    h += '<div class="q" id="q'+i+'" data-q="'+i+'"><div class="top"><span>Question '+(i+1)+'</span><span class="tgt">'+esc(q.topic)+' &middot; target '+mmss(TARGET)+'</span></div>';
+    h += '<div class="q" id="q'+i+'" data-q="'+i+'"><div class="top"><span>Question '+(i+1)+'</span><span class="tgt">'+esc(q.topic)+'</span></div>';
     if(q.intro) h += '<div class="qintro">'+fmtMath(q.intro)+'</div>';
     if(q.table){
       h += '<div class="tw"><table class="tt"><tr>'+q.table.header.map(function(c){return '<th>'+fmtMath(c)+'</th>';}).join('')+'</tr>'
@@ -198,26 +197,7 @@ function submit(){
   document.getElementById('sd').textContent = pct + '%  -  ' + (pct>=80?'Excellent':pct>=60?'Good, keep going':'Needs another pass');
   document.getElementById('rv').innerHTML = '<tr><th>#</th><th>Topic</th><th class="r">Yours</th><th class="r">Key</th></tr>' + rows;
   var wt = weakest.t + ' (' + per[weakest.t].c + ' / ' + per[weakest.t].n + ')';
-  document.getElementById('weakbox').innerHTML = '<h2 style="margin:0 0 8px;font-size:16px;color:#5b2a86">Start here next</h2><p style="margin:0">Your weakest topic is <span class="weak">'+esc(wt)+'</span>. Read that lesson in the booklet, then redo its questions.</p><p style="margin:8px 0 0;font-size:13px;color:#6b5b7b">Your result and your time for every question have been sent to Mrs Nesma.</p>';
-
-  // time check
-  try{
-    var tm = window.ExamTiming ? window.ExamTiming.collect(QS, answers) : [];
-    var slow = tm.filter(function(r){ return r.seconds != null && r.seconds > 2*TARGET; });
-    slow.sort(function(a,b){ return b.seconds - a.seconds; });
-    var tb = '<h2 style="margin:0 0 8px;font-size:16px;color:#5b2a86">Your time</h2>';
-    var answered = tm.filter(function(r){ return r.seconds != null; });
-    var avg = answered.length ? answered.reduce(function(s,r){return s+r.seconds;},0)/answered.length : 0;
-    tb += '<p style="margin:0 0 8px;font-size:14px">Average <b>'+mmss(avg)+'</b> per question (target '+mmss(TARGET)+').';
-    if(slow.length) tb += ' <span class="weak">'+slow.length+' question(s) took more than double the target.</span></p>';
-    else tb += ' No question took more than double the target.</p>';
-    if(slow.length){
-      tb += '<table><tr><th>#</th><th>Topic</th><th class="r">Your time</th></tr>';
-      slow.slice(0,8).forEach(function(r){ tb += '<tr><td>'+r.i+'</td><td>'+esc(r.topic)+'</td><td class="r">'+mmss(r.seconds)+'</td></tr>'; });
-      tb += '</table>';
-    }
-    document.getElementById('timebox').innerHTML = tb;
-  }catch(e){}
+  document.getElementById('weakbox').innerHTML = '<h2 style="margin:0 0 8px;font-size:16px;color:#5b2a86">Start here next</h2><p style="margin:0">Your weakest topic is <span class="weak">'+esc(wt)+'</span>. Read that lesson in the booklet, then redo its questions.</p><p style="margin:8px 0 0;font-size:13px;color:#6b5b7b">Your answers have been sent to Mrs Nesma.</p>';
 
   document.getElementById('exam').classList.add('hide');
   document.getElementById('done').style.display = 'block';
