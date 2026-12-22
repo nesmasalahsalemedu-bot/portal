@@ -81,7 +81,7 @@ tr.way td{background:#fdeeee}
         <div style="overflow-x:auto">
           <table id="topicTbl"></table>
         </div>
-        <p class="muted" style="margin:10px 0 0">المتوسط محسوب على الأسئلة اللي اتجاوبت. «فوق الهدف» = السؤال خد أكتر من 90 ثانية.</p>
+        <p class="muted" id="tnote" style="margin:10px 0 0"></p>
       </div>
 
       <div class="card">
@@ -182,6 +182,7 @@ function show(id){
   var slowest = answered.slice().sort(function(a,b){ return b.secs - a.secs; })[0];
 
   document.getElementById('meta').textContent = rows.length + ' سؤال · الهدف ' + target + ' ثانية للسؤال · ' + rows[0].name + ' · ' + rows[0].when;
+  document.getElementById('tnote').textContent = 'المتوسط محسوب على الأسئلة اللي اتجاوبت. «فوق الهدف» = السؤال خد أكتر من ' + target + ' ثانية.';
 
   document.getElementById('stats').innerHTML =
     '<div class="stat"><b>' + mmss(total) + '</b><span>الوقت الكلي للأسئلة</span></div>' +
