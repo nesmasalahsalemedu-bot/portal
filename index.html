@@ -76,6 +76,10 @@
   .av{width:52px;height:52px;border-radius:50%;background:#F3EDFB;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto;font-weight:800;color:var(--p);font-size:18px;cursor:pointer}
   .av img{width:100%;height:100%;object-fit:cover;display:block}
   .av.big{width:150px;height:150px;font-size:40px;margin:0 auto;cursor:default}
+  .av.hero{width:112px;height:112px;border-width:3px;font-size:34px;box-shadow:0 8px 20px rgba(108,58,166,.18)}
+  .heroName{font-weight:800;font-size:19px;line-height:1.3}
+  .avMini{width:46px;height:46px;border-radius:50%;overflow:hidden;background:#F3EDFB;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--p);font-size:16px;flex:0 0 auto}
+  .avMini img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 <title>Nesma's Math Corner</title>
 </head>
@@ -222,11 +226,11 @@ function screenList(){
     var st = (res[4] && res[4].ok && res[4].list) ? res[4].list : [];
     if(!r || !r.ok){ localStorage.removeItem('np_token'); S.token=''; screenLogin((r&&r.error)||''); return; }
     var html = '<div class="card"><div class="row"><div style="display:flex;align-items:center;gap:10px">' +
-      '<div id="avBox" class="av" onclick="screenPhoto()">' + esc(String(S.student.name||'?').charAt(0)) + '</div>' +
-      '<div><div style="font-weight:800">أهلاً ' + esc(S.student.name.split(' ')[0]) + '</div>' +
-      '<div class="muted">واجباتك في ' + esc(S.student.gradeLabel||'') + ' · ' + esc(S.student.trackLabel||'') + '</div></div></div>' +
+      '<div id="avBox" class="av hero" onclick="screenPhoto()" title="دوس على الصورة تغيّرها">' + esc(String(S.student.name||'?').charAt(0)) + '</div>' +
+      '<div><div class="heroName">أهلاً ' + esc(S.student.name.split(' ')[0]) + '</div>' +
+      '<div class="muted">واجباتك في ' + esc(S.student.gradeLabel||'') + ' · ' + esc(S.student.trackLabel||'') + '</div>' +
+      '<div style="margin-top:8px"><button class="btn ghost small" onclick="screenPhoto()">صورة البروفايل</button></div></div></div>' +
       '<button class="btn ghost small" onclick="logout()">خروج</button></div>' +
-      '<div style="margin-top:10px"><button class="btn ghost small" onclick="screenPhoto()">صورة البروفايل</button></div>' +
       '<div style="margin-top:8px"><span class="pill">نقاطك: ' + (r.points||0) + '</span>' +
       '<span class="muted" style="margin-inline-start:8px">النقاط على الالتزام والتحسن، مش على السرعة</span></div></div>';
     html += '<div class="card" style="border-color:#6C3AA6"><div class="row"><div>' +
@@ -949,9 +953,11 @@ function adminStudents(){
     if(!r || !r.ok){ el('pane').innerHTML = '<div class="card"><div class="err">' + esc((r&&r.error)||'') + '</div></div>'; return; }
     var html = '<div class="card"><div style="font-weight:700">الطلبة (' + r.list.length + ')</div></div>';
     r.list.forEach(function(s){
-      html += '<div class="card"><div class="row"><div><div style="font-weight:700">' + esc(s.name) + '</div>' +
+      html += '<div class="card"><div class="row"><div style="display:flex;align-items:center;gap:10px">' +
+        '<div class="avMini" id="avm_' + esc(s.id) + '">' + esc(String(s.name||'?').charAt(0)) + '</div>' +
+        '<div><div style="font-weight:700">' + esc(s.name) + '</div>' +
         '<div class="muted">' + esc(s.gradeLabel) + ' · الكود: <b>' + esc(s.code) + '</b></div>' +
-        '<div class="muted">' + (s.lastLogin ? 'آخر دخول ' + esc(s.lastLogin) : 'لسه ما دخلش') + '</div></div>' +
+        '<div class="muted">' + (s.lastLogin ? 'آخر دخول ' + esc(s.lastLogin) : 'لسه ما دخلش') + '</div></div></div>' +
         '<button class="btn ghost small" onclick="resetCode(\'' + s.id + '\',this)">كود جديد</button>' +
         '<button class="btn ghost small" style="margin-inline-start:6px" onclick="adminErrors(\'' + s.id + '\')">تقرير الأخطاء</button>' +
         '<button class="btn ghost small" style="margin-inline-start:6px" onclick="adminPhoto(\'' + s.id + '\')">الصورة</button></div>' +
@@ -961,6 +967,7 @@ function adminStudents(){
         '<option value="arabic"' + (s.track==='arabic'?' selected':'') + '>خاص — عربي</option></select></div></div>';
     });
     el('pane').innerHTML = html;
+    loadAdminAvatars();
   });
 }
 function adminErrors(id){
@@ -1431,14 +1438,64 @@ function adminPhoto(id){
   el('pane').innerHTML = '<div class="card muted">بجيب الصورة...</div>';
   api('apiAdminPhoto', S.admin, id).then(function(r){
     var inner = (r && r.ok && r.photo)
-      ? '<div class="av big"><img src="' + r.photo + '" alt=""></div>'
+      ? '<div class="av hero"><img src="' + r.photo + '" alt=""></div>'
       : '<div class="muted">مفيش صورة لسه.</div>';
     el('pane').innerHTML = '<div class="card"><div class="row"><div style="font-weight:800">صورة الطالب</div>' +
       '<button class="btn ghost small" onclick="adminTab(2)">رجوع</button></div>' +
-      '<div style="text-align:center;margin-top:16px">' + inner + '</div></div>';
+      '<div style="text-align:center;margin-top:16px">' + inner + '</div>' +
+      '<input type="file" id="apFile" accept="image/*" style="display:none" onchange="adminPickPhoto(\'' + id + '\',this)">' +
+      '<div style="height:12px"></div>' +
+      '<button class="btn" onclick="document.getElementById(\'apFile\').click()">ارفع صورة للطالب</button>' +
+      '<div id="apMsg" class="muted" style="margin-top:10px;text-align:center"></div></div>';
   }).catch(function(){
     el('pane').innerHTML = '<div class="card"><div class="err">مش عارف أجيب الصورة. جرب تاني.</div></div>';
   });
+}
+
+function loadAdminAvatars(){
+  if(!S.admin) return;
+  api('apiAdminPhotoFlags', S.admin).then(function(r){
+    if(!r || !r.ok || !r.has) return;
+    var ids = Object.keys(r.has);
+    if(!ids.length) return;
+    api('apiAdminPhotos', S.admin, ids).then(function(p){
+      if(!p || !p.ok || !p.photos) return;
+      Object.keys(p.photos).forEach(function(id){
+        var box = document.getElementById('avm_' + id);
+        if(box && p.photos[id]) box.innerHTML = '<img src="' + p.photos[id] + '" alt="">';
+      });
+    }).catch(function(){});
+  }).catch(function(){});
+}
+function adminPickPhoto(id, inp){
+  var f = inp.files && inp.files[0];
+  var msg = document.getElementById('apMsg');
+  if(!f) return;
+  if(!/^image\//.test(f.type || '')){ if(msg) msg.innerHTML = '<div class="err">اختار صورة (JPG أو PNG).</div>'; return; }
+  if(msg) msg.textContent = 'بنجهّز الصورة...';
+  var rd = new FileReader();
+  rd.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      try{
+        var side = 400, cv = document.createElement('canvas');
+        var s2 = Math.min(img.width || side, img.height || side);
+        cv.width = side; cv.height = side;
+        var cx = cv.getContext('2d');
+        cx.drawImage(img, (img.width - s2) / 2, (img.height - s2) / 2, s2, s2, 0, 0, side, side);
+        var out = cv.toDataURL('image/jpeg', 0.82);
+        if(msg) msg.textContent = 'بنرفع...';
+        api('apiAdminSetPhoto', S.admin, id, out).then(function(r){
+          if(r && r.ok){ adminPhoto(id); }
+          else { var m2 = document.getElementById('apMsg'); if(m2) m2.innerHTML = '<div class="err">' + esc((r && r.error) || 'مش عارف أحفظ الصورة') + '</div>'; }
+        }).catch(function(){ var m3 = document.getElementById('apMsg'); if(m3) m3.innerHTML = '<div class="err">النت ضعيف. جرب تاني.</div>'; });
+      }catch(e){ if(msg) msg.innerHTML = '<div class="err">الصورة دي مش بتتقرأ. جرب صورة تانية.</div>'; }
+    };
+    img.onerror = function(){ if(msg) msg.innerHTML = '<div class="err">الصورة دي مش بتتقرأ. جرب صورة تانية.</div>'; };
+    img.src = rd.result;
+  };
+  rd.onerror = function(){ if(msg) msg.innerHTML = '<div class="err">مش عارف أقرا الملف.</div>'; };
+  rd.readAsDataURL(f);
 }
 
 (function start(){
@@ -1451,6 +1508,7 @@ function adminPhoto(id){
 </html>
 <script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="fd2d3215-ec90-4414-bf89-6dd29752e640" data-app-host="app.netlify.com" data-account-tier="free"></script>
 <script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="fd2d3215-ec90-4414-bf89-6dd29752e640" data-app-host="app.netlify.com" data-account-tier="free"></script>
+
 
 
 
