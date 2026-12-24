@@ -163,6 +163,12 @@ function screenLogin(msg){
     '<div style="margin-top:10px;font-size:14px">طالب جديد؟ <a href="/register.html" style="color:#6C3AA6;font-weight:800">سجّل من هنا وخد كودك على طول</a></div>' +
     '<div style="margin-top:10px"><a href="#" onclick="screenAdmin();return false;" style="color:#6E6480;font-size:12px">لوحة مس نسمة</a></div></div>'
   );
+  try{
+    var q = new URLSearchParams(location.search);
+    var qn = q.get('n'), qg = q.get('g');
+    if(qn){ var en = document.getElementById('in_name'); if(en) en.value = qn; }
+    if(qg){ var eg = document.getElementById('in_grade'); if(eg) eg.value = qg; }
+  }catch(e){}
 }
 
 function screenFindCode(msg){
