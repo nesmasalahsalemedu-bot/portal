@@ -41,6 +41,7 @@
     <input id="f_name" autocomplete="name" placeholder="اكتب الاسم بالكامل زي ما تحب يظهر">
     <label for="f_grade">الصف</label>
     <select id="f_grade">
+      <option value="Grade 2">Grade 2</option>
       <option value="الصف السادس الابتدائي">جريد ٦</option>
       <option value="جريد ٣">جريد ٣</option>
       <option value="بريب ١">بريب ١</option>
@@ -78,7 +79,7 @@
 </div>
 
 <script>
-var API_URL = 'https://script.google.com/macros/s/AKfycbwxq1Gtx71qiTul2RgTUcU4z_0Mixi7zlj-d72tGqjvlgEvaCUVDEopFW2B5LiQYCeAOQ/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbvyaM5nJQ4HCZ0IeTXh-m_U23hB6fNycga_6263tVXfWvi_ZM8Q5u6z_W0YBc01a77ehg/exec';
 function callApi(fn, args){
   return fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:fn, args:args}), redirect:'follow'})
     .then(function(r){ return r.text(); })
