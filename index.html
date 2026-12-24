@@ -93,7 +93,7 @@
 <script>
 var S = { token: localStorage.getItem('np_token') || '', student: JSON.parse(localStorage.getItem('np_student') || 'null'), assign: null, answers: {}, admin: localStorage.getItem('np_admin') || '' };
 
-var API_URL = 'https://script.google.com/macros/s/AKfycbyvaM5nJQ4HCZOIeTXh-m_U23hB6fNYcga_6263tVXfvWi_zM8Q5u6z_W0YBc01a77ehg/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbwxKqcQW_M1r8rOtq1Cmg2oi4HtwGTrQ6nW-sqXDj8KJyi8EGrp34sxE_d2TV0Mfilx1g/exec';
 function apiJsonp(fn, args){
   return new Promise(function(res, rej){
     window.__jpn = window.__jpn || 0;
@@ -333,6 +333,11 @@ function screenList(){
     html += '<div class="card"><div class="row"><div><div style="font-weight:700">المراجعات</div>' +
       '<div class="muted">مراجعة كل وحدة درس درس</div></div>' +
       '<button class="btn small" onclick="screenRevisions()">افتح</button></div></div>';
+    if(r.games && r.games.indexOf('numberRace') >= 0){
+      html += '<div class="card" style="border-color:#2FB48C;background:linear-gradient(180deg,#EAFBF4,#fff)"><div class="row"><div><div style="font-weight:700">Number Race 🏁</div>' +
+        '<div class="muted">60 seconds of adding and subtracting — every round can win points</div></div>' +
+        '<a class="btn small" href="./number-race.html" style="text-decoration:none">Play</a></div></div>';
+    }
     html += '<div class="card"><div class="row"><div><div style="font-weight:700">اسأل مس نسمة</div>' +
       '<div class="muted">حاجة مش فاهمها؟ اكتبها وهي هترد عليك هنا</div></div>' +
       '<button class="btn small" onclick="screenAsk()">افتح</button></div>' +

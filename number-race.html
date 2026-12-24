@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#561B9B">
+<title>Number Race · Nesma's Math Corner</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23561B9B'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%D9%86%3C/text%3E%3C/svg%3E">
+<style>
+:root{--p:#561B9B;--p2:#7B36C9;--bg:#F5F1FB;--ink:#231533;--mut:#6C6080;--line:#E6DCF5;--ok:#2FB48C;--bad:#EF6F5B;--y:#F5C542}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.5;overscroll-behavior:none}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 26px;min-height:100%}
+header{text-align:center;padding:6px 0 10px}
+header .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+header h1{margin:4px 0 0;font-size:19px;font-weight:800;color:var(--p)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 2px 8px rgba(35,21,51,.05)}
+.hide{display:none!important}
+.btn{display:block;width:100%;border:0;background:var(--p);color:#fff;font-weight:800;font-size:19px;padding:17px 16px;border-radius:16px;cursor:pointer;font-family:inherit}
+.btn:active{background:var(--p2)}
+.btn.ghost{background:#fff;color:var(--p);border:2px solid var(--line)}
+.title{font-size:26px;font-weight:800;text-align:center;margin:6px 0 4px}
+.sub{text-align:center;color:var(--mut);font-size:15px;margin-bottom:16px}
+.stats{display:flex;gap:10px;justify-content:center;margin:0 0 18px}
+.stat{flex:1;background:#F7F2FE;border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--p)}
+.stat span{font-size:12px;color:var(--mut)}
+.bar{height:12px;background:#EDE6F8;border-radius:999px;overflow:hidden;margin:0 0 14px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#7B36C9,#F5C542);transition:width .12s linear}
+.hud{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px;margin-bottom:10px}
+.hud .t{color:var(--p)}
+.q{font-size:44px;font-weight:800;text-align:center;margin:14px 0 18px;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:16px;padding:20px 8px;font-size:28px;font-weight:800;font-family:inherit;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.opt:active{border-color:var(--p)}
+.opt.good{background:#E7F8F1;border-color:var(--ok);color:#1E7A5E}
+.opt.bad{background:#FDECEC;border-color:var(--bad);color:#9B2C2C}
+.flash{text-align:center;font-weight:800;height:24px;margin-top:10px;font-size:15px}
+.flash.good{color:var(--ok)}
+.flash.bad{color:var(--bad)}
+.big{font-size:40px;font-weight:800;text-align:center;color:var(--p);margin:6px 0}
+.note{text-align:center;color:var(--mut);font-size:13.5px;margin-top:10px}
+.foot{text-align:center;margin-top:16px}
+.foot a{color:var(--p);font-weight:700;text-decoration:none;font-size:14px}
+.err{background:#FDECEC;color:#9B2C2C;border-radius:12px;padding:10px;text-align:center;font-size:14px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Nesma's Math Corner</div>
+    <h1>Number Race</h1>
+  </header>
+
+  <div id="scrStart" class="card">
+    <div class="title">Ready?</div>
+    <div class="sub">60 seconds. Add and subtract. How many can you get?</div>
+    <div class="stats">
+      <div class="stat"><b id="sBest">0</b><span>Best</span></div>
+      <div class="stat"><b id="sPoints">0</b><span>Your points</span></div>
+    </div>
+    <button class="btn" id="btnStart">Start</button>
+    <div class="note" id="startNote"></div>
+    <div class="err hide" id="startErr"></div>
+  </div>
+
+  <div id="scrPlay" class="card hide">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="hud"><span class="t" id="hudTime">60s</span><span id="hudScore">0 correct</span></div>
+    <div class="q" id="qText">—</div>
+    <div class="opts" id="opts"></div>
+    <div class="flash" id="flash"></div>
+  </div>
+
+  <div id="scrEnd" class="card hide">
+    <div class="title">Time's up!</div>
+    <div class="big" id="endScore">0</div>
+    <div class="sub" id="endLine">correct answers</div>
+    <div class="stats">
+      <div class="stat"><b id="ePoints">+0</b><span>Points this round</span></div>
+      <div class="stat"><b id="eTotal">0</b><span>Your points</span></div>
+    </div>
+    <button class="btn" id="btnAgain">Play again</button>
+    <div class="note" id="endNote"></div>
+    <div class="err hide" id="endErr"></div>
+  </div>
+
+  <div class="foot"><a href="./">Back to my page</a></div>
+</div>
+
+<script>
+var API_URL = 'https://script.google.com/macros/s/AKfycbwxKqcQW_M1r8rOtq1Cmg2oi4HtwGTrQ6nW-sqXDj8KJyi8EGrp34sxE_d2TV0Mfilx1g/exec';
+var GAME = 'numberRace';
+var ROUND_SECONDS = 60;
+var DEMO = /(\?|&)demo=1/.test(location.search);
+
+function apiJsonp(fn, args){
+  return new Promise(function(res, rej){
+    window.__nrj = window.__nrj || 0;
+    var cb = "_nrcb" + (++window.__nrj);
+    var s = document.createElement('script');
+    var done = false;
+    window[cb] = function(d){ done = true; cleanup(); res(d); };
+    function cleanup(){
+      try { delete window[cb]; } catch(e){ window[cb] = undefined; }
+      if(s.parentNode) s.parentNode.removeChild(s);
+    }
+    s.onerror = function(){ if(done) return; cleanup(); rej(new Error('network')); };
+    s.src = API_URL + '?action=' + encodeURIComponent(fn) + '&args=' + encodeURIComponent(JSON.stringify(args)) + '&callback=' + cb + '&_=' + Date.now();
+    document.head.appendChild(s);
+    setTimeout(function(){ if(done) return; cleanup(); rej(new Error('timeout')); }, 45000);
+  });
+}
+function api(fn){
+  var args = Array.prototype.slice.call(arguments, 1);
+  return fetch(API_URL, {
+    method: 'POST',
+    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    body: JSON.stringify({action: fn, args: args}),
+    redirect: 'follow'
+  }).then(function(r){
+    if(!r.ok) throw new Error('http ' + r.status);
+    return r.text();
+  }).then(function(t){
+    try { return JSON.parse(t); }
+    catch(e){ return apiJsonp(fn, args); }
+  }).catch(function(){ return apiJsonp(fn, args); });
+}
+function el(id){ return document.getElementById(id); }
+function token(){ try { return localStorage.getItem('np_token') || ''; } catch(e){ return ''; } }
+
+var st = { best:0, points:0, correct:0, wrong:0, left:ROUND_SECONDS, timer:null, q:null, locked:false, started:false };
+
+function show(which){
+  ['scrStart','scrPlay','scrEnd'].forEach(function(id){ el(id).classList.add('hide'); });
+  el(which).classList.remove('hide');
+}
+
+/* ---------- questions: addition + subtraction, numbers up to 100, no multiplication ---------- */
+function rnd(n){ return Math.floor(Math.random() * n); }
+function makeQ(){
+  var easy = Math.random() < 0.6;
+  var a, b, ans, op;
+  if (Math.random() < 0.5) {
+    op = '+';
+    if (easy) { a = 2 + rnd(9); b = 2 + rnd(9); }          // sums up to 18
+    else { a = 10 + rnd(60); b = 5 + rnd(100 - a); }        // sums up to 100
+    ans = a + b;
+  } else {
+    op = '−';
+    if (easy) { a = 5 + rnd(15); b = 1 + rnd(a - 1); }      // within 20
+    else { a = 30 + rnd(70); b = 5 + rnd(a - 1); }          // within 100
+    ans = a - b;
+  }
+  var opts = [ans], guard = 0;
+  while (opts.length < 4 && guard++ < 60) {
+    var d = 1 + rnd(9);
+    var v = ans + (Math.random() < 0.5 ? -d : d);
+    if (v < 0 || opts.indexOf(v) >= 0) continue;
+    opts.push(v);
+  }
+  while (opts.length < 4) { var v2 = ans + opts.length; if (opts.indexOf(v2) < 0) opts.push(v2); }
+  for (var i = opts.length - 1; i > 0; i--) { var j = rnd(i + 1); var t = opts[i]; opts[i] = opts[j]; opts[j] = t; }
+  return { a:a, b:b, op:op, ans:ans, opts:opts };
+}
+
+function renderQ(){
+  st.q = makeQ();
+  el('qText').textContent = st.q.a + ' ' + st.q.op + ' ' + st.q.b + ' = ?';
+  var box = el('opts');
+  box.innerHTML = '';
+  st.q.opts.forEach(function(v){
+    var b = document.createElement('button');
+    b.className = 'opt';
+    b.type = 'button';
+    b.textContent = String(v);
+    b.onclick = function(){ answer(v, b); };
+    box.appendChild(b);
+  });
+  el('flash').textContent = '';
+  el('flash').className = 'flash';
+  st.locked = false;
+}
+
+function answer(v, btn){
+  if (st.locked || !st.started) return;
+  st.locked = true;
+  var good = (v === st.q.ans);
+  if (good) { st.correct++; btn.classList.add('good'); el('flash').className = 'flash good'; el('flash').textContent = 'Nice!'; }
+  else {
+    st.wrong++; btn.classList.add('bad');
+    el('flash').className = 'flash bad'; el('flash').textContent = 'Answer: ' + st.q.ans;
+    var kids = el('opts').children;
+    for (var i = 0; i < kids.length; i++) { if (Number(kids[i].textContent) === st.q.ans) kids[i].classList.add('good'); }
+  }
+  el('hudScore').textContent = st.correct + ' correct';
+  setTimeout(function(){ if (st.started) renderQ(); }, good ? 260 : 700);
+}
+
+function tick(){
+  st.left -= 0.1;
+  if (st.left <= 0) { st.left = 0; finish(); return; }
+  el('hudTime').textContent = Math.ceil(st.left) + 's';
+  el('bar').style.width = Math.max(0, (st.left / ROUND_SECONDS) * 100) + '%';
+}
+
+function start(){
+  st.correct = 0; st.wrong = 0; st.left = ROUND_SECONDS; st.started = true;
+  el('hudTime').textContent = ROUND_SECONDS + 's';
+  el('hudScore').textContent = '0 correct';
+  el('bar').style.width = '100%';
+  show('scrPlay');
+  renderQ();
+  if (st.timer) clearInterval(st.timer);
+  st.timer = setInterval(tick, 100);
+}
+
+function finish(){
+  st.started = false;
+  if (st.timer) { clearInterval(st.timer); st.timer = null; }
+  show('scrEnd');
+  el('endScore').textContent = st.correct;
+  el('endLine').textContent = 'correct · ' + st.wrong + ' wrong';
+  el('endErr').classList.add('hide');
+  el('endNote').textContent = '';
+  el('ePoints').textContent = '…';
+  if (DEMO) {
+    el('ePoints').textContent = '+0';
+    el('eTotal').textContent = '—';
+    el('endNote').textContent = 'Preview mode — this round is not saved.';
+    return;
+  }
+  var t = token();
+  if (!t) {
+    el('ePoints').textContent = '—';
+    el('eTotal').textContent = '—';
+    el('endErr').textContent = 'You are not signed in. Open your page and sign in first.';
+    el('endErr').classList.remove('hide');
+    return;
+  }
+  api('apiGameScore', t, GAME, st.correct, st.wrong, ROUND_SECONDS).then(function(r){
+    if (!r || !r.ok) {
+      el('ePoints').textContent = '—';
+      el('eTotal').textContent = '—';
+      el('endErr').textContent = (r && r.error === 'not_available') ? 'This game is not open yet.' : 'Could not save your score. Try again.';
+      el('endErr').classList.remove('hide');
+      return;
+    }
+    st.best = r.best || st.correct;
+    st.points = r.pointsTotal || 0;
+    el('ePoints').textContent = '+' + (r.points || 0);
+    el('eTotal').textContent = st.points;
+    if (!r.points) el('endNote').textContent = 'You already got the points for today. Beat your best tomorrow!';
+    el('sBest').textContent = st.best;
+    el('sPoints').textContent = st.points;
+  }).catch(function(){
+    el('ePoints').textContent = '—';
+    el('eTotal').textContent = '—';
+    el('endErr').textContent = 'Connection problem. Your score was not saved.';
+    el('endErr').classList.remove('hide');
+  });
+}
+
+function loadInfo(){
+  if (DEMO) {
+    el('startNote').textContent = 'Preview mode — nothing is saved.';
+    el('btnStart').textContent = 'Start preview';
+    return;
+  }
+  var t = token();
+  if (!t) {
+    el('startErr').textContent = 'You are not signed in. Open your page and sign in first.';
+    el('startErr').classList.remove('hide');
+    el('btnStart').disabled = true;
+    return;
+  }
+  api('apiGameInfo', t, GAME).then(function(r){
+    if (!r || !r.ok) {
+      el('startErr').textContent = (r && r.error === 'not_available') ? 'This game is not open yet.' : 'Could not load your game. Try again later.';
+      el('startErr').classList.remove('hide');
+      el('btnStart').disabled = true;
+      return;
+    }
+    st.best = r.best || 0;
+    st.points = r.points || 0;
+    el('sBest').textContent = st.best;
+    el('sPoints').textContent = st.points;
+  }).catch(function(){
+    el('startErr').textContent = 'Connection problem. Try again.';
+    el('startErr').classList.remove('hide');
+  });
+}
+
+el('btnStart').onclick = start;
+el('btnAgain').onclick = start;
+loadInfo();
+</script>
+</body>
+</html>
