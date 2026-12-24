@@ -301,7 +301,7 @@ function screenList(){
         (a.due ? '<div class="muted" style="margin-top:6px">آخر ميعاد: ' + esc(a.due) + '</div>' : '') +
         '<div style="height:12px"></div>' +
         (String(a.kind||'') === 'exam'
-          ? (a.done ? '<div class="muted">النتيجة عند مس نسمة.</div>' + repBtn(a) : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الامتحان</button>')
+          ? (a.done ? (hid ? '<div class="muted">النتيجة عند مس نسمة.</div>' + repBtn(a) : '<button class="btn ghost" onclick="screenResult(\'' + a.submissionId + '\')">شوف نتيجتك</button>') : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الامتحان</button>')
           : (a.done
             ? ((hid ? '<div class="muted">تم التسليم · النتيجة عند مس نسمة.</div>' + repBtn(a) : '<button class="btn ghost" onclick="screenResult(\'' + a.submissionId + '\')">شوف نتيجتك</button>') + (a.retake ? '<div style="height:8px"></div><button class="btn" onclick="openAssign(\'' + a.id + '\')">حل تاني</button>' : ''))
             : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الواجب</button>')) +
@@ -588,10 +588,6 @@ function submitAll(auto){
     try{ localStorage.removeItem('ans_' + asg); }catch(e){}
     S.submitting = false;
     if(r.hidden){ screenReportGate(r.submissionId, asg); return; }
-    if(S.examMode){
-      render('<div class="card" style="text-align:center"><div style="font-size:34px">✅</div><div style="font-weight:800;margin-top:8px">تم التسليم</div><div class="muted" style="margin-top:6px">إجاباتك وصلت. النتيجة عند مس نسمة.</div><div style="height:12px"></div><button class="btn" onclick="screenList()">رجوع</button></div>');
-      return;
-    }
     screenResult(r.submissionId);
   }).catch(function(){ submitFailed('مشكلة في الاتصال'); });
 }
