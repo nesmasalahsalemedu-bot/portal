@@ -3,6 +3,7 @@
    without changing any app logic. Names, titles and questions stay as written. */
 (function(){
   var D = {
+  "أولى ثانوي بكالوريا": "Sec 1 — Baccalaureate",
   "اكتب اسمك زي ما سجلت": "Type your name as you registered",
   "4 أرقام": "4 digits",
 "مس نسمة · ماث": "Nesma's Math",
@@ -359,14 +360,16 @@
             for (var j=0;j<m.addedNodes.length;j++){
               var nd = m.addedNodes[j];
               if (nd.nodeType === 3) { var nv = tr(nd.nodeValue); if (nv !== nd.nodeValue) nd.nodeValue = nv; }
-              else if (nd.nodeType === 1) walk(nd);
+              else if (nd.nodeType === 1) { walk(nd); fixAttrs(nd); }
             }
           } else if (m.type === 'characterData') {
             var n2 = m.target, nv2 = tr(n2.nodeValue);
             if (nv2 !== n2.nodeValue) n2.nodeValue = nv2;
+          } else if (m.type === 'attributes') {
+            fixAttrs(m.target);
           }
         }
-      }).observe(document.body, {childList:true, subtree:true, characterData:true});
+      }).observe(document.body, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['placeholder','title','aria-label']});
     } catch(e){}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
