@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>امتحان الفصل الرابع — Mrs Nesma</title>
+<style>
+:root{--p:#6C3AA6;--p2:#8E5BC8;--bg:#F6F3FB;--ink:#241B35;--mut:#6E6480;--ok:#1E9E6A;--bad:#D94A4A;--card:#fff;--line:#E7E0F2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.6}
+header{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:16px 16px 20px;border-radius:0 0 20px 20px}
+header h1{margin:0;font-size:19px;line-height:1.4}
+header p{margin:6px 0 0;font-size:13px;opacity:.9}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+.bar{height:8px;background:#E4DCF2;border-radius:8px;overflow:hidden;margin:14px 0 6px}
+.bar>i{display:block;height:100%;width:0;background:var(--p);transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.qnum{font-size:12px;color:var(--mut);margin-bottom:6px}
+.qtext{font-size:17px;font-weight:600}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:10px;font:inherit;cursor:pointer;color:inherit}
+.opt:active{transform:scale(.995)}
+.opt.correct{border-color:var(--ok);background:#EAF7F1}
+.opt.wrong{border-color:var(--bad);background:#FDECEC}
+.opt[disabled]{opacity:.95}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:15px}
+.fb.ok{background:#EAF7F1;border:1px solid #BFE6D3}
+.fb.no{background:#FDECEC;border:1px solid #F3C9C9}
+.fb b{display:block;margin-bottom:4px}
+.btn{display:block;width:100%;background:var(--p);color:#fff;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:700;margin-top:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+.hide{display:none}
+.score{text-align:center;font-size:46px;font-weight:800;color:var(--p);margin:6px 0}
+.wrongItem{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;font-size:15px}
+.wrongItem .a{color:var(--ok);font-weight:700}
+.foot{text-align:center;color:var(--mut);font-size:12px;padding:18px 0 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="hTitle"></h1>
+  <p id="hSub"></p>
+</header>
+<div class="wrap">
+  <div id="quiz">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="meta"><span id="counter"></span><span id="scoreLive"></span></div>
+    <div class="card" id="qcard"></div>
+    <button class="btn hide" id="nextBtn" onclick="next()">التالي</button>
+  </div>
+  <div id="result" class="hide">
+    <div class="card">
+      <div style="text-align:center;font-size:14px;color:var(--mut)">نتيجتك</div>
+      <div class="score" id="finalScore"></div>
+      <div style="text-align:center" id="finalLine"></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:4px">الأسئلة اللي غلطت فيها</div>
+      <div id="wrongList"></div>
+    </div>
+    <button class="btn" onclick="restart()">أعيد من الأول</button>
+  </div>
+  <div class="foot">Mrs Nesma · Math made simple, step by step</div>
+</div>
+<script>
+var D = {"title": "الفصل الأول — مدخل إلى التعليم الإلكتروني", "sub": "التعليم الإلكتروني · دبلومة عامة · جامعة القاهرة", "tf": [{"t": "ي عرف التعليم الإلكتروني بشعار «تعّلم في أي وقت ،وأي مكان ،وبأي وسيط ،وبأي سرعة».", "a": "صح", "w": "هذا هو الشعار الذي ُي عَّر ف به التعليم الإلكتروني في الفصل", "p": "9"}, {"t": "التعليم المعتمد على الحاسوب ( )Computer-basedهو ما يتم عبر الشبكة وتطبيقاتها مثل البريد الإلكتروني ومؤتمرات الفيديو.", "a": "خطأ", "w": "هذا هو المعتمد على الإنترنت ( ،)Internet-basedأما المعتمد على الحاسوب فهو التعليم ببرمجيات الحاسوب وشرحها وتمارينها ومتابعتها .ص", "p": ""}, {"t": "0 3اتفق الباحثون على تعريف شامل واحد للتعليم الإلكتروني.", "a": "خطأ", "w": "التعريفات لم تتفق؛ لأن كل تعريف نظر من زاوية اهتمامه وتخصصه", "p": "11"}, {"t": "يمكن تعريف التعليم الإلكتروني كطريقة تدريس ،ويمكن تعريفه أيًض ا كنظام.", "a": "صح", "w": "الفصل يعرض الاتجاهين :طريقة تدريس ،ومنظومة تعليمية", "p": "12"}, {"t": "في التعليم التقليدي يكون الطالب محور العملية التعليمية.", "a": "خطأ", "w": "الإلكتروني هو الذي يجعل الطالب محور العملية ،أما التقليدي فإنتاج المعرفة والمعلم أساسه", "p": "13"}, {"t": "التغذية الراجعة في التعليم الإلكتروني فورية ،بينما ليس لها دور رئيسي في التعليم التقليدي.", "a": "صح", "w": "من فروق الفصل بين النمطين", "p": "14"}, {"t": "التعليم الإلكتروني يحتاج في البداية إلى بنية تحتية وتدريب ،بخلاف التعليم التقليدي.", "a": "صح", "w": "فرق التكلفة :الإلكتروني يكّل ف في البداية ثم ينخفض على المدى الطويل", "p": "14"}, {"t": "استخدام البيئات الافتراضية في التجارب المعملية يحقق أماًن ا أعلى وتكلفة أقل.", "a": "صح", "w": "من خصائص التعليم الإلكتروني", "p": "15"}, {"t": "الفوائد التربوية هي ما يكسبه التعليم الإلكتروني للطالب والمؤسسة ،أما المميزات فهي أثر التعلم على الناس.", "a": "خطأ", "w": "العكس هو الصحيح :المميزات ما يكسبه للطالب والمؤسسة ،والفوائد أقرب إلى أثر التعلم على الناس", "p": "20"}, {"t": "من المميزات الخاصة بالتعليم غير المتزامن :المرونة ،وتنوع المصادر ،والتقييم الفوري ،وجو من الخصوصية.", "a": "صح", "w": "الفصل يخّص هذه المميزات بغير المتزامن", "p": "19"}, {"t": "يقتصر التعليم الإلكتروني على ستة أنواع.", "a": "خطأ", "w": "الأنواع سبعة :غير المتزامن ،المتزامن ،المدمج ،الثابت ،التكيفي ،التفاعلي ،القائم على التعاون", "p": "24"}, {"t": "التعليم غير المتزامن يشترط وجود المعلم والطالب في وقت واحد.", "a": "خطأ", "w": "غير المتزامن لا يشترط وجودهما في وقت واحد ،بل يتيح المحتوى في أي وقت", "p": "24"}, {"t": "التعليم المدمج ( )Blendedيدمج التعلم الإلكتروني مع الصفي ،فهو ليس بديًل ا كامًل ا ولا صفًي ا خالًص ا.", "a": "صح", "w": "أنشطة على المنصة في المنزل وأخرى في الفصل", "p": "26"}, {"t": "التعليم الثابت ( )Fixedيعيد تصميم المادة لكل متعلم على حدة.", "a": "خطأ", "w": "الثابت محتواه لا يتغير ولا يتكيف مع تفضيلات المتعلمين؛ والتكيفي هو الذي يعيد التصميم لكل متعلم", "p": "26"}, {"t": "معوقات التعليم الإلكتروني ست مجموعات ،وهي أحكام نهائية تمنع تطبيقه.", "a": "خطأ", "w": "هي معوقات تحول دون توظيفه في أفضل صورة ،أي مشكلات قابلة للمعالجة بالتجهيز والتدريب والتوعية", "p": "28"}], "mcq": [{"t": "تقديم المحتوى التعليمي بشرحه وتمارينه ومتابعته ،في الفصل أو عن بعد ،ببرامج متقدمة أو عبر الإنترنت» تعريف للتعليم الإلكتروني", "o": ["طريقة تدريس", "نظاًم ا", "مشروًع ا تجارًي ا", "سياسة تعليمية"], "c": 0, "w": "هذا هو الاتجاه الأول في مفهوم التعليم الإلكتروني", "p": "12"}, {"t": "يشير التعريف الجامع (ص  )13إلى أن التعليم الإلكتروني يتيح:", "o": ["تفاعًل ا نشًط ا مع المحتوى ومع المعلم ومع الأقران", "تفاعًل ا مع المحتوى فقط", "تفاعًل ا مع المعلم فقط", "لا تفاعل على الإطلاق"], "c": 0, "w": "نص التعريف الجامع في الفصل", "p": "13"}, {"t": "أهم فرق في الثقافة بين التعليم الإلكتروني والتقليدي أن:", "o": ["الإلكتروني ثقافة رقمية والطالب محور العملية ،والتقليدي إنتاج", "الإلكتروني يعتمد على الحفظ", "التقليدي يجعل الطالب محور العملية", "لا فرق بينهما في الثقافة"], "c": 0, "w": "أول فروق الفصل بين النمطين", "p": "13"}, {"t": "المحتوى في التعليم الإلكتروني مقابل التقليدي:", "o": ["وسائط متعددة مقابل كتاب مطبوع", "كتاب مطبوع مقابل وسائط متعددة", "وسائط متعددة في الاثنين", "لا محتوى في الإلكتروني"], "c": 0, "w": "من فروق الفصل", "p": "14"}, {"t": "أي العبارات التالية من خصائص التعليم الإلكتروني؟", "o": ["توسيع نطاق التعليم لفئات المجتمع المختلفة", "قصر التعليم على فئة عمرية واحدة", "الالتزام بوقت ومكان محددين", "الاعتماد على الكتاب المطبوع وحده"], "c": 0, "w": "من الخصائص المذكورة في الفصل", "p": "16"}, {"t": "كم عدد مميزات التعليم الإلكتروني كما وردت في الفصل؟", "o": ["ثمانية", "أربعة", "ستة", "عشرة"], "c": 0, "w": "الفصل يعدد ثماني مميزات", "p": "17"}, {"t": "لماذا ُي عد إنعاش التجارة الإلكترونية من مميزات التعليم الإلكتروني؟", "o": ["لأن التعليم الإلكتروني نفسه أصبح سوًق ا ووسيلة لترويج البرامج", "لأنه يقلل عدد الطلاب", "لأنه يلغي الحاجة إلى المعلم", "لأنه يمنع تحديث المحتوى"], "c": 0, "w": "تعليل الفصل لهذه الميزة", "p": "19"}, {"t": "أي مما يلي من الفوائد التربوية للتعليم الإلكتروني؟", "o": ["تحوير طريقة التدريس حسب نمط المتعلم", "بناء مجتمعات التعلم", "إنعاش التجارة الإلكترونية", "تقليل التكلفة"], "c": 0, "w": "بناء مجتمعات التعلم وإنعاش التجارة وتقليل التكلفة من المميزات ،لا من الفوائد التربوية", "p": "21"}, {"t": "من أدوات التعليم غير المتزامن:", "o": ["البريد الإلكتروني ،والقوائم البريدية ،ومجموعات النقاش،", "اللوح الأبيض ،والفصول الافتراضية ،ومؤتمرات الفيديو", "غرف الدردشة فقط", "المؤتمرات المرئية المباشرة"], "c": 0, "w": "وهذا وفق التصحيح؛ الكتاب بّد ل العنوانين في ص  24و .25", "p": "24"}, {"t": "النوع الذي يجمع بين أنشطة على المنصة في المنزل وأخرى في الفصل هو:", "o": ["المدمج (Blended)", "الثابت", "التكيفي", "التعاوني"], "c": 0, "w": ")Blendedتعريف المدمج في الفصل", "p": "26"}, {"t": "النوع الذي يعيد تصميم المادة لكل متعلم حسب أدائه وأهدافه وقدراته هو:", "o": ["التكيفي", "الثابت", "المتزامن", "المدمج"], "c": 0, "w": "أكثر ما يختلط على الطلاب :الثابت مقابل التكيفي", "p": "27"}, {"t": "التعليم التفاعلي يعني:", "o": ["اتصاًل ا ثنائي الاتجاه بين الطالب والمدرس", "مجموعات تتعلم مًع ا", "محتوى لا يتغير", "تعلًم ا عن بعد دون اتصال"], "c": 0, "w": "تعريف التفاعلي في الفصل", "p": "27"}, {"t": "من معوقات المعلم:", "o": ["نقص المهارات ،وضعف الدعم التدريجي ،والتخوف من تغّي ر", "ضعف الإلمام بالتقنيات", "صعوبة التخطيط الاستراتيجي", "صعوبة التقويم والخصوصية"], "c": 0, "w": "معوقات المعلم كما في الفصل", "p": "29"}, {"t": "من معوقات الطالب:", "o": ["ضعف الإلمام بالتقنيات ،وحاجته إلى رغبة ذاتية في التعلم", "ارتفاع تكلفة البرمجيات", "ضعف وعي المجتمع", "تراجع التواصل وفقدان الحوار"], "c": 0, "w": "معوقات الطالب كما في الفصل", "p": "30"}, {"t": "من معوقات الإدارة:", "o": ["صعوبة التخطيط الاستراتيجي ،وضعف وعي المجتمع", "نقص المهارات", "ضعف الشبكات", "الأمانة العلمية والخصوصية"], "c": 0, "w": "معوقات الإدارة كما في الفصل", "p": "32"}]};
+document.getElementById('hTitle').textContent = D.title;
+document.getElementById('hSub').textContent = D.sub;
+var QS = [];
+D.tf.forEach(function(q){ QS.push({type:'tf', text:q.t, opts:['صح','خطأ'], correct:(q.a==='صح'?0:1), why:q.w, page:q.p}); });
+D.mcq.forEach(function(q){ QS.push({type:'mcq', text:q.t, opts:q.o, correct:q.c, why:q.w, page:q.p}); });
+var i=0, right=0, wrongs=[], answered=false;
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function draw(){
+  answered=false;
+  var q=QS[i];
+  document.getElementById('counter').textContent = 'سؤال ' + (i+1) + ' من ' + QS.length;
+  document.getElementById('prog').style.width = ((i)/QS.length*100) + '%';
+  document.getElementById('scoreLive').textContent = 'صح: ' + right;
+  var h = '<div class="qnum">' + (q.type==='tf' ? 'صح / خطأ' : 'اختيار من متعدد') + (q.page? ' · ص ' + esc(q.page) : '') + '</div>' +
+          '<div class="qtext">' + esc(q.text) + '</div>';
+  q.opts.forEach(function(o,k){
+    h += '<button class="opt" data-k="'+k+'" onclick="pick('+k+')">' + esc(o) + '</button>';
+  });
+  h += '<div id="fb"></div>';
+  document.getElementById('qcard').innerHTML = h;
+  document.getElementById('nextBtn').classList.add('hide');
+  document.getElementById('nextBtn').textContent = (i===QS.length-1) ? 'شوف النتيجة' : 'التالي';
+}
+function pick(k){
+  if(answered) return;
+  answered=true;
+  var q=QS[i];
+  var ok = (k===q.correct);
+  if(ok) right++; else wrongs.push({q:q, given:q.opts[k]});
+  var btns=document.querySelectorAll('#qcard .opt');
+  btns.forEach(function(b,idx){
+    b.disabled=true;
+    if(idx===q.correct) b.classList.add('correct');
+    if(idx===k && !ok) b.classList.add('wrong');
+  });
+  var fb=document.getElementById('fb');
+  fb.className='fb '+(ok?'ok':'no');
+  fb.innerHTML = '<b>' + (ok?'✅ صح':'❌ غلط — الصح: ' + esc(q.opts[q.correct])) + '</b>' + esc(q.why) + (q.page? ' <span style="color:#6E6480">(ص '+esc(q.page)+')</span>':'');
+  document.getElementById('nextBtn').classList.remove('hide');
+  document.getElementById('scoreLive').textContent = 'صح: ' + right;
+}
+function next(){
+  if(i < QS.length-1){ i++; draw(); window.scrollTo(0,0); }
+  else finish();
+}
+function finish(){
+  document.getElementById('quiz').classList.add('hide');
+  var res=document.getElementById('result'); res.classList.remove('hide');
+  var pct = Math.round(right/QS.length*100);
+  document.getElementById('finalScore').textContent = pct + '%';
+  document.getElementById('finalLine').innerHTML = 'جاوبت <b>' + right + '</b> صح من <b>' + QS.length + '</b>' +
+     (pct>=80?' — ممتاز 👏':(pct>=60?' — كويس، راجعي الغلط':' — محتاجة مراجعة'));
+  var wl=document.getElementById('wrongList');
+  if(!wrongs.length){ wl.innerHTML = '<div style="color:#1E9E6A;font-weight:700">مفيش ولا غلطة 🎉</div>'; }
+  else {
+    wl.innerHTML = wrongs.map(function(w){
+      return '<div class="wrongItem"><div style="font-weight:600">' + esc(w.q.text) + '</div>' +
+             '<div>إجابتك: <span style="color:#D94A4A">' + esc(w.given) + '</span> · الصح: <span class="a">' + esc(w.q.opts[w.q.correct]) + '</span></div>' +
+             '<div style="color:#6E6480">' + esc(w.q.why) + (w.q.page? ' (ص '+esc(w.q.page)+')':'') + '</div></div>';
+    }).join('');
+  }
+  window.scrollTo(0,0);
+}
+function restart(){ i=0; right=0; wrongs=[]; document.getElementById('result').classList.add('hide'); document.getElementById('quiz').classList.remove('hide'); draw(); window.scrollTo(0,0); }
+draw();
+</script>
+</body>
+</html>
