@@ -3,6 +3,11 @@
    without changing any app logic. Names, titles and questions stay as written. */
 (function(){
   var D = {
+  "لسه": "Not started",
+  "حليت": "Solved",
+  "متأخر": "Late",
+  "سلّمت": "Submitted",
+  "خلصت": "Done",
   "عام": "General",
   "الامتحان اللي جاي مش امتحان جديد عليك — ده امتحان على الحاجات اللي غلطت فيها بس، عشان تثبّتها. قبل الامتحان في شرح قصير لكل حتة.": "The next exam is not new material. It covers only what you got wrong, so it sticks. Before it, a short explanation for each part.",
   "شرح قصير للحتة اللي غلطت فيها. اقراه قبل الامتحان التاني.": "A short explanation of the part you got wrong. Read it before the next exam.",
