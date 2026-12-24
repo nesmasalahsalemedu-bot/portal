@@ -3,6 +3,11 @@
    without changing any app logic. Names, titles and questions stay as written. */
 (function(){
   var D = {
+  "رياضيات": "Math",
+  "ساينس": "Science",
+  "الجبر والتحليل": "Algebra and Factorization",
+  "جاوب وبعدها اضغط تسليم": "Answer, then press Submit",
+  "جاوب وبعدها اضغط تسليم. الوقت بيعدي.": "Answer, then press Submit. The timer is running.",
   "لسه": "Not started",
   "حليت": "Solved",
   "متأخر": "Late",
