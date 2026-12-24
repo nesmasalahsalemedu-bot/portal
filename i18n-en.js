@@ -3,6 +3,11 @@
    without changing any app logic. Names, titles and questions stay as written. */
 (function(){
   var D = {
+  "عام": "General",
+  "الامتحان اللي جاي مش امتحان جديد عليك — ده امتحان على الحاجات اللي غلطت فيها بس، عشان تثبّتها. قبل الامتحان في شرح قصير لكل حتة.": "The next exam is not new material. It covers only what you got wrong, so it sticks. Before it, a short explanation for each part.",
+  "شرح قصير للحتة اللي غلطت فيها. اقراه قبل الامتحان التاني.": "A short explanation of the part you got wrong. Read it before the next exam.",
+  "راجع الفكرة الأساسية للمهارة دي قبل ما تحل": "Review the core idea of this skill before you solve again.",
+  "وقت الحل": "Time taken",
   "أولى ثانوي بكالوريا": "Sec 1 — Baccalaureate",
   "اكتب اسمك زي ما سجلت": "Type your name as you registered",
   "4 أرقام": "4 digits",
@@ -274,6 +279,12 @@
     ['بريب','Prep'],
   ];
   var RULES = [
+    [/^(\d+) من (\d+)$/, '$1 of $2'],
+    [/^وقت الحل:\s*(.*)$/, 'Time taken: $1'],
+    [/^إجابتك:\s*(.*?)\s*·\s*الصح:\s*(.*)$/, 'Your answer: $1 · Correct: $2'],
+    [/^(\d+)\s*غلط$/, '$1 wrong'],
+    [/^(\d+)\)\s*اقرأ الشرح الأول$/, '$1) Read the explanation first'],
+    [/^(\d+)\s*ث$/, '$1 sec'],
     [/^اكتب الحاجة اللي مش عارف تحلها.*$/, 'Type what you cannot solve and the platform prepares an explanation, a worked example and a question for you.'],
     [/^جريد\s*6$/, 'Grade 6'],
     [/^جريد\s*3$/, 'Grade 3'],
