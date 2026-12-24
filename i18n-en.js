@@ -3,6 +3,8 @@
    without changing any app logic. Names, titles and questions stay as written. */
 (function(){
   var D = {
+  "اكتب اسمك زي ما سجلت": "Type your name as you registered",
+  "4 أرقام": "4 digits",
 "مس نسمة · ماث": "Nesma's Math",
 "مس نسمة": "Ms Nesma",
 "أهلاً": "Welcome",
@@ -237,19 +239,37 @@
 "تقرير الطالب": "Student report"
 };
   var FRAG = [
+    ['على اللي غلطت فيه','on what you got wrong'],
+    ['ريبورت الأخطاء','Mistakes report'],
+    ['مراجعة مستنياك','revision waiting for you'],
+    ['محاولة واحدة','one attempt'],
     ['إنترناشونال','International'],
-    ['الرياضيات','Math'],
     ['تحليل أدائي','My performance'],
+    ['باقي الوحدة','rest of the unit'],
+    ['واجباتك في','Your homework in'],
+    ['قول مشكلتك','Tell me your problem']
+    ['الرياضيات','Math'],
+    ['ناشيونال','National'],
+    ['الثلاثاء','Tue'],
+    ['الأربعاء','Wed'],
+    ['مس نسمة','Ms Nesma'],
+    ['الاثنين','Mon'],
+    ['الاتنين','Mon'],
     ['جريد ٣','Grade 3'],
     ['جريد ٦','Grade 6'],
-    ['ريبورت الأخطاء','Mistakes report'],
-    ['واجباتك في','Your homework in'],
-    ['مس نسمة','Ms Nesma'],
-    ['درجة','mark'],
+    ['الخميس','Thu'],
+    ['الجمعة','Fri'],
+    ['الوحدة','Unit'],
     ['دقيقة','min'],
     ['ثانية','sec'],
     ['سلّمت','Submitted'],
-    ['قول مشكلتك','Tell me your problem']
+    ['السبت','Sat'],
+    ['الأحد','Sun'],
+    ['درجة','mark'],
+    ['شامل','comprehensive'],
+    ['واجب','Homework'],
+    ['جريد','Grade'],
+    ['بريب','Prep'],
   ];
   var RULES = [
     [/^اكتب الحاجة اللي مش عارف تحلها.*$/, 'Type what you cannot solve and the platform prepares an explanation, a worked example and a question for you.'],
