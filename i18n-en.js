@@ -256,6 +256,7 @@
 };
   var FRAG = [
 
+    ['جاوب وبعدها اضغط تسليم','Answer, then press Submit'],
     ['من أول ما تدوس «ابدأ»','from the moment you press "Start"'],
     ['بس، والوقت مش بيقف','only, and the timer does not stop'],
     ['على اللي غلطت فيه','on what you got wrong'],
@@ -277,6 +278,7 @@
     ['الاثنين','Mon'],
     ['الاتنين','Mon'],
     ['رياضيات','Math'],
+    [' mark ·',' marks ·'],
     ['جريد ٣','Grade 3'],
     ['جريد ٦','Grade 6'],
     ['الخميس','Thu'],
