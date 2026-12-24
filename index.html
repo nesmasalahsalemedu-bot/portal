@@ -244,6 +244,16 @@ function mediaCard_(list){
     '<div style="height:8px"></div>' + btn +
     '</div>';
 }
+
+var PDF_BY_ASSIGN = {
+  'as_p2_u3_hw': 'media/Prep2-Unit3-Homework-9ba22396.pdf',
+  'as_p2_u3_exam': 'media/Prep2-Unit3-Exam-113c5b5c.pdf'
+};
+function pdfLink(id){
+  var p = PDF_BY_ASSIGN[String(id)];
+  if(!p) return '';
+  return '<div style="margin-top:8px"><a class="btn ghost small" href="' + p + '" target="_blank" rel="noopener">Quiz paper (PDF)</a></div>';
+}
 function screenList(){
   who();
   Promise.all([api('apiMyAssignments', S.token), api('apiAskCount', S.token), api('apiRevCount', S.token), api('apiMessageCount', S.token), api('apiMyStars', S.token)]).then(function(res){
@@ -323,10 +333,10 @@ function screenList(){
         (a.due ? '<div class="muted" style="margin-top:6px">آخر ميعاد: ' + esc(a.due) + '</div>' : '') +
         '<div style="height:12px"></div>' +
         (String(a.kind||'') === 'exam'
-          ? (a.done ? (hid ? '<div class="muted">النتيجة عند مس نسمة.</div>' + repBtn(a) : '<button class="btn ghost" onclick="screenResult(\'' + a.submissionId + '\')">شوف نتيجتك</button>') : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الامتحان</button>')
+          ? (a.done ? (hid ? '<div class="muted">النتيجة عند مس نسمة.</div>' + repBtn(a) : '<button class="btn ghost" onclick="screenResult(\'' + a.submissionId + '\')">شوف نتيجتك</button>') : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الامتحان</button>' + pdfLink(a.id))
           : (a.done
             ? ((hid ? '<div class="muted">تم التسليم · النتيجة عند مس نسمة.</div>' + repBtn(a) : '<button class="btn ghost" onclick="screenResult(\'' + a.submissionId + '\')">شوف نتيجتك</button>') + (a.retake ? '<div style="height:8px"></div><button class="btn" onclick="openAssign(\'' + a.id + '\')">حل تاني</button>' : ''))
-            : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الواجب</button>')) +
+            : '<button class="btn" onclick="openAssign(\'' + a.id + '\')">ابدأ الواجب</button>' + pdfLink(a.id))) +
         '</div>';
     });
     var doneList = listShown.filter(function(a){ return a.done && !a.resultHidden && a.percent != null; });
