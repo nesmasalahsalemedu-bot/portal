@@ -240,6 +240,7 @@
 "تقرير الطالب": "Student report"
 };
   var FRAG = [
+
     ['على اللي غلطت فيه','on what you got wrong'],
     ['ريبورت الأخطاء','Mistakes report'],
     ['مراجعة مستنياك','revision waiting for you'],
@@ -248,7 +249,7 @@
     ['تحليل أدائي','My performance'],
     ['باقي الوحدة','rest of the unit'],
     ['واجباتك في','Your homework in'],
-    ['قول مشكلتك','Tell me your problem']
+    ['قول مشكلتك','Tell me your problem'],
     ['الرياضيات','Math'],
     ['ناشيونال','National'],
     ['الثلاثاء','Tue'],
