@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الفصل الثاني — بيئات وأساليب التعليم الإلكتروني — Mrs Nesma</title>
+<style>
+:root{--p:#6C3AA6;--p2:#8E5BC8;--bg:#F6F3FB;--ink:#241B35;--mut:#6E6480;--ok:#1E9E6A;--bad:#D94A4A;--card:#fff;--line:#E7E0F2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.6}
+header{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:16px 16px 20px;border-radius:0 0 20px 20px}
+header h1{margin:0;font-size:19px;line-height:1.4}
+header p{margin:6px 0 0;font-size:13px;opacity:.9}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+.bar{height:8px;background:#E4DCF2;border-radius:8px;overflow:hidden;margin:14px 0 6px}
+.bar>i{display:block;height:100%;width:0;background:var(--p);transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.qnum{font-size:12px;color:var(--mut);margin-bottom:6px}
+.qtext{font-size:17px;font-weight:600}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:10px;font:inherit;cursor:pointer;color:inherit}
+.opt:active{transform:scale(.995)}
+.opt.correct{border-color:var(--ok);background:#EAF7F1}
+.opt.wrong{border-color:var(--bad);background:#FDECEC}
+.opt[disabled]{opacity:.95}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:15px}
+.fb.ok{background:#EAF7F1;border:1px solid #BFE6D3}
+.fb.no{background:#FDECEC;border:1px solid #F3C9C9}
+.fb b{display:block;margin-bottom:4px}
+.btn{display:block;width:100%;background:var(--p);color:#fff;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:700;margin-top:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+.hide{display:none}
+.score{text-align:center;font-size:46px;font-weight:800;color:var(--p);margin:6px 0}
+.wrongItem{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;font-size:15px}
+.wrongItem .a{color:var(--ok);font-weight:700}
+.foot{text-align:center;color:var(--mut);font-size:12px;padding:18px 0 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="hTitle"></h1>
+  <p id="hSub"></p>
+</header>
+<div class="wrap">
+  <div id="quiz">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="meta"><span id="counter"></span><span id="scoreLive"></span></div>
+    <div class="card" id="qcard"></div>
+    <button class="btn hide" id="nextBtn" onclick="next()">التالي</button>
+  </div>
+  <div id="result" class="hide">
+    <div class="card">
+      <div style="text-align:center;font-size:14px;color:var(--mut)">نتيجتك</div>
+      <div class="score" id="finalScore"></div>
+      <div style="text-align:center" id="finalLine"></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:4px">الأسئلة اللي غلطت فيها</div>
+      <div id="wrongList"></div>
+    </div>
+    <button class="btn" onclick="restart()">أعيد من الأول</button>
+  </div>
+  <div class="foot">Mrs Nesma · Math made simple, step by step</div>
+</div>
+<script>
+var D = {"title": "الفصل الثاني — بيئات وأساليب التعليم الإلكتروني", "sub": "التعليم الإلكتروني · دبلومة عامة · جامعة القاهرة", "tf": [{"t": "استراتيجية التعليم والتعلم الإلكتروني إطار لتنظيم عرض المحتوى يلتقي فيه المعلم بالطلاب عبر الإنترنت بأكثر من طريقة وفق طبيعة المقرر ووسائطه ،وقائم على تفاعلات مستمرة بين المحتوى والطالب والمعلم والزملاء.", "a": "صح", "w": "تعريف الاستراتيجية في الفصل .ص 35–33", "p": "35"}, {"t": "التقنية وحدها كافية لصنع التعلم الجيد.", "a": "خطأ", "w": "الفكرة الحاكمة :التقنية وحدها لا تصنع تعلًم ا ،والخطة هي التي تحدد كيف ُت ستخدم ومتى ولماذا .ص 35–33", "p": "35"}, {"t": "للمحاضرة الإلكترونية خمس خصائص :الإتاحة ،والمرونة ،وتحديد الحضور ،والفردية ،والتفاعلية.", "a": "صح", "w": "خصائص المحاضرة الإلكترونية .ص 38–35", "p": "38"}, {"t": "في المناقشة الإلكترونية يقّد م المعلم المحتوى أوًل ا ثم يفتح باب الأسئلة.", "a": "خطأ", "w": "هذا أسلوب المحاضرة؛ في المناقشة المحتوى نفسه ُي بنى بالحوار ودور المعلم ميّس ر لا ملٍق  .ص 41–38", "p": "41"}, {"t": "المحاضرة الإلكترونية تصلح للموضوعات التي تحتمل رأًي ا وتحليًل ا أكثر من الحقائق والمعلومات الجديدة.", "a": "خطأ", "w": "العكس :المحاضرة للحقائق والمعلومات الجديدة ،والمناقشة للموضوعات التي تحتمل رأًي ا وتحليًل ا .ص 41–35", "p": "41"}, {"t": "للمحاضرة الإلكترونية ست خطوات ،تبدأ بالتخطيط وإتاحة الخطة والأهداف وتنتهي بإنهاء المحاضرة بسؤال مرتبط بالموضوع.", "a": "صح", "w": "خطوات المحاضرة الإلكترونية .ص 38–35", "p": "38"}, {"t": "للمناقشة الإلكترونية سبعة إجراءات ،أولها تحديد الهدف.", "a": "صح", "w": "إجراءات المناقشة الإلكترونية .ص 41–38", "p": "41"}, {"t": "من أهميات المناقشة الإلكترونية الدعم الفوري أو المؤجل وتقليل العزلة.", "a": "صح", "w": "ومنها تحسين الفهم في سياق محدد وتحليل الآراء وتقديم البراهين .ص 41–38", "p": "41"}, {"t": "التعلم القائم على المشروعات خمس خطوات ،ومنها أن يحدد المتعلمون الغرض ويعّر فون أنفسهم بعد أن يبّلغهم المعلم بالهدف.", "a": "صح", "w": "خطوات التعلم القائم على المشروعات .ص 44–41", "p": "44"}, {"t": "العصف الذهني الإلكتروني استراتيجية متزامنة تقوم على تقييم الأفكار أوًل ا بأول أثناء توليدها.", "a": "خطأ", "w": "هو استراتيجية غير متزامنة لتوليد أكبر عدد من الأفكار دون تقييم ،ثم ُت قَّي م في النهاية .ص 47–44", "p": "47"}, {"t": "من قواعد العصف الذهني الإلكتروني قبول جميع الأفكار وتسجيلها وعدم انتقاد أي اقتراح.", "a": "صح", "w": "قواعد العصف الذهني .ص 47–44", "p": "47"}, {"t": "من مبادئ العصف الذهني الإلكتروني أن الجودة أهم من الكمية.", "a": "خطأ", "w": "من مبادئه «الكم قبل الكيف» ،والجودة أقل أهمية من الكمية .ص 47–44", "p": "47"}, {"t": "للتكليفات الإلكترونية خمس خطوات ،منها تقسيم المحتوى إلى تكليفات أسبوعية أو شهرية وتحديد الهدف.", "a": "صح", "w": "خطوات التكليفات الإلكترونية .ص 49–47", "p": "49"}, {"t": "من مميزات التكليفات الإلكترونية أنها تحل مشكلة الفروق الفردية وتقّو ي الروح الاجتماعية.", "a": "صح", "w": "ومنها عدالة التحصيل عند الغياب والتعلم الذاتي وتحمل المسؤولية .ص 49–47", "p": "49"}, {"t": "نجاح نظام التعليم الإلكتروني يقتصر على الإعداد المادي ووجود نظام إدارة التعلم (.)LMS", "a": "خطأ", "w": "يشمل التصميم والإعداد العلمي والفني مع مراعاة الأسس التربوية والنفسية والاستناد إلى علم الاتصال ونظريات التعلم .ص 51–49", "p": "51"}], "mcq": [{"t": "استراتيجية التعليم والتعلم الإلكتروني هي:", "o": ["إطار لتنظيم عرض المحتوى يلتقي فيه المعلم بالطلاب عبر", "قائمة بأسماء الأدوات الرقمية", "خطة لرفع درجات الطلاب", "برنامج حاسوبي لإدارة الحضور"], "c": 0, "w": "تعريف الاستراتيجية في الفصل.", "p": ""}, {"t": "الفكرة الحاكمة في الفصل هي:", "o": ["التقنية وحدها لا تصنع تعلًم ا ،والخطة هي التي تحدد كيف", "التقنية الأحدث أفضل استراتيجية", "الاستراتيجية واحدة لكل المقررات", "التفاعل غير ضروري"], "c": 0, "w": "مفتاح فهم الفصل .ص 35–33", "p": "35"}, {"t": "عدد خصائص المحاضرة الإلكترونية:", "o": ["خمس", "ثلاث", "سبع", "ست"], "c": 0, "w": "الإتاحة ،المرونة ،تحديد الحضور ،الفردية ،التفاعلية .ص 38–35", "p": "38"}, {"t": "أي مما يلي ليس من خصائص المحاضرة الإلكترونية؟", "o": ["إلغاء التفاعل", "الإتاحة", "المرونة", "الفردية"], "c": 0, "w": "التفاعلية من خصائصها .ص 38–35", "p": "38"}, {"t": "الخطوة الأولى في المحاضرة الإلكترونية هي:", "o": ["التخطيط وإتاحة الخطة والأهداف", "إنهاء المحاضرة بسؤال", "عرض الوسائط البصرية", "إظهار الحماس"], "c": 0, "w": "خطوات المحاضرة تبدأ بالتخطيط .ص 38–35", "p": "38"}, {"t": "الفرق الجوهري بين المحاضرة والمناقشة الإلكترونية أن:", "o": ["في المناقشة المحتوى نفسه ُي بنى بالحوار ودور المعلم ميّس ر", "المناقشة أطول من المحاضرة", "المحاضرة بلا أهداف", "المناقشة لا تحتاج معلًم ا"], "c": 0, "w": "أهم فرق يوضحه الفصل .ص 41–38", "p": "41"}, {"t": "عدد إجراءات المناقشة الإلكترونية:", "o": ["سبعة", "خمسة", "ستة", "ثمانية"], "c": 0, "w": "منها تحديد الهدف والتوقيت وتهيئة الموضوع وتعزيز التفاعل .ص 41–38", "p": "41"}, {"t": "أول إجراءين في المناقشة الإلكترونية هما:", "o": ["تحديد الهدف ثم تحديد التوقيت والإعلان عنه", "حل المشاكل الفنية ثم التعزيز", "طرح الأسئلة ثم دعم المشاركين", "تهيئة الموضوع ثم تحديد الهدف"], "c": 0, "w": "ترتيب إجراءات المناقشة .ص 41–38", "p": "41"}, {"t": "عدد خطوات التعلم القائم على المشروعات:", "o": ["خمس", "أربع", "ست", "سبع"], "c": 0, "w": "يبدأ بتحديد المعلم للهدف وُي بلغه للمتعلمين .ص 44–41", "p": "44"}, {"t": "العصف الذهني الإلكتروني هو:", "o": ["استراتيجية غير متزامنة لتوليد أكبر عدد من الأفكار دون تقييم،", "استراتيجية متزامنة لتقييم الأفكار أثناء توليدها", "طريقة لتلخيص المحتوى", "اختبار قصير في نهاية الدرس"], "c": 0, "w": "تعريف العصف الذهني الإلكتروني .ص 47–44", "p": "47"}, {"t": "أي مما يلي من قواعد العصف الذهني الإلكتروني؟", "o": ["عدم نسبة الفكرة لشخص بعينه", "نقد الاقتراح الضعيف فوًر ا", "الاقتصار على آراء المتفوقين", "تقييم كل فكرة عند طرحها"], "c": 0, "w": "من قواعد العصف الذهني .ص 47–44", "p": "47"}, {"t": "عدد مميزات التكليفات الإلكترونية:", "o": ["ست", "أربع", "خمس", "سبع"], "c": 0, "w": "منها الفروق الفردية والروح الاجتماعية وعدالة التحصيل عند الغياب .ص 49–47", "p": "49"}, {"t": "من مميزات التكليفات الإلكترونية:", "o": ["عدالة التحصيل عند الغياب", "إلغاء دور المعلم", "الاستغناء عن الأهداف", "منع التعلم الذاتي"], "c": 0, "w": "من مميزات التكليفات الإلكترونية .ص 49–47", "p": "49"}, {"t": "معيارا التمييز بين الاستراتيجيات الإلكترونية هما:", "o": ["عنصر الوقت (متزامن أم لا) وعنصر الدور (ملٍق أم ميّس ر ،متلٍق", "حجم المقرر وعدد الطلاب", "نوع الجهاز المستخدم", "لغة التدريس"], "c": 0, "w": "مفتاح التمييز بين الاستراتيجيات .ص 47–44", "p": "47"}, {"t": "التصميم التعليمي هو:", "o": ["خطوات منطقية وعلمية لتصميم التعلم وإنتاجه وتنفيذه", "برنامج لعرض الشرائح", "طريقة لتسجيل المحاضرات", "أسلوب لتوزيع الدرجات"], "c": 0, "w": "من الأسس النظرية والتصميم التعليمي .ص 51–49", "p": "51"}]};
+document.getElementById('hTitle').textContent = D.title;
+document.getElementById('hSub').textContent = D.sub;
+var QS = [];
+D.tf.forEach(function(q){ QS.push({type:'tf', text:q.t, opts:['صح','خطأ'], correct:(q.a==='صح'?0:1), why:q.w, page:q.p}); });
+D.mcq.forEach(function(q){ QS.push({type:'mcq', text:q.t, opts:q.o, correct:q.c, why:q.w, page:q.p}); });
+var i=0, right=0, wrongs=[], answered=false;
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function draw(){
+  answered=false;
+  var q=QS[i];
+  document.getElementById('counter').textContent = 'سؤال ' + (i+1) + ' من ' + QS.length;
+  document.getElementById('prog').style.width = ((i)/QS.length*100) + '%';
+  document.getElementById('scoreLive').textContent = 'صح: ' + right;
+  var h = '<div class="qnum">' + (q.type==='tf' ? 'صح / خطأ' : 'اختيار من متعدد') + (q.page? ' · ص ' + esc(q.page) : '') + '</div>' +
+          '<div class="qtext">' + esc(q.text) + '</div>';
+  q.opts.forEach(function(o,k){
+    h += '<button class="opt" data-k="'+k+'" onclick="pick('+k+')">' + esc(o) + '</button>';
+  });
+  h += '<div id="fb"></div>';
+  document.getElementById('qcard').innerHTML = h;
+  document.getElementById('nextBtn').classList.add('hide');
+  document.getElementById('nextBtn').textContent = (i===QS.length-1) ? 'شوف النتيجة' : 'التالي';
+}
+function pick(k){
+  if(answered) return;
+  answered=true;
+  var q=QS[i];
+  var ok = (k===q.correct);
+  if(ok) right++; else wrongs.push({q:q, given:q.opts[k]});
+  var btns=document.querySelectorAll('#qcard .opt');
+  btns.forEach(function(b,idx){
+    b.disabled=true;
+    if(idx===q.correct) b.classList.add('correct');
+    if(idx===k && !ok) b.classList.add('wrong');
+  });
+  var fb=document.getElementById('fb');
+  fb.className='fb '+(ok?'ok':'no');
+  fb.innerHTML = '<b>' + (ok?'✅ صح':'❌ غلط — الصح: ' + esc(q.opts[q.correct])) + '</b>' + esc(q.why) + (q.page? ' <span style="color:#6E6480">(ص '+esc(q.page)+')</span>':'');
+  document.getElementById('nextBtn').classList.remove('hide');
+  document.getElementById('scoreLive').textContent = 'صح: ' + right;
+}
+function next(){
+  if(i < QS.length-1){ i++; draw(); window.scrollTo(0,0); }
+  else finish();
+}
+function finish(){
+  document.getElementById('quiz').classList.add('hide');
+  var res=document.getElementById('result'); res.classList.remove('hide');
+  var pct = Math.round(right/QS.length*100);
+  document.getElementById('finalScore').textContent = pct + '%';
+  document.getElementById('finalLine').innerHTML = 'جاوبت <b>' + right + '</b> صح من <b>' + QS.length + '</b>' +
+     (pct>=80?' — ممتاز 👏':(pct>=60?' — كويس، راجعي الغلط':' — محتاجة مراجعة'));
+  var wl=document.getElementById('wrongList');
+  if(!wrongs.length){ wl.innerHTML = '<div style="color:#1E9E6A;font-weight:700">مفيش ولا غلطة 🎉</div>'; }
+  else {
+    wl.innerHTML = wrongs.map(function(w){
+      return '<div class="wrongItem"><div style="font-weight:600">' + esc(w.q.text) + '</div>' +
+             '<div>إجابتك: <span style="color:#D94A4A">' + esc(w.given) + '</span> · الصح: <span class="a">' + esc(w.q.opts[w.q.correct]) + '</span></div>' +
+             '<div style="color:#6E6480">' + esc(w.q.why) + (w.q.page? ' (ص '+esc(w.q.page)+')':'') + '</div></div>';
+    }).join('');
+  }
+  window.scrollTo(0,0);
+}
+function restart(){ i=0; right=0; wrongs=[]; document.getElementById('result').classList.add('hide'); document.getElementById('quiz').classList.remove('hide'); draw(); window.scrollTo(0,0); }
+draw();
+</script>
+</body>
+</html>

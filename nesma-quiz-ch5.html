@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الفصل الخامس — المقرر الإلكتروني — Mrs Nesma</title>
+<style>
+:root{--p:#6C3AA6;--p2:#8E5BC8;--bg:#F6F3FB;--ink:#241B35;--mut:#6E6480;--ok:#1E9E6A;--bad:#D94A4A;--card:#fff;--line:#E7E0F2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.6}
+header{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:16px 16px 20px;border-radius:0 0 20px 20px}
+header h1{margin:0;font-size:19px;line-height:1.4}
+header p{margin:6px 0 0;font-size:13px;opacity:.9}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+.bar{height:8px;background:#E4DCF2;border-radius:8px;overflow:hidden;margin:14px 0 6px}
+.bar>i{display:block;height:100%;width:0;background:var(--p);transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.qnum{font-size:12px;color:var(--mut);margin-bottom:6px}
+.qtext{font-size:17px;font-weight:600}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:10px;font:inherit;cursor:pointer;color:inherit}
+.opt:active{transform:scale(.995)}
+.opt.correct{border-color:var(--ok);background:#EAF7F1}
+.opt.wrong{border-color:var(--bad);background:#FDECEC}
+.opt[disabled]{opacity:.95}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:15px}
+.fb.ok{background:#EAF7F1;border:1px solid #BFE6D3}
+.fb.no{background:#FDECEC;border:1px solid #F3C9C9}
+.fb b{display:block;margin-bottom:4px}
+.btn{display:block;width:100%;background:var(--p);color:#fff;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:700;margin-top:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+.hide{display:none}
+.score{text-align:center;font-size:46px;font-weight:800;color:var(--p);margin:6px 0}
+.wrongItem{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;font-size:15px}
+.wrongItem .a{color:var(--ok);font-weight:700}
+.foot{text-align:center;color:var(--mut);font-size:12px;padding:18px 0 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="hTitle"></h1>
+  <p id="hSub"></p>
+</header>
+<div class="wrap">
+  <div id="quiz">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="meta"><span id="counter"></span><span id="scoreLive"></span></div>
+    <div class="card" id="qcard"></div>
+    <button class="btn hide" id="nextBtn" onclick="next()">التالي</button>
+  </div>
+  <div id="result" class="hide">
+    <div class="card">
+      <div style="text-align:center;font-size:14px;color:var(--mut)">نتيجتك</div>
+      <div class="score" id="finalScore"></div>
+      <div style="text-align:center" id="finalLine"></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:4px">الأسئلة اللي غلطت فيها</div>
+      <div id="wrongList"></div>
+    </div>
+    <button class="btn" onclick="restart()">أعيد من الأول</button>
+  </div>
+  <div class="foot">Mrs Nesma · Math made simple, step by step</div>
+</div>
+<script>
+var D = {"title": "الفصل الخامس — المقرر الإلكتروني", "sub": "التعليم الإلكتروني · دبلومة عامة · جامعة القاهرة", "tf": [{"t": "المقرر الإلكتروني قائم على التكامل بين المادة التعليمية وتكنولوجيا التعليم والتعلم الإلكتروني في تصميمه وإنشائه وتقويمه ،وُي قَّد م عبر برمجيات الحاسوب أو الإنترنت بوسائط متعددة.", "a": "صح", "w": "تعريف المقرر الإلكتروني في الفصل .ص -", "p": ""}, {"t": "من ميزات المقرر الإلكتروني قلة كلفة النشر الإلكتروني عن المطبوع.", "a": "صح", "w": "من ميزاته أيًض ا إتاحة إحصائيات عن التحصيل والتقدم .ص -", "p": ""}, {"t": "المقرر الإلكتروني يزيد الفروق الفردية ولا يعالجها.", "a": "خطأ", "w": "إمكانية دراسته عدة مرات تعالج الفروق الفردية ،ومن ميزاته معالجة الخجل والانطواء .ص -", "p": ""}, {"t": "من أهمية المقرر الإلكتروني للمعلم أنه لا يكرر الشرح ،ويوفر وقته للتوجيه ،ويركز على التغذية الراجعة.", "a": "صح", "w": "ومن أهميته للمؤسسة تقليل تكاليف الطباعة والتخزين وتسريع تحديث المادة .ص -", "p": ""}, {"t": "خصائص المقرر الإلكتروني سبع.", "a": "صح", "w": "منها المتطلبات السابقة ،وجذب الانتباه ،وتحكم المتعلم في سرعة التعلم ومساره ،والتقويم .ص -", "p": ""}, {"t": "المقرر المساند للفصل ُي عتمد عليه اعتماًد ا كلًي ا دون الرجوع إلى الكتاب أو حضور الحصص.", "a": "خطأ", "w": "هذا هو المقرر البديل؛ أما المساند فُي ستخدم إلى جانب الكتاب والحصص ولا يلغيهما .ص -", "p": ""}, {"t": "عناصر المقرر الإلكتروني ثلاثة :المحتوى ،وإدارة التعليم الإلكتروني ،والأدوات.", "a": "صح", "w": "العناصر الثلاثة في الفصل .ص -", "p": ""}, {"t": "نظام إدارة التعلم هو المقرر الإلكتروني نفسه.", "a": "خطأ", "w": "هو الأداة التي ُت دار بها المقررات ،ومن أشهر أمثلته مودل .ص -", "p": ""}, {"t": "الكائن التعليمي أصغر وحدة معرفية تركز على مفهوم معين لتحقيق هدف تعليمي محدد.", "a": "صح", "w": "تعريف الكائن التعليمي .ص -", "p": ""}, {"t": "الكائن التعليمي غير قابل لإعادة الاستخدام في سياق آخر.", "a": "خطأ", "w": "هو مستقل ذاتًي ا وقابل لإعادة الاستخدام في أكثر من سياق .ص -", "p": ""}, {"t": "من مكونات الكائن التعليمي مفردات التعلم (تذكر وفهم وتطبيق وتحليل وتقويم) والنشاط التعليمي والتقويم.", "a": "صح", "w": "مكوناته الأربعة .ص -", "p": ""}, {"t": "ظهرت وحدات التعلم المصغر لأن الأجهزة الجوالة وشاشاتها الصغيرة فرضت محتوى صغيًر ا.", "a": "صح", "w": "سبب ظهور وحدات التعلم المصغر .ص -", "p": ""}, {"t": "مقاطع الفيديو في وحدات التعلم المصغر لا تتجاوز ثلاث دقائق كحد أقصى.", "a": "صح", "w": "من خصائص وحدات التعلم المصغر .ص -", "p": ""}, {"t": "كل وحدة من وحدات التعلم المصغر ترتبط بأكثر من هدف إجرائي واحد.", "a": "خطأ", "w": "كل جزء يرتبط بهدف إجرائي واحد .ص -", "p": ""}, {"t": "من أنواع وحدات التعلم المصغر المحاكاة والمدونات التعليمية والتقييمات والاختبارات على الإنترنت.", "a": "صح", "w": "من أنواعها الستة .ص -", "p": ""}], "mcq": [{"t": "المقرر الإلكتروني هو:", "o": ["تكامل بين المادة التعليمية وتكنولوجيا التعليم والتعلم", "ملف", "قائمة بمصادر إلكترونية", "منصة محادثة بين الطلاب"], "c": 0, "w": "تعريف المقرر الإلكتروني.", "p": ""}, {"t": "أي مما يلي ليس من ميزات المقرر الإلكتروني؟", "o": ["إلغاء دور المعلم", "قلة كلفة النشر عن المطبوع", "إتاحة إحصائيات عن التحصيل والتقدم", "إمكانية دراسته عدة مرات"], "c": 0, "w": "ليس من الميزات المذكورة .ص -", "p": ""}, {"t": "من أهمية المقرر الإلكتروني للمؤسسة:", "o": ["تقليل تكاليف الطباعة والتخزين وتسريع تحديث المادة", "زيادة عدد المعلمين", "إلغاء التقويم", "منع وصول أولياء الأمور"], "c": 0, "w": "أهميته للمؤسسة .ص -", "p": ""}, {"t": "عدد خصائص المقرر الإلكتروني:", "o": ["سبع", "خمس", "ست", "ثماني"], "c": 0, "w": "منها التفاعلية والتقويم والتطوير والتحديث .ص -", "p": ""}, {"t": "أي مما يلي من خصائص المقرر الإلكتروني؟", "o": ["تحكم المتعلم في سرعة التعلم ومساره", "إلغاء التقويم", "الاقتصار على نص واحد", "منع التحديث"], "c": 0, "w": "من الخصائص السبع .ص -", "p": ""}, {"t": "عدد أنواع المقررات الإلكترونية:", "o": ["خمسة", "ثلاثة", "أربعة", "ستة"], "c": 0, "w": "متزامن ،غير متزامن ،المنهج الرقمي ،البديل ،المساند .ص -", "p": ""}, {"t": "الفرق بين المقرر البديل والمساند أن:", "o": ["البديل ُي عتمد عليه اعتماًد ا كلًي ا دون الكتاب أو الحصص ،والمساند", "المساند ُي عتمد عليه كلًي ا", "لا فرق بينهما", "البديل للصف والمساند للامتحان"], "c": 0, "w": "سؤال متكرر في الفصل .ص -", "p": ""}, {"t": "عناصر المقرر الإلكتروني هي:", "o": ["المحتوى ،وإدارة التعليم الإلكتروني ،والأدوات", "المعلم والطالب والكتاب", "الأهداف والأنشطة والامتحان", "الأجهزة والبرامج فقط"], "c": 0, "w": "العناصر الثلاثة .ص -", "p": ""}, {"t": "من أشهر أنظمة إدارة التعلم:", "o": ["مودل", "وورد", "إكسل", "بوربوينت"], "c": 0, "w": "من أمثلة أنظمة إدارة التعلم .ص -", "p": ""}, {"t": "الكائن التعليمي هو:", "o": ["أصغر وحدة معرفية تركز على مفهوم معين لتحقيق هدف", "فصل كامل من الكتاب", "اختبار نهائي", "برنامج تشغيل"], "c": 0, "w": "تعريف الكائن التعليمي .ص -", "p": ""}, {"t": "من خصائص الكائن التعليمي:", "o": ["قابلية إعادة الاستخدام في أكثر من سياق", "عدم الاستقلال", "الارتباط بسياق واحد", "منع الوصول عبر محركات البحث"], "c": 0, "w": "من خصائصه التسع .ص -", "p": ""}, {"t": "سبب ظهور وحدات التعلم المصغر:", "o": ["الأجهزة الجوالة وشاشاتها الصغيرة التي فرضت محتوى صغيًر ا", "زيادة عدد المعلمين", "قلة المحتوى الرقمي", "ارتفاع تكلفة الطباعة"], "c": 0, "w": "سبب ظهورها .ص -", "p": ""}, {"t": "الحد الأقصى لمقاطع الفيديو في وحدات التعلم المصغر:", "o": ["ثلاث دقائق", "عشر دقائق", "ثلاثون دقيقة", "ساعة"], "c": 0, "w": "من خصائص وحدات التعلم المصغر .ص -", "p": ""}, {"t": "عدد أنواع وحدات التعلم المصغر:", "o": ["ستة", "أربعة", "خمسة", "سبعة"], "c": 0, "w": "منها المحاكاة والمدونات التعليمية والتقييمات على الإنترنت .ص -", "p": ""}, {"t": "أي مما يلي ليس من أنواع وحدات التعلم المصغر؟", "o": ["محاضرات مطولة مدتها ساعتان", "الألعاب المصغرة على الإنترنت", "المحاكاة", "المدونات التعليمية"], "c": 0, "w": "ليس من الأنواع الستة .ص -", "p": ""}]};
+document.getElementById('hTitle').textContent = D.title;
+document.getElementById('hSub').textContent = D.sub;
+var QS = [];
+D.tf.forEach(function(q){ QS.push({type:'tf', text:q.t, opts:['صح','خطأ'], correct:(q.a==='صح'?0:1), why:q.w, page:q.p}); });
+D.mcq.forEach(function(q){ QS.push({type:'mcq', text:q.t, opts:q.o, correct:q.c, why:q.w, page:q.p}); });
+var i=0, right=0, wrongs=[], answered=false;
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function draw(){
+  answered=false;
+  var q=QS[i];
+  document.getElementById('counter').textContent = 'سؤال ' + (i+1) + ' من ' + QS.length;
+  document.getElementById('prog').style.width = ((i)/QS.length*100) + '%';
+  document.getElementById('scoreLive').textContent = 'صح: ' + right;
+  var h = '<div class="qnum">' + (q.type==='tf' ? 'صح / خطأ' : 'اختيار من متعدد') + (q.page? ' · ص ' + esc(q.page) : '') + '</div>' +
+          '<div class="qtext">' + esc(q.text) + '</div>';
+  q.opts.forEach(function(o,k){
+    h += '<button class="opt" data-k="'+k+'" onclick="pick('+k+')">' + esc(o) + '</button>';
+  });
+  h += '<div id="fb"></div>';
+  document.getElementById('qcard').innerHTML = h;
+  document.getElementById('nextBtn').classList.add('hide');
+  document.getElementById('nextBtn').textContent = (i===QS.length-1) ? 'شوف النتيجة' : 'التالي';
+}
+function pick(k){
+  if(answered) return;
+  answered=true;
+  var q=QS[i];
+  var ok = (k===q.correct);
+  if(ok) right++; else wrongs.push({q:q, given:q.opts[k]});
+  var btns=document.querySelectorAll('#qcard .opt');
+  btns.forEach(function(b,idx){
+    b.disabled=true;
+    if(idx===q.correct) b.classList.add('correct');
+    if(idx===k && !ok) b.classList.add('wrong');
+  });
+  var fb=document.getElementById('fb');
+  fb.className='fb '+(ok?'ok':'no');
+  fb.innerHTML = '<b>' + (ok?'✅ صح':'❌ غلط — الصح: ' + esc(q.opts[q.correct])) + '</b>' + esc(q.why) + (q.page? ' <span style="color:#6E6480">(ص '+esc(q.page)+')</span>':'');
+  document.getElementById('nextBtn').classList.remove('hide');
+  document.getElementById('scoreLive').textContent = 'صح: ' + right;
+}
+function next(){
+  if(i < QS.length-1){ i++; draw(); window.scrollTo(0,0); }
+  else finish();
+}
+function finish(){
+  document.getElementById('quiz').classList.add('hide');
+  var res=document.getElementById('result'); res.classList.remove('hide');
+  var pct = Math.round(right/QS.length*100);
+  document.getElementById('finalScore').textContent = pct + '%';
+  document.getElementById('finalLine').innerHTML = 'جاوبت <b>' + right + '</b> صح من <b>' + QS.length + '</b>' +
+     (pct>=80?' — ممتاز 👏':(pct>=60?' — كويس، راجعي الغلط':' — محتاجة مراجعة'));
+  var wl=document.getElementById('wrongList');
+  if(!wrongs.length){ wl.innerHTML = '<div style="color:#1E9E6A;font-weight:700">مفيش ولا غلطة 🎉</div>'; }
+  else {
+    wl.innerHTML = wrongs.map(function(w){
+      return '<div class="wrongItem"><div style="font-weight:600">' + esc(w.q.text) + '</div>' +
+             '<div>إجابتك: <span style="color:#D94A4A">' + esc(w.given) + '</span> · الصح: <span class="a">' + esc(w.q.opts[w.q.correct]) + '</span></div>' +
+             '<div style="color:#6E6480">' + esc(w.q.why) + (w.q.page? ' (ص '+esc(w.q.page)+')':'') + '</div></div>';
+    }).join('');
+  }
+  window.scrollTo(0,0);
+}
+function restart(){ i=0; right=0; wrongs=[]; document.getElementById('result').classList.add('hide'); document.getElementById('quiz').classList.remove('hide'); draw(); window.scrollTo(0,0); }
+draw();
+</script>
+</body>
+</html>

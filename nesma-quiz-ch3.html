@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الفصل الثالث — نماذج التوظيف والتعلم المدمج — Mrs Nesma</title>
+<style>
+:root{--p:#6C3AA6;--p2:#8E5BC8;--bg:#F6F3FB;--ink:#241B35;--mut:#6E6480;--ok:#1E9E6A;--bad:#D94A4A;--card:#fff;--line:#E7E0F2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.6}
+header{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:16px 16px 20px;border-radius:0 0 20px 20px}
+header h1{margin:0;font-size:19px;line-height:1.4}
+header p{margin:6px 0 0;font-size:13px;opacity:.9}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+.bar{height:8px;background:#E4DCF2;border-radius:8px;overflow:hidden;margin:14px 0 6px}
+.bar>i{display:block;height:100%;width:0;background:var(--p);transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.qnum{font-size:12px;color:var(--mut);margin-bottom:6px}
+.qtext{font-size:17px;font-weight:600}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:10px;font:inherit;cursor:pointer;color:inherit}
+.opt:active{transform:scale(.995)}
+.opt.correct{border-color:var(--ok);background:#EAF7F1}
+.opt.wrong{border-color:var(--bad);background:#FDECEC}
+.opt[disabled]{opacity:.95}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:15px}
+.fb.ok{background:#EAF7F1;border:1px solid #BFE6D3}
+.fb.no{background:#FDECEC;border:1px solid #F3C9C9}
+.fb b{display:block;margin-bottom:4px}
+.btn{display:block;width:100%;background:var(--p);color:#fff;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:700;margin-top:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+.hide{display:none}
+.score{text-align:center;font-size:46px;font-weight:800;color:var(--p);margin:6px 0}
+.wrongItem{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;font-size:15px}
+.wrongItem .a{color:var(--ok);font-weight:700}
+.foot{text-align:center;color:var(--mut);font-size:12px;padding:18px 0 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="hTitle"></h1>
+  <p id="hSub"></p>
+</header>
+<div class="wrap">
+  <div id="quiz">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="meta"><span id="counter"></span><span id="scoreLive"></span></div>
+    <div class="card" id="qcard"></div>
+    <button class="btn hide" id="nextBtn" onclick="next()">التالي</button>
+  </div>
+  <div id="result" class="hide">
+    <div class="card">
+      <div style="text-align:center;font-size:14px;color:var(--mut)">نتيجتك</div>
+      <div class="score" id="finalScore"></div>
+      <div style="text-align:center" id="finalLine"></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:4px">الأسئلة اللي غلطت فيها</div>
+      <div id="wrongList"></div>
+    </div>
+    <button class="btn" onclick="restart()">أعيد من الأول</button>
+  </div>
+  <div class="foot">Mrs Nesma · Math made simple, step by step</div>
+</div>
+<script>
+var D = {"title": "الفصل الثالث — نماذج التوظيف والتعلم المدمج", "sub": "التعليم الإلكتروني · دبلومة عامة · جامعة القاهرة", "tf": [{"t": "النموذج المساعد يوظف بعض أدوات التعلم الإلكتروني جنًبا إلى جنب مع التعلم الصفي دون أن يحل محله ،والصف باٍق كما هو.", "a": "صح", "w": "أول نماذج التوظيف الثلاثة .ص -", "p": ""}, {"t": "النموذج المنفرد يمزج التعلم الصفي التقليدي والتعلم الإلكتروني في إطار واحد.", "a": "خطأ", "w": "هذا هو المدمج؛ أما المنفرد فيوظف الإلكتروني وحده بديًل ا كامًل ا أو شبه كامل ،ولا يتطلب حضور قاعة الصف .ص -", "p": ""}, {"t": "للتعلم المدمج خمس صور.", "a": "صح", "w": "منها دروس صفية وأخرى إلكترونية ،أو اشتراكهما في الدرس الواحد ،أو التناوب بينهما أكثر من مرة .ص -", "p": ""}, {"t": "التعلم المدمج يلغي التعلم الصفي.", "a": "خطأ", "w": "لا يلغي الإلكتروني ولا الصف ،بل يجمع بينهما .ص -", "p": ""}, {"t": "للتعليم الإلكتروني المنفرد نمطان :فردي وتشاركي.", "a": "صح", "w": "الفردي دراسة ذاتية مستقلة ،والتشاركي مجموعات تشاركية على الشبكة .ص -", "p": ""}, {"t": "من أبرز مشكلات التعلم الإلكتروني الفردي كثرة انسحاب الطلاب ،والنمط التشاركي حل لهذه المشكلة.", "a": "صح", "w": "التشاركي يعالج الانسحاب بالتعاون في الدروس وحل المشكلات والمشروعات .ص -", "p": ""}, {"t": "المبررات تجيب عن سؤال «ماذا يقدم لنا المدمج» ،والفوائد تجيب عن سؤال «لماذا نلجأ إليه».", "a": "خطأ", "w": "العكس :المبررات تجيب «لماذا نلجأ إليه» ،والفوائد تجيب «ماذا يقدم لنا» .والخلط بينهما خطأ .ص -", "p": ""}, {"t": "من مبررات الاتجاه إلى التعلم المدمج دمج فئات مختلفة من المتعلمين ومنها ذوو الاحتياجات الخاصة.", "a": "صح", "w": "ومنها مشكلات تطبيق الإلكتروني وحده وتحقيق متطلبات التعلم المعرفي .ص -", "p": ""}, {"t": "من فوائد التعلم المدمج توفير فرص تعلم ذاتي مفيد ومستدام ،وإتاحة التفاعل في أي وقت ومكان.", "a": "صح", "w": "ومنها تحسين نوعية التعليم وزيادة خيارات التعلم .ص -", "p": ""}, {"t": "من جوانب القصور في التعلم المدمج فقدان جانب من التفاعل الإنساني المباشر وصعوبة ضمان مصداقية التقويم.", "a": "صح", "w": "ومنها ارتفاع التكلفة والحاجة لتطوير مهارات الطلاب والمعلمين .ص -", "p": ""}, {"t": "معايير جودة برامج التعلم الإلكتروني خمسة.", "a": "صح", "w": "الأهداف والمحتوى ،إمكانية الوصول ،قابلية التكيف ،الإنتاجية ،الملاءمة والتوافق .ص -", "p": ""}, {"t": "التعلم المقلوب يعيد تنظيم توقيت عرض المحتوى والأنشطة :المتعلم يطلع على المحتوى قبل اللقاء ،ووقت الصف للأنشطة والتطبيقات والمناقشة.", "a": "صح", "w": "التعلم المقلوب كنموذج من نماذج المدمج .ص -", "p": ""}, {"t": "التعلم المدمج قد لا يناسب بعض طلاب المرحلة الابتدائية أو بعض المهن العملية.", "a": "صح", "w": "من جوانب القصور والتحديات .ص -", "p": ""}, {"t": "من صور التعلم المدمج التناوب بين الصفي والإلكتروني أكثر من مرة في الدرس الواحد.", "a": "صح", "w": "من الصور الخمس .ص -", "p": ""}, {"t": "التعليم الإلكتروني المنفرد لا يتطلب حضور قاعة الصف.", "a": "صح", "w": "بديل كامل أو شبه كامل عن التعليم الصفي .ص -", "p": ""}], "mcq": [{"t": "النموذج الذي يوظف التعلم الإلكتروني وحده في التعليم والتعلم وإدارتهما ،بديًل ا كامًل ا أو شبه كامل ،هو:", "o": ["المنفرد", "المساعد", "المدمج", "الصفي"], "c": 0, "w": "نماذج التوظيف الثلاثة .ص -", "p": ""}, {"t": "النموذج الذي يمزج الصفي التقليدي والإلكتروني في إطار واحد وتتوزع الأنشطة بينهما هو:", "o": ["المدمج", "المنفرد", "المساعد", "الفردي"], "c": 0, "w": "نماذج التوظيف الثلاثة .ص -", "p": ""}, {"t": "عدد صور التعلم المدمج:", "o": ["خمس", "ثلاث", "أربع", "ست"], "c": 0, "w": "منها التناوب بين الصفي والإلكتروني أكثر من مرة في الدرس .ص -", "p": ""}, {"t": "من صور التعلم المدمج:", "o": ["البداية إلكترونية ثم صفية ثم تقويم ختامي", "الاقتصار على الإلكتروني دائًم ا", "إلغاء التقويم الختامي", "الاقتصار على الصف دائًم ا"], "c": 0, "w": "من الصور الخمس .ص -", "p": ""}, {"t": "نمطا التعليم الإلكتروني المنفرد هما:", "o": ["فردي وتشاركي", "متزامن ومدمج", "صفية وإلكترونية", "مساعد وبديل"], "c": 0, "w": "الفردي دراسة ذاتية ،والتشاركي مجموعات على الشبكة .ص -", "p": ""}, {"t": "أبرز مشكلة تواجه التعلم الإلكتروني الفردي:", "o": ["كثرة انسحاب الطلاب", "زيادة التفاعل", "قلة المحتوى", "عدم توفر الأجهزة"], "c": 0, "w": "والتشاركي حل لها .ص -", "p": ""}, {"t": "الفرق بين المبررات والفوائد في التعلم المدمج أن:", "o": ["المبررات تجيب «لماذا نلجأ إليه» والفوائد تجيب «ماذا يقدم لنا»", "المبررات للطلاب والفوائد للمعلمين", "لا فرق بينهما", "المبررات للكتاب والفوائد للامتحان"], "c": 0, "w": "الخلط بينهما خطأ متكرر .ص -", "p": ""}, {"t": "أي مما يلي من مبررات الاتجاه إلى التعلم المدمج؟", "o": ["تحقيق متطلبات التعلم المعرفي", "تحسين نوعية التعليم", "إتاحة التفاعل في أي وقت ومكان", "توفير فرص تعلم ذاتي"], "c": 0, "w": "الباقي من الفوائد .ص -", "p": ""}, {"t": "أي مما يلي من فوائد التعلم المدمج؟", "o": ["تحسين نوعية التعليم", "مشكلات تطبيق الإلكتروني وحده", "عدم ملاءمة الاكتفاء بالصف", "دمج فئات مختلفة من المتعلمين"], "c": 0, "w": "الباقي من المبررات .ص -", "p": ""}, {"t": "أي مما يلي ليس من جوانب القصور في التعلم المدمج؟", "o": ["إلغاء دور المعلم", "ارتفاع التكلفة والتجهيزات", "فقدان جانب من التفاعل الإنساني", "صعوبة ضمان مصداقية التقويم"], "c": 0, "w": "ليس من جوانب القصور المذكورة .ص -", "p": ""}, {"t": "عدد معايير جودة برامج التعلم الإلكتروني:", "o": ["خمسة", "ثلاثة", "أربعة", "سبعة"], "c": 0, "w": "الأهداف والمحتوى ،إمكانية الوصول ،قابلية التكيف ،الإنتاجية ،الملاءمة والتوافق .ص -", "p": ""}, {"t": "من معايير جودة برامج التعلم الإلكتروني:", "o": ["قابلية التكيف", "عدد صفحات المقرر", "عدد المعلمين", "سعر المقرر"], "c": 0, "w": "من المعايير الخمسة .ص -", "p": ""}, {"t": "في التعلم المقلوب:", "o": ["المتعلم يطلع على المحتوى قبل اللقاء ،ووقت الصف للأنشطة", "المعلم يشرح في الصف ثم يرسل فيديو", "ُي لغى اللقاء الصفي تماًم ا", "ُي لغى المحتوى الإلكتروني"], "c": 0, "w": "إعادة تنظيم توقيت عرض المحتوى والأنشطة .ص -", "p": ""}, {"t": "النموذج المساعد يعني:", "o": ["استخدام بعض أدوات التعلم الإلكتروني جنًبا إلى جنب مع الصف", "الاستغناء عن الصف", "الاعتماد الكامل على الإنترنت", "إلغاء المحاضرات"], "c": 0, "w": "أول نماذج التوظيف .ص -", "p": ""}, {"t": "التعليم الإلكتروني المنفرد التشاركي يعني:", "o": ["مجموعات تشاركية على الشبكة تتعاون في الدروس أو حل", "دراسة ذاتية فردية", "محاضرات صفية", "اختبارات ورقية"], "c": 0, "w": "وله صورتان :متزامن وغير متزامن .ص -", "p": ""}]};
+document.getElementById('hTitle').textContent = D.title;
+document.getElementById('hSub').textContent = D.sub;
+var QS = [];
+D.tf.forEach(function(q){ QS.push({type:'tf', text:q.t, opts:['صح','خطأ'], correct:(q.a==='صح'?0:1), why:q.w, page:q.p}); });
+D.mcq.forEach(function(q){ QS.push({type:'mcq', text:q.t, opts:q.o, correct:q.c, why:q.w, page:q.p}); });
+var i=0, right=0, wrongs=[], answered=false;
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function draw(){
+  answered=false;
+  var q=QS[i];
+  document.getElementById('counter').textContent = 'سؤال ' + (i+1) + ' من ' + QS.length;
+  document.getElementById('prog').style.width = ((i)/QS.length*100) + '%';
+  document.getElementById('scoreLive').textContent = 'صح: ' + right;
+  var h = '<div class="qnum">' + (q.type==='tf' ? 'صح / خطأ' : 'اختيار من متعدد') + (q.page? ' · ص ' + esc(q.page) : '') + '</div>' +
+          '<div class="qtext">' + esc(q.text) + '</div>';
+  q.opts.forEach(function(o,k){
+    h += '<button class="opt" data-k="'+k+'" onclick="pick('+k+')">' + esc(o) + '</button>';
+  });
+  h += '<div id="fb"></div>';
+  document.getElementById('qcard').innerHTML = h;
+  document.getElementById('nextBtn').classList.add('hide');
+  document.getElementById('nextBtn').textContent = (i===QS.length-1) ? 'شوف النتيجة' : 'التالي';
+}
+function pick(k){
+  if(answered) return;
+  answered=true;
+  var q=QS[i];
+  var ok = (k===q.correct);
+  if(ok) right++; else wrongs.push({q:q, given:q.opts[k]});
+  var btns=document.querySelectorAll('#qcard .opt');
+  btns.forEach(function(b,idx){
+    b.disabled=true;
+    if(idx===q.correct) b.classList.add('correct');
+    if(idx===k && !ok) b.classList.add('wrong');
+  });
+  var fb=document.getElementById('fb');
+  fb.className='fb '+(ok?'ok':'no');
+  fb.innerHTML = '<b>' + (ok?'✅ صح':'❌ غلط — الصح: ' + esc(q.opts[q.correct])) + '</b>' + esc(q.why) + (q.page? ' <span style="color:#6E6480">(ص '+esc(q.page)+')</span>':'');
+  document.getElementById('nextBtn').classList.remove('hide');
+  document.getElementById('scoreLive').textContent = 'صح: ' + right;
+}
+function next(){
+  if(i < QS.length-1){ i++; draw(); window.scrollTo(0,0); }
+  else finish();
+}
+function finish(){
+  document.getElementById('quiz').classList.add('hide');
+  var res=document.getElementById('result'); res.classList.remove('hide');
+  var pct = Math.round(right/QS.length*100);
+  document.getElementById('finalScore').textContent = pct + '%';
+  document.getElementById('finalLine').innerHTML = 'جاوبت <b>' + right + '</b> صح من <b>' + QS.length + '</b>' +
+     (pct>=80?' — ممتاز 👏':(pct>=60?' — كويس، راجعي الغلط':' — محتاجة مراجعة'));
+  var wl=document.getElementById('wrongList');
+  if(!wrongs.length){ wl.innerHTML = '<div style="color:#1E9E6A;font-weight:700">مفيش ولا غلطة 🎉</div>'; }
+  else {
+    wl.innerHTML = wrongs.map(function(w){
+      return '<div class="wrongItem"><div style="font-weight:600">' + esc(w.q.text) + '</div>' +
+             '<div>إجابتك: <span style="color:#D94A4A">' + esc(w.given) + '</span> · الصح: <span class="a">' + esc(w.q.opts[w.q.correct]) + '</span></div>' +
+             '<div style="color:#6E6480">' + esc(w.q.why) + (w.q.page? ' (ص '+esc(w.q.page)+')':'') + '</div></div>';
+    }).join('');
+  }
+  window.scrollTo(0,0);
+}
+function restart(){ i=0; right=0; wrongs=[]; document.getElementById('result').classList.add('hide'); document.getElementById('quiz').classList.remove('hide'); draw(); window.scrollTo(0,0); }
+draw();
+</script>
+</body>
+</html>

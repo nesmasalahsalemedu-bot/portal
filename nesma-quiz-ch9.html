@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الفصل التاسع — التقييم الإلكتروني — Mrs Nesma</title>
+<style>
+:root{--p:#6C3AA6;--p2:#8E5BC8;--bg:#F6F3FB;--ink:#241B35;--mut:#6E6480;--ok:#1E9E6A;--bad:#D94A4A;--card:#fff;--line:#E7E0F2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.6}
+header{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:16px 16px 20px;border-radius:0 0 20px 20px}
+header h1{margin:0;font-size:19px;line-height:1.4}
+header p{margin:6px 0 0;font-size:13px;opacity:.9}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+.bar{height:8px;background:#E4DCF2;border-radius:8px;overflow:hidden;margin:14px 0 6px}
+.bar>i{display:block;height:100%;width:0;background:var(--p);transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.qnum{font-size:12px;color:var(--mut);margin-bottom:6px}
+.qtext{font-size:17px;font-weight:600}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:10px;font:inherit;cursor:pointer;color:inherit}
+.opt:active{transform:scale(.995)}
+.opt.correct{border-color:var(--ok);background:#EAF7F1}
+.opt.wrong{border-color:var(--bad);background:#FDECEC}
+.opt[disabled]{opacity:.95}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:15px}
+.fb.ok{background:#EAF7F1;border:1px solid #BFE6D3}
+.fb.no{background:#FDECEC;border:1px solid #F3C9C9}
+.fb b{display:block;margin-bottom:4px}
+.btn{display:block;width:100%;background:var(--p);color:#fff;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:700;margin-top:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+.hide{display:none}
+.score{text-align:center;font-size:46px;font-weight:800;color:var(--p);margin:6px 0}
+.wrongItem{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;font-size:15px}
+.wrongItem .a{color:var(--ok);font-weight:700}
+.foot{text-align:center;color:var(--mut);font-size:12px;padding:18px 0 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="hTitle"></h1>
+  <p id="hSub"></p>
+</header>
+<div class="wrap">
+  <div id="quiz">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="meta"><span id="counter"></span><span id="scoreLive"></span></div>
+    <div class="card" id="qcard"></div>
+    <button class="btn hide" id="nextBtn" onclick="next()">التالي</button>
+  </div>
+  <div id="result" class="hide">
+    <div class="card">
+      <div style="text-align:center;font-size:14px;color:var(--mut)">نتيجتك</div>
+      <div class="score" id="finalScore"></div>
+      <div style="text-align:center" id="finalLine"></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:4px">الأسئلة اللي غلطت فيها</div>
+      <div id="wrongList"></div>
+    </div>
+    <button class="btn" onclick="restart()">أعيد من الأول</button>
+  </div>
+  <div class="foot">Mrs Nesma · Math made simple, step by step</div>
+</div>
+<script>
+var D = {"title": "الفصل التاسع — التقييم الإلكتروني", "sub": "التعليم الإلكتروني · دبلومة عامة · جامعة القاهرة", "tf": [{"t": "التقييم مرتكز أساسي لقياس فعالية النظام التعليمي ،ويمد المسؤولين ببيانات موضوعية لاتخاذ القرارات.", "a": "صح", "w": "الفكرة الأساسية في الفصل .ص -", "p": ""}, {"t": "القياس هو تقدير كمي وإسقاط أرقام على الأشياء والظواهر ،والاختبارات إحدى أدواته.", "a": "صح", "w": "المصطلح الأول من الثلاثة .ص -", "p": ""}, {"t": "التقويم هو مجرد إصدار حكم على قيمة الأداء دون تعديل أو تصحيح.", "a": "خطأ", "w": "هذا التقييم؛ أما التقويم فتعديل وتصحيح ،عملية منظمة تنتهي بحكم وتشمل جمع المعلومات وتصنيفها وتحليلها وتفسيرها .ص -", "p": ""}, {"t": "التقويم يمكن أن يتم دون قياس.", "a": "صح", "w": "الجملة المحفوظة في الفصل .ص -", "p": ""}, {"t": "التقييم الإلكتروني يعني توظيف شبكات المعلومات وتجهيزات الحاسوب والبرمجيات للوصول إلى حكم متقن قائم على بيانات كمية أو كيفية ،ويسمى التقييم بمساعدة الحاسوب.", "a": "صح", "w": "تعريف التقييم الإلكتروني .ص -", "p": ""}, {"t": "التقييم الإلكتروني يقتصر على تقديم الأسئلة دون تصحيح أو إظهار نتائج.", "a": "خطأ", "w": "يشمل التصحيح وإظهار النتائج .ص -", "p": ""}, {"t": "من أهمية التقييم الإلكتروني للطالب عرض سؤال واحد في كل صفحة ،ودليل للأسئلة المؤجلة ،وإدارة وقت الاختبار ،والنتيجة فوًر ا.", "a": "صح", "w": "أهمية التقييم الإلكتروني للطالب .ص -", "p": ""}, {"t": "من أهمية التقييم الإلكتروني للمدرس وجود بنك أسئلة خاص بالمقرر ،وتحديد مستويات الصعوبة ،وإنتاج نماذج متعددة دون تجميع أوراق.", "a": "صح", "w": "أهميته للمدرس .ص -", "p": ""}, {"t": "أنواع إدارة الاختبارات خمسة :التسكين ،والإتقان ،والتشخيصية والوصفية ،والتحصيلية ،والمؤقتة.", "a": "صح", "w": "أنواع إدارة الاختبارات .ص -", "p": ""}, {"t": "مراحل إدارة الاختبارات ثلاث :البناء ،والتقديم ،والتصحيح والحفظ.", "a": "صح", "w": "المراحل الثلاث .ص -", "p": ""}, {"t": "اختبار الإتقان يستمر حتى نهاية جميع الأسئلة دون معيار يتوقف عنده.", "a": "خطأ", "w": "اختبار الإتقان يسير بمعيار (مثل  8من  )10فيتوقف عند تحقيقه أو عند عدد محدد من الإجابات الخاطئة؛ والتحصيلي هو الذي يستمر حتى", "p": ""}, {"t": "في مرحلة التقديم يتم التصحيح الفوري بنقطة أو صفر.", "a": "صح", "w": "من مرحلة التقديم .ص -", "p": ""}, {"t": "خصائص التقييم الإلكتروني سبع ،منها انخفاض التكلفة على المدى البعيد والملاحظات الفورية.", "a": "صح", "w": "ومنها المرونة والموثوقية والحيادية وكفاءة التخزين .ص -", "p": ""}, {"t": "الموثوقية في التقييم الإلكتروني أقل من التصحيح البشري.", "a": "خطأ", "w": "الموثوقية أفضل لأن التصحيح الآلي أدق من البشري .ص -", "p": ""}, {"t": "مجالات التقييم الإلكتروني ثلاثة :تشخيصي ،وتكويني ،وختامي.", "a": "صح", "w": "المجالات الثلاثة .ص -", "p": ""}], "mcq": [{"t": "تقدير كمي وإسقاط أرقام على الأشياء والظواهر يسمى:", "o": ["القياس", "التقويم", "التقييم", "الاختبار"], "c": 0, "w": "أول المصطلحات الثلاثة .ص -", "p": ""}, {"t": "العملية المنظمة التي تشمل جمع المعلومات وتصنيفها وتحليلها وتفسيرها وتنتهي بحكم ،وتتضمن تعديًل ا وتصحيًح ا ،هي:", "o": ["التقويم", "القياس", "التقييم", "الملاحظة"], "c": 0, "w": "ثالث المصطلحات الثلاثة .ص -", "p": ""}, {"t": "يمكن أن يتم دون قياس» عبارة تصف:", "o": ["التقويم", "القياس", "الاختبار", "بنك الأسئلة"], "c": 0, "w": "الجملة المحفوظة في الفصل .ص -", "p": ""}, {"t": "التقييم الإلكتروني هو:", "o": ["توظيف شبكات المعلومات وتجهيزات الحاسوب والبرمجيات", "تصحيح الاختبارات يدوًي ا", "تسجيل المحاضرات", "توزيع الدرجات على المنصة"], "c": 0, "w": "تعريف التقييم الإلكتروني.", "p": ""}, {"t": "من أهمية التقييم الإلكتروني للطالب:", "o": ["عرض سؤال واحد في كل صفحة ،ودليل للأسئلة المؤجلة ،وإدارة", "إنتاج نماذج متعددة للاختبار", "تحديد مستويات الصعوبة", "تجميع أوراق الإجابة"], "c": 0, "w": "الباقي أهمية للمدرس .ص -", "p": ""}, {"t": "عدد أنواع إدارة الاختبارات:", "o": ["خمسة", "ثلاثة", "أربعة", "ستة"], "c": 0, "w": "التسكين ،الإتقان ،التشخيصية والوصفية ،التحصيلية ،المؤقتة .ص -", "p": ""}, {"t": "مراحل إدارة الاختبارات الثلاث بالترتيب:", "o": ["البناء ثم التقديم ثم التصحيح والحفظ", "التقديم ثم البناء ثم التصحيح", "التصحيح ثم البناء ثم التقديم", "البناء ثم التصحيح ثم التقديم"], "c": 0, "w": "المراحل الثلاث .ص -", "p": ""}, {"t": "في مرحلة البناء ُي شترط في بنك الأسئلة:", "o": ["شروط واضحة وعدد مناسب من المفردات وعدم التكرار", "أن يكون كل سؤال مقالًي ا", "أن ُت صحح الأوراق يدوًي ا", "أن ُت طبع الأسئلة"], "c": 0, "w": "مرحلة البناء .ص -", "p": ""}, {"t": "الاختبار الذي يسير بمعيار مثل « 8من  »10فيتوقف عند تحقيقه هو:", "o": ["اختبار الإتقان", "الاختبار التحصيلي", "اختبار التسكين", "الاختبار المؤقت"], "c": 0, "w": "أما التحصيلي فيستمر حتى نهاية الأسئلة .ص -", "p": ""}, {"t": "التصحيح الفوري بنقطة أو صفر يحدث في مرحلة:", "o": ["التقديم", "البناء", "التصحيح والحفظ", "التقويم الختامي"], "c": 0, "w": "من مرحلة التقديم .ص -", "p": ""}, {"t": "عدد خصائص التقييم الإلكتروني:", "o": ["سبع", "خمس", "ست", "ثماني"], "c": 0, "w": "منها التكلفة الأقل والملاحظات الفورية والمرونة .ص -", "p": ""}, {"t": "الموثوقية في التقييم الإلكتروني:", "o": ["أفضل لأن التصحيح الآلي أدق من البشري", "أقل من التصحيح البشري", "لا فرق", "غير قابلة للقياس"], "c": 0, "w": "من خصائص التقييم الإلكتروني .ص -", "p": ""}, {"t": "مجالات التقييم الإلكتروني ثلاثة هي:", "o": ["تشخيصي وتكويني وختامي", "قبلي وبعدي فقط", "شفوي وتحريري", "فردي وجماعي"], "c": 0, "w": "المجالات الثلاثة .ص -", "p": ""}, {"t": "الاختبارات الأولية والتقويم الذاتي والخرائط الذهنية تقع في المجال:", "o": ["التشخيصي", "التكويني", "الختامي", "المؤقت"], "c": 0, "w": "مجالات التقييم الإلكتروني .ص -", "p": ""}, {"t": "اختبارات الوحدة والشهرية ونصف الفصل ونهاية العام تقع في المجال:", "o": ["الختامي", "التشخيصي", "التكويني", "التسكين"], "c": 0, "w": "مجالات التقييم الإلكتروني .ص -", "p": ""}]};
+document.getElementById('hTitle').textContent = D.title;
+document.getElementById('hSub').textContent = D.sub;
+var QS = [];
+D.tf.forEach(function(q){ QS.push({type:'tf', text:q.t, opts:['صح','خطأ'], correct:(q.a==='صح'?0:1), why:q.w, page:q.p}); });
+D.mcq.forEach(function(q){ QS.push({type:'mcq', text:q.t, opts:q.o, correct:q.c, why:q.w, page:q.p}); });
+var i=0, right=0, wrongs=[], answered=false;
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function draw(){
+  answered=false;
+  var q=QS[i];
+  document.getElementById('counter').textContent = 'سؤال ' + (i+1) + ' من ' + QS.length;
+  document.getElementById('prog').style.width = ((i)/QS.length*100) + '%';
+  document.getElementById('scoreLive').textContent = 'صح: ' + right;
+  var h = '<div class="qnum">' + (q.type==='tf' ? 'صح / خطأ' : 'اختيار من متعدد') + (q.page? ' · ص ' + esc(q.page) : '') + '</div>' +
+          '<div class="qtext">' + esc(q.text) + '</div>';
+  q.opts.forEach(function(o,k){
+    h += '<button class="opt" data-k="'+k+'" onclick="pick('+k+')">' + esc(o) + '</button>';
+  });
+  h += '<div id="fb"></div>';
+  document.getElementById('qcard').innerHTML = h;
+  document.getElementById('nextBtn').classList.add('hide');
+  document.getElementById('nextBtn').textContent = (i===QS.length-1) ? 'شوف النتيجة' : 'التالي';
+}
+function pick(k){
+  if(answered) return;
+  answered=true;
+  var q=QS[i];
+  var ok = (k===q.correct);
+  if(ok) right++; else wrongs.push({q:q, given:q.opts[k]});
+  var btns=document.querySelectorAll('#qcard .opt');
+  btns.forEach(function(b,idx){
+    b.disabled=true;
+    if(idx===q.correct) b.classList.add('correct');
+    if(idx===k && !ok) b.classList.add('wrong');
+  });
+  var fb=document.getElementById('fb');
+  fb.className='fb '+(ok?'ok':'no');
+  fb.innerHTML = '<b>' + (ok?'✅ صح':'❌ غلط — الصح: ' + esc(q.opts[q.correct])) + '</b>' + esc(q.why) + (q.page? ' <span style="color:#6E6480">(ص '+esc(q.page)+')</span>':'');
+  document.getElementById('nextBtn').classList.remove('hide');
+  document.getElementById('scoreLive').textContent = 'صح: ' + right;
+}
+function next(){
+  if(i < QS.length-1){ i++; draw(); window.scrollTo(0,0); }
+  else finish();
+}
+function finish(){
+  document.getElementById('quiz').classList.add('hide');
+  var res=document.getElementById('result'); res.classList.remove('hide');
+  var pct = Math.round(right/QS.length*100);
+  document.getElementById('finalScore').textContent = pct + '%';
+  document.getElementById('finalLine').innerHTML = 'جاوبت <b>' + right + '</b> صح من <b>' + QS.length + '</b>' +
+     (pct>=80?' — ممتاز 👏':(pct>=60?' — كويس، راجعي الغلط':' — محتاجة مراجعة'));
+  var wl=document.getElementById('wrongList');
+  if(!wrongs.length){ wl.innerHTML = '<div style="color:#1E9E6A;font-weight:700">مفيش ولا غلطة 🎉</div>'; }
+  else {
+    wl.innerHTML = wrongs.map(function(w){
+      return '<div class="wrongItem"><div style="font-weight:600">' + esc(w.q.text) + '</div>' +
+             '<div>إجابتك: <span style="color:#D94A4A">' + esc(w.given) + '</span> · الصح: <span class="a">' + esc(w.q.opts[w.q.correct]) + '</span></div>' +
+             '<div style="color:#6E6480">' + esc(w.q.why) + (w.q.page? ' (ص '+esc(w.q.page)+')':'') + '</div></div>';
+    }).join('');
+  }
+  window.scrollTo(0,0);
+}
+function restart(){ i=0; right=0; wrongs=[]; document.getElementById('result').classList.add('hide'); document.getElementById('quiz').classList.remove('hide'); draw(); window.scrollTo(0,0); }
+draw();
+</script>
+</body>
+</html>
