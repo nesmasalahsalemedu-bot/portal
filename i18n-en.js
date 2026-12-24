@@ -246,9 +246,12 @@
 };
   var FRAG = [
 
+    ['من أول ما تدوس «ابدأ»','from the moment you press "Start"'],
+    ['بس، والوقت مش بيقف','only, and the timer does not stop'],
     ['على اللي غلطت فيه','on what you got wrong'],
     ['ريبورت الأخطاء','Mistakes report'],
     ['مراجعة مستنياك','revision waiting for you'],
+    ['ابدأ الامتحان','Start exam'],
     ['محاولة واحدة','one attempt'],
     ['إنترناشونال','International'],
     ['تحليل أدائي','My performance'],
@@ -277,10 +280,13 @@
     ['واجب','Homework'],
     ['جريد','Grade'],
     ['بريب','Prep'],
+    ['بس،','only,'],
   ];
   var RULES = [
     [/^(\d+) من (\d+)$/, '$1 of $2'],
+    [/^وقت الحل:\s*(.*?)\s*ث$/, 'Time taken: $1 sec'],
     [/^وقت الحل:\s*(.*)$/, 'Time taken: $1'],
+    [/^(\d+)\s*ث$/, '$1 sec'],
     [/^إجابتك:\s*(.*?)\s*·\s*الصح:\s*(.*)$/, 'Your answer: $1 · Correct: $2'],
     [/^(\d+)\s*غلط$/, '$1 wrong'],
     [/^(\d+)\)\s*اقرأ الشرح الأول$/, '$1) Read the explanation first'],
