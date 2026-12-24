@@ -252,6 +252,11 @@
     ['قول مشكلتك','Tell me your problem']
   ];
   var RULES = [
+    [/^اكتب الحاجة اللي مش عارف تحلها.*$/, 'Type what you cannot solve and the platform prepares an explanation, a worked example and a question for you.'],
+    [/^جريد\s*6$/, 'Grade 6'],
+    [/^جريد\s*3$/, 'Grade 3'],
+    [/^بريب\s*1$/, 'Prep 1'],
+    [/^بريب\s*2$/, 'Prep 2'],
     [/^أهلاً\s+(.+)$/, 'Hi $1'],
     [/^نقاطك:\s*(.*)$/, 'Your points: $1'],
     [/^عندك\s+(.+)$/, 'You have $1'],
@@ -280,8 +285,10 @@
     var raw = s, lead = '', trail = '';
     var m = raw.match(/^\s*/); if (m) lead = m[0];
     m = raw.match(/\s*$/); if (m) trail = m[0];
-    var core = digits(raw.trim());
-    if (!core) return s;
+    var core0 = raw.trim();
+    if (!core0) return s;
+    if (D[core0] !== undefined) return lead + D[core0] + trail;
+    var core = digits(core0);
     if (D[core] !== undefined) return lead + D[core] + trail;
     var stripped = core.replace(/^[^\u0600-\u06FFA-Za-z0-9]+/, '');
     if (stripped !== core && D[stripped] !== undefined) return lead + D[stripped] + trail;
