@@ -236,6 +236,21 @@
 "لوحة مس نسمة": "Ms Nesma's panel",
 "تقرير الطالب": "Student report"
 };
+  var FRAG = [
+    ['إنترناشونال','International'],
+    ['الرياضيات','Math'],
+    ['تحليل أدائي','My performance'],
+    ['جريد ٣','Grade 3'],
+    ['جريد ٦','Grade 6'],
+    ['ريبورت الأخطاء','Mistakes report'],
+    ['واجباتك في','Your homework in'],
+    ['مس نسمة','Ms Nesma'],
+    ['درجة','mark'],
+    ['دقيقة','min'],
+    ['ثانية','sec'],
+    ['سلّمت','Submitted'],
+    ['قول مشكلتك','Tell me your problem']
+  ];
   var RULES = [
     [/^أهلاً\s+(.+)$/, 'Hi $1'],
     [/^نقاطك:\s*(.*)$/, 'Your points: $1'],
@@ -268,9 +283,15 @@
     var core = digits(raw.trim());
     if (!core) return s;
     if (D[core] !== undefined) return lead + D[core] + trail;
+    var stripped = core.replace(/^[^\u0600-\u06FFA-Za-z0-9]+/, '');
+    if (stripped !== core && D[stripped] !== undefined) return lead + D[stripped] + trail;
     for (var i=0;i<RULES.length;i++){
       if (RULES[i][0].test(core)) return lead + core.replace(RULES[i][0], RULES[i][1]) + trail;
     }
+    var frag = core;
+    for (var f=0;f<FRAG.length;f++){ if (frag.indexOf(FRAG[f][0])>=0) frag = frag.split(FRAG[f][0]).join(FRAG[f][1]); }
+    if (frag !== core && !AR.test(frag)) return lead + frag + trail;
+    if (frag !== core) return lead + frag + trail;
     if (!AR.test(core)) return s;
     return lead + core + trail;
   }
