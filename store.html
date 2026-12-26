@@ -37,7 +37,7 @@ header h1{margin:0;font-size:19px}header .s{font-size:12.5px;opacity:.9}
 <div id="shop"></div>
 <div class="sec"><h3>الدفع</h3><span class="pill">اختار الطريقة</span></div>
 <div class="card" id="paybox"></div>
-<div class="note">الطلب بيتم على واتساب، ومفيش أي دفع أونلاين على الموقع، ومفيش أي بيانات دفع بتتاخد هنا. مس نسمة هتأكدلك الطلب وطريقة الدفع معاك.</div>
+<div class="note">Orders are placed on WhatsApp. There is no online payment on this site and no payment details are collected here. Ms Nesma will confirm your order and the payment method with you.</div>
 <div class="foot">مس نسمة · ماث — <a href="./index.html">رجوع للمنصة</a></div>
 </div>
 <script>
@@ -68,7 +68,7 @@ function wa(p){return 'https://wa.me/'+SHOP.whatsapp+'?text='+encodeURIComponent
  SECS.forEach(function(s){
   var L=SHOP.products.filter(function(p){return p.k===s.k;});
   if(!L.length)return;
-  h+='<div class="sec"><h3>'+esc(s.t)+'</h3><span class="pill">'+L.length+' منتج</span></div>';
+  h+='<div class="sec"><h3>'+esc(s.t)+'</h3><span class="pill">'+L.length+(L.length===1?' product':' products')+'</span></div>';
   L.forEach(function(p){
    h+='<div class="card"><div class="prod"><div class="ic">'+p.i+'</div><div><div class="pn">'+esc(p.t)+'</div><div class="pd">'+esc(p.d)+'</div></div></div>'+
       '<div class="pr"><div class="v">'+esc(pv(p))+'<small>السعر</small></div>'+
