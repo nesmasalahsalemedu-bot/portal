@@ -265,7 +265,7 @@ function doLogin(){
     localStorage.setItem('np_token', r.token);
     localStorage.setItem('np_student', JSON.stringify(r.student));
     saveCode_((r.student && r.student.name) || name, (r.student && r.student.grade) || grade, code);
-    screenList();
+    if(DEEP_A){ openAssign(DEEP_A); } else { screenList(); }
   }).catch(function(e){ el('msg').innerHTML = '<div class="err">حصل خطأ في الاتصال. جرب تاني.</div>'; });
 }
 
@@ -1601,10 +1601,18 @@ function adminPickPhoto(id, inp){
   rd.readAsDataURL(f);
 }
 
+var DEEP_A = (function(){
+  try {
+    var q = new URLSearchParams(location.search);
+    var a = q.get('a') || q.get('assign') || '';
+    if(!a && location.hash){ var mm = location.hash.match(/a=([A-Za-z0-9_]+)/); if(mm) a = mm[1]; }
+    return a || '';
+  } catch(e){ return ''; }
+})();
 (function start(){
   var h = (location.hash || '') + (location.search || '');
   if(h.indexOf('admin') > -1){ return screenAdmin(); }
-  if(S.token){ screenList(); } else { screenLogin(); }
+  if(S.token){ if(DEEP_A){ openAssign(DEEP_A); } else { screenList(); } } else { screenLogin(); }
 })();
 </script>
 </body>
@@ -1621,5 +1629,6 @@ function adminPickPhoto(id, inp){
 
 
 <script>document.write('<scr'+'ipt src="i18n-en.js?v='+Date.now()+'"></scr'+'ipt>');</script>
+
 
 
