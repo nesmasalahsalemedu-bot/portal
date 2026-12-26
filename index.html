@@ -272,6 +272,25 @@ function doLogin(){
  
 function setSubject(s0){ S.subject = s0; screenList(); }
 
+var GRADE_VIDEOS = {
+  'P2': [
+    { title: 'Prep 2 · Unit 2 — Lesson 1: Factorizing by taking out the G.C.F (Video)',
+      src: 'media/prep2-u2-l1-factorization-a578f6d6.mp4' }
+  ]
+};
+function videosCard_(){
+  var g = String((S.student && S.student.grade) || '');
+  var list = GRADE_VIDEOS[g] || [];
+  if(!list.length) return '';
+  var h = '<div class="card" style="border:2px solid #6C3AA6;background:linear-gradient(180deg,#F4ECFF,#fff)">' +
+    '<div style="font-weight:800;font-size:16px">Lesson video</div>';
+  list.forEach(function(v){
+    h += '<div style="font-weight:700;margin-top:8px">' + esc(v.title) + '</div>' +
+      '<video controls playsinline preload="metadata" style="width:100%;margin-top:10px;border-radius:12px;background:#000" src="' + esc(v.src) + '"></video>';
+  });
+  return h + '</div>';
+}
+
 var MEDIA = {
   'Tala': { video: 'media/tala-getting-ready-for-grade-3-dad52491.mp4', pdf: 'media/tala-math-quiz-sessions-1-2-33f7aa04.pdf', quiz: 'as_quiz13', label: 'Place Value to 1000' },
   'Tiem': { video: 'media/tim-getting-ready-for-grade-2-6d01a4fa.mp4', pdf: 'media/tim-math-quiz-sessions-1-2-fbd8e6df.pdf', quiz: 'as_quiz12', label: 'Sessions 1 & 2' }
@@ -315,6 +334,7 @@ function screenList(){
       '<button class="btn ghost small" onclick="logout()">خروج</button></div>' +
       '<div style="margin-top:8px"><span class="pill">نقاطك: ' + (r.points||0) + '</span>' +
       '<span class="muted" style="margin-inline-start:8px">النقاط على الالتزام والتحسن، مش على السرعة</span></div></div>';
+    html += videosCard_();
     var PINNED = { 'as_p2_u2_l12_exam': 1 };
     var pinItem = null;
     (r.list || []).forEach(function(x){ if(PINNED[x.id] && !x.done) pinItem = x; });
