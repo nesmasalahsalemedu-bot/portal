@@ -47,6 +47,7 @@
 "اختار الصف": "Choose grade",
 "لو نسيت الكود، كلم مس نسمة وهي بتعملك واحد جديد.": "If you forgot your code, ask Ms Nesma and she will make you a new one.",
 "مش لاقي الكود؟": "Can't find your code?",
+"امتحان جديد — ابدأ دلوقتي": "New exam — start now",
 "التسليم ماحصلش": "Submission didn't go through",
 "حفظ كصورة": "Save as image",
 "حفظ كصورة ": "Save as image",

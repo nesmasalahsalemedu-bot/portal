@@ -315,6 +315,16 @@ function screenList(){
       '<button class="btn ghost small" onclick="logout()">خروج</button></div>' +
       '<div style="margin-top:8px"><span class="pill">نقاطك: ' + (r.points||0) + '</span>' +
       '<span class="muted" style="margin-inline-start:8px">النقاط على الالتزام والتحسن، مش على السرعة</span></div></div>';
+    var PINNED = { 'as_p2_u2_l12_exam': 1 };
+    var pinItem = null;
+    (r.list || []).forEach(function(x){ if(PINNED[x.id] && !x.done) pinItem = x; });
+    if(pinItem){
+      html += '<div class="card" style="border:2px solid #6C3AA6;background:linear-gradient(180deg,#F4ECFF,#fff)">' +
+        '<div style="font-weight:800;font-size:16px">' + esc(pinItem.title) + '</div>' +
+        '<div class="muted" style="margin-top:4px">امتحان جديد — ابدأ دلوقتي</div>' +
+        '<div style="height:12px"></div>' +
+        '<button class="btn" onclick="openAssign(\'' + pinItem.id + '\')">ابدأ الامتحان</button></div>';
+    }
     html += '<div class="card" style="border-color:#6C3AA6"><div class="row"><div>' +
       '<div style="font-weight:800">📊 تحليل أدائي</div>' +
       '<div class="muted" style="margin-top:4px">أكتر حاجة بتغلط فيها إيه، والخطة اللي تصلحها.</div></div>' +
