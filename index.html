@@ -143,6 +143,52 @@ function render(html){ if(S.repTimer){ clearInterval(S.repTimer); S.repTimer = n
 function who(){ el('who').textContent = S.student ? (S.student.name + ' · ' + (S.student.gradeLabel||'')) : ''; }
 
  
+
+function gradeLabel_(g){
+  var m = {G2:'Grade 2', G6:'جريد ٦', G3:'جريد ٣', P1:'بريب ١', P2:'بريب ٢', S1:'أولى ثانوي بكالوريا'};
+  return m[g] || g || '';
+}
+function savedCodes_(){
+  try { var l = JSON.parse(localStorage.getItem('np_codes') || '[]'); return (l && l.length) ? l : []; } catch(e){ return []; }
+}
+function saveCode_(name, grade, code){
+  if(!name || !grade || !code) return;
+  var list = savedCodes_().filter(function(x){ return !(String(x.name)===String(name) && String(x.grade)===String(grade)); });
+  list.unshift({ name:String(name), grade:String(grade), code:String(code) });
+  if(list.length > 8) list = list.slice(0,8);
+  try{ localStorage.setItem('np_codes', JSON.stringify(list)); }catch(e){}
+}
+function savedHtml_(){
+  var list = savedCodes_();
+  if(!list.length) return '';
+  var h = '<div class="card">' +
+    '<div style="font-weight:800;font-size:16px;margin-bottom:4px">ادخل بكودك المحفوظ</div>' +
+    '<div class="muted" style="margin-bottom:6px">محفوظة على الجهاز ده — تقدر تمسح أي كود</div>';
+  list.forEach(function(x,i){
+    h += '<div style="display:flex;align-items:center;gap:8px;justify-content:space-between;padding:9px 0;border-top:1px solid #EEE7F7">' +
+      '<div style="font-weight:700;font-size:15px">' + esc(x.name) + ' · ' + esc(gradeLabel_(x.grade)) + '</div>' +
+      '<div style="display:flex;gap:6px">' +
+        '<button class="btn small" onclick="loginSaved_(' + i + ')">دخول</button>' +
+        '<button class="btn small ghost" onclick="forgetSaved_(' + i + ')">امسح</button>' +
+      '</div></div>';
+  });
+  return h + '</div>';
+}
+function refreshSaved_(){ var b = el('savedCard'); if(b) b.innerHTML = savedHtml_(); }
+function forgetSaved_(i){
+  var list = savedCodes_(); if(i<0 || i>=list.length) return;
+  list.splice(i,1);
+  try{ localStorage.setItem('np_codes', JSON.stringify(list)); }catch(e){}
+  refreshSaved_();
+}
+function loginSaved_(i){
+  var list = savedCodes_(); var x = list[i]; if(!x) return;
+  if(el('in_name')) el('in_name').value = x.name;
+  if(el('in_grade')) el('in_grade').value = x.grade;
+  if(el('in_code')) el('in_code').value = x.code;
+  doLogin();
+}
+
 function screenLogin(msg){
   who();
   render(
@@ -158,6 +204,7 @@ function screenLogin(msg){
       '<div id="msg">' + (msg ? '<div class="err">' + esc(msg) + '</div>' : '') + '</div>' +
       '<div style="height:14px"></div><button class="btn" onclick="doLogin()">دخول</button>' +
     '</div>' +
+    '<div id="savedCard">' + savedHtml_() + '</div>' +
     '<div class="foot"><a href="./store.html" style="color:#6C3AA6;font-weight:700;text-decoration:none">المتجر — كورسات وملازم</a><br><br>لو نسيت الكود، كلم مس نسمة وهي بتعملك واحد جديد.' +
     '<div style="margin-top:8px"><a href="#" onclick="screenFindCode();return false;" style="color:#6C3AA6;font-weight:700;font-size:14px">مش لاقي الكود؟</a></div>' +
     '<div style="margin-top:10px;font-size:14px">طالب جديد؟ <a href="/register.html" style="color:#6C3AA6;font-weight:800">سجّل من هنا وخد كودك على طول</a></div>' +
@@ -217,6 +264,7 @@ function doLogin(){
     S.token = r.token; S.student = r.student;
     localStorage.setItem('np_token', r.token);
     localStorage.setItem('np_student', JSON.stringify(r.student));
+    saveCode_((r.student && r.student.name) || name, (r.student && r.student.grade) || grade, code);
     screenList();
   }).catch(function(e){ el('msg').innerHTML = '<div class="err">حصل خطأ في الاتصال. جرب تاني.</div>'; });
 }
@@ -1573,4 +1621,5 @@ function adminPickPhoto(id, inp){
 
 
 <script>document.write('<scr'+'ipt src="i18n-en.js?v='+Date.now()+'"></scr'+'ipt>');</script>
+
 

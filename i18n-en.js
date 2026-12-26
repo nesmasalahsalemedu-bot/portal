@@ -47,6 +47,9 @@
 "اختار الصف": "Choose grade",
 "لو نسيت الكود، كلم مس نسمة وهي بتعملك واحد جديد.": "If you forgot your code, ask Ms Nesma and she will make you a new one.",
 "مش لاقي الكود؟": "Can't find your code?",
+"ادخل بكودك المحفوظ": "Sign in with a saved code",
+"محفوظة على الجهاز ده — تقدر تمسح أي كود": "Saved on this device — you can remove any code",
+"امسح": "Remove",
 "هات الكود": "Get your code",
 "سجّل من هنا وخد كودك على طول": "Register here and get your code right away",
 "طالب جديد؟": "New student?",
@@ -410,3 +413,4 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
