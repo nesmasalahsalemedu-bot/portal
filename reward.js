@@ -1,8 +1,8 @@
-/* Reward sound for the kids' games: applause + "Bravo!".
+/* Reward sound for the kids' games: fireworks + "Bravo!".
    Use in any game page:  <script src="reward.js"></script>  then call rewardSound();
    media/bravo.mp3 is used if it exists; otherwise the device voice says "Bravo!". */
 (function () {
-  var CLAP = 'media/applause.mp3';
+  var CLAP = 'media/fireworks.mp3';
   var VOICE = 'media/bravo.mp3';
   var clap = null, voice = null, voiceMissing = false;
 
