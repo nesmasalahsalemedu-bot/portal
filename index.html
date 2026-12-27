@@ -292,8 +292,8 @@ function videosCard_(){
 }
 
 var MEDIA = {
-  'Tala': { video: 'media/tala-getting-ready-for-grade-3-dad52491.mp4', pdf: 'media/tala-math-quiz-sessions-1-2-33f7aa04.pdf', quiz: 'as_quiz13', label: 'Place Value to 1000' },
-  'Tiem': { video: 'media/tim-getting-ready-for-grade-2-6d01a4fa.mp4', pdf: 'media/tim-math-quiz-sessions-1-2-fbd8e6df.pdf', quiz: 'as_quiz12', label: 'Sessions 1 & 2' }
+  'Tala': { video: 'media/tala-getting-ready-for-grade-3-dad52491.mp4', pdf: 'media/tim-tala-lesson3-worksheets.pdf', pdf2: 'media/tala-lesson3-quiz.pdf', quiz: 'as_quiz13', label: 'Session 3 — Tens & Ones / Place Value to 1000' },
+  'Tiem': { video: 'media/tim-getting-ready-for-grade-2-6d01a4fa.mp4', pdf: 'media/tim-tala-lesson3-worksheets.pdf', pdf2: 'media/tim-lesson3-quiz.pdf', quiz: 'as_quiz12', label: 'Session 3 — Tens & Ones / Place Value to 1000' }
 };
 function mediaCard_(list){
   var m = MEDIA[String((S.student && S.student.name) || '')];
@@ -307,7 +307,8 @@ function mediaCard_(list){
     '<div class="muted" style="margin-top:4px">Watch the explanation first, then the quiz.</div>' +
     '<video controls playsinline webkit-playsinline preload="metadata" style="width:100%;margin-top:10px;border-radius:12px;background:#000" src="' + m.video + '"></video>' +
     '<div style="height:10px"></div>' +
-    '<a class="btn ghost" href="' + m.pdf + '" target="_blank" rel="noopener">Open the quiz paper (PDF)</a>' +
+    '<a class="btn ghost" href="' + m.pdf + '" target="_blank" rel="noopener">Colour sheet — worksheets (PDF)</a>' +
+    (m.pdf2 ? '<div style="height:8px"></div><a class="btn ghost" href="' + m.pdf2 + '" target="_blank" rel="noopener">Quiz paper (PDF)</a>' : '') +
     '<div style="height:8px"></div>' + btn +
     '</div>';
 }
