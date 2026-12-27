@@ -90,6 +90,7 @@ header h1{margin:4px 0 0;font-size:19px;font-weight:800;color:var(--p)}
   <div class="foot"><a href="./">Back to my page</a></div>
 </div>
 
+<script src="reward.js"></script>
 <script>
 var API_URL = 'https://script.google.com/macros/s/AKfycbwlrfV-b24hO4EjE9ClxEYrmrGGEGOLx55IFqnyQTveU9SyfGEsemCvXAkUqP08PsQgHQ/exec';
 var GAME = 'numberRace';
@@ -188,7 +189,7 @@ function answer(v, btn){
   if (st.locked || !st.started) return;
   st.locked = true;
   var good = (v === st.q.ans);
-  if (good) { st.correct++; btn.classList.add('good'); el('flash').className = 'flash good'; el('flash').textContent = 'Nice!'; }
+  if (good) { st.correct++; btn.classList.add('good'); el('flash').className = 'flash good'; el('flash').textContent = 'Nice!'; if (window.rewardSound) rewardSound(); }
   else {
     st.wrong++; btn.classList.add('bad');
     el('flash').className = 'flash bad'; el('flash').textContent = 'Answer: ' + st.q.ans;
