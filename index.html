@@ -303,6 +303,20 @@ var MEDIA = {
     { label: 'Session 1 \u2014 One More, One Less', video: 'media/s1-tiem-video.mp4', pdf: 'media/s1-tiem-worksheet.pdf', quiz: 'media/s1-tiem-quiz.html', game: 'media/s1-tiem-game.html' }
   ]
 };
+var REVIEW = {
+  'Tala': { label: 'Everything So Far \u2014 Review Quiz (Sessions 1\u20133)', href: 'media/review-tala-s1-3.html', note: '12 questions on everything we have done so far.' },
+  'Tiem': { label: 'Everything So Far \u2014 Review Quiz (Sessions 1\u20133)', href: 'media/review-tiem-s1-3.html', note: '12 questions on everything we have done so far.' }
+};
+function reviewCard_(){
+  var r = REVIEW[String((S.student && S.student.name) || '')];
+  if (!r) return '';
+  return '<div class="card" style="border:2px solid #6C3AA6;background:linear-gradient(180deg,#F4ECFF,#fff)">' +
+    '<div style="font-weight:800;font-size:18px">' + esc(r.label) + '</div>' +
+    '<div class="muted" style="margin-top:4px">' + esc(r.note) + '</div>' +
+    '<div style="height:10px"></div>' +
+    '<a class="btn" href="' + r.href + '" target="_blank" rel="noopener">Start the review quiz</a>' +
+    '</div>';
+}
 function sessionCard_(m, list){
   var h = '<div class="card">' +
     '<div style="font-weight:800;font-size:18px">Your session: ' + esc(m.label) + '</div>';
@@ -325,8 +339,8 @@ function sessionCard_(m, list){
 }
 function mediaCard_(list){
   var arr = MEDIA[String((S.student && S.student.name) || '')];
-  if (!arr || !arr.length) return '';
-  var out = '';
+  if (!arr || !arr.length) return reviewCard_();
+  var out = reviewCard_();
   for (var i = 0; i < arr.length; i++) out += sessionCard_(arr[i], list);
   return out;
 }
