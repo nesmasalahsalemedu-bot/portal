@@ -43,10 +43,10 @@ button.opt:disabled{cursor:default}
 function b64buf(s){const b=atob(s);const u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);return u;}
 async function unlockPhoto(){
   try{
-    const data=b64buf(PHOTO_PAYLOAD);const iv=data.slice(0,12);const tag=data.slice(12,28);const ct=data.slice(28);
+    const data=b64buf(PHOTO_PAYLOAD);const iv=data.slice(0,12);const tag=data.slice(12,28);const ct=data.slice(28);const all=new Uint8Array(ct.length+tag.length);all.set(ct,0);all.set(tag,ct.length);
     const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(GATE_CODE),"PBKDF2",false,["deriveKey"]);
     const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64buf(PHOTO_SALT),iterations:200000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
-    const buf=await crypto.subtle.decrypt({name:"AES-GCM",iv:iv,tag:tag},key,ct);
+    const buf=await crypto.subtle.decrypt({name:"AES-GCM",iv:iv},key,all);
     const url=URL.createObjectURL(new Blob([buf],{type:"image/jpeg"}));
     document.querySelectorAll("img[data-avatar]").forEach(i=>{i.src=url;});
   }catch(e){console.warn("photo locked",e);}
