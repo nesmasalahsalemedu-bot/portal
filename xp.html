@@ -409,16 +409,31 @@ function minutesFromText(t){
 
 function demoData(){
   var today = new Date();
-  function ago(n){ var d = new Date(today.getTime() - n*86400000); return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2) + 'T18:00:00'; }
+  function ago(n){
+    var d = new Date(today.getTime() - n*86400000);
+    return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2) + 'T18:00:00';
+  }
+  function hw(id, title, pct, day){ return {id:id, title:title, kind:'homework', done:true, percent:pct, ts:ago(day), due:ago(day-1), late:false}; }
+  function ex(id, title, day){ return {id:id, title:title, kind:'exam', done:true, percent:null, resultHidden:true, ts:ago(day), due:ago(day-1), late:false}; }
   var list = [
-    {id:'d1', title:'Homework 1 — Unit 3', kind:'homework', done:true, percent:63, ts:ago(26), due:ago(24), late:false},
-    {id:'d2', title:'Homework 2 — Unit 3', kind:'homework', done:true, percent:77, ts:ago(19), due:ago(18), late:false},
-    {id:'d3', title:'Exam — Unit 3', kind:'exam', done:true, percent:null, resultHidden:true, ts:ago(12), due:ago(11), late:false},
-    {id:'d4', title:'Homework 3 — Unit 4', kind:'homework', done:true, percent:93, ts:ago(5), due:ago(4), late:false},
-    {id:'d5', title:'Homework 4 — Unit 4', kind:'homework', done:true, percent:97, ts:ago(1), due:ago(0), late:false},
-    {id:'d6', title:'Exam — Unit 4', kind:'exam', done:false, percent:null}
+    hw('d1','Homework 1 — Unit 3: Factors and Multiples',45,34),
+    hw('d2','Homework 2 — Unit 3: Divisibility Rules',58,31),
+    ex('d3','Exam — Unit 3',28),
+    hw('d4','Homework 3 — Unit 3: Prime Numbers',62,24),
+    hw('d5','Homework 4 — Unit 4: Fractions',71,20),
+    hw('d6','Homework 5 — Unit 4: Adding Fractions',80,18),
+    hw('d7','Homework 6 — Unit 4: Mixed Numbers',76,12),
+    ex('d8','Exam — Unit 4',9),
+    hw('d9','Homework 7 — Unit 5: Decimals',88,6),
+    hw('d10','Homework 8 — Unit 5: Multiplying Decimals',92,5),
+    hw('d11','Homework 9 — Unit 5: Dividing Decimals',100,4),
+    hw('d12','Homework 10 — Unit 5: Word Problems',95,3),
+    hw('d13','Homework 11 — Unit 6: Percent',90,2),
+    hw('d14','Homework 12 — Unit 6: Percent of a Number',97,1),
+    {id:'d15', title:'Exam — Unit 6', kind:'exam', done:false, percent:null},
+    {id:'d16', title:'Homework 13 — Unit 6: Ratio', kind:'homework', done:false, percent:null}
   ];
-  return {student:{name:'Sample Student', gradeLabel:'Grade 6', trackLabel:'National'}, list:list, points:1420, focus:96, demo:true};
+  return {student:{name:'Sample Student', gradeLabel:'Grade 6', trackLabel:'National'}, list:list, points:1420, focus:186, demo:true};
 }
 
 function showMsg(html){ document.getElementById('app').innerHTML = html; }
