@@ -148,6 +148,9 @@ function parseDate(s){
   var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if(m) return new Date(+m[1], +m[2]-1, +m[3]);
   m = s.match(/^(\d{1,2}):(\d{2}):?(\d{2})?\s*(\S+)\s+(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+  if(!m){                                  // a bare "d/m" has no year: never guess one
+    if(/^\d{1,2}\/\d{1,2}$/.test(s)) return null;
+  }
   if(m){
     var h = (+m[1]) % 12;
     if(m[4] === 'م') h += 12;
@@ -226,12 +229,13 @@ function computeXP(list, focusMinutes, today){
   xp += focus;
 
   xp = Math.round(xp);
+  var dated = scored.length;
   var lv = levelInfo(xp);
   var badges = {
     first:  done >= 1,
     perfect: perfect >= 1,
     comeback: progress >= 15,
-    roll3:  best >= 3,
+    roll3:  best >= 3 && dated >= 3,
     week7:  best >= 7,
     unitstar: examStar >= 1,
     worker: done >= 10,
@@ -241,7 +245,7 @@ function computeXP(list, focusMinutes, today){
     xp: xp, coins: coins, level: lv, done: done, perfect: perfect, examStar: examStar,
     onTime: onTime, streak: cur, bestStreak: best, progress: progress,
     streakBonus: streakBonus, focusXP: focus, focusMinutes: Math.round(focusMinutes||0),
-    badges: badges, items: perItem, days: dayList
+    badges: badges, items: perItem, days: dayList, dated: dated
   };
 }
 
@@ -308,7 +312,7 @@ function renderDash(student, stats, points, list){
         chip('xp', 'XP', stats.xp.toLocaleString(), 'Never spent — it grows') +
         chip('coin', 'Coins', stats.coins, 'Spendable (shop soon)') +
         chip('', 'Points', (points || 0).toLocaleString(), 'From Ms Nesma\'s points') +
-        chip('streak', 'Streak', stats.streak + (stats.streak === 1 ? ' day' : ' days'), 'Best: ' + stats.bestStreak + (stats.bestStreak === 1 ? ' day' : ' days')) +
+        chip('streak', 'Streak', stats.dated >= 2 ? (stats.streak + (stats.streak === 1 ? ' day' : ' days')) : '—', stats.dated >= 2 ? ('Best: ' + stats.bestStreak + (stats.bestStreak === 1 ? ' day' : ' days')) : 'Needs dated records') +
        '</div>';
 
   var next = (list || []).filter(function(a){ return a && !a.done; })[0];
@@ -325,6 +329,7 @@ function renderDash(student, stats, points, list){
          '<span class="pill gold">+ ' + RULES.streak3 + ' XP</span></div></div>';
   }
 
+  if(stats.dated >= 2){
   h += '<div class="card"><div style="font-weight:800;margin-bottom:2px">Your last 6 weeks</div>' +
        '<div class="muted">XP from homework and exams</div><div class="chart">';
   wk.forEach(function(w){
@@ -333,6 +338,10 @@ function renderDash(student, stats, points, list){
          '<div class="b" style="height:' + pct + '%"></div><div class="l">' + w.label + '</div></div>';
   });
   h += '</div></div>';
+  } else {
+  h += '<div class="card"><div style="font-weight:800">Your last 6 weeks</div>' +
+       '<div class="muted" style="margin-top:6px">Your records do not carry dates yet, so this chart waits. Your XP below is already counted from your finished work.</div></div>';
+  }
 
   h += '<div class="card"><div style="font-weight:800">Badges</div>' +
        '<div class="muted">' + Object.keys(stats.badges).filter(function(k){ return stats.badges[k]; }).length + ' of ' + BADGE_DEFS.length + ' unlocked</div>' +
@@ -366,7 +375,7 @@ function renderDash(student, stats, points, list){
        '<tr><td>Streak of 3 / 7 days</td><td class="r">+' + RULES.streak3 + ' / +' + RULES.streak7 + '</td></tr>' +
        '<tr><td>Time on task</td><td class="r">up to +' + RULES.focusCap + '</td></tr></table>' +
        '<div class="muted" style="margin-top:10px">Levels: ' + [1,2,3,4,5,6,7].map(function(n){ return n + ' at ' + levelFloor(n).toLocaleString(); }).join(' · ') + ' XP</div>' +
-       '<div class="muted" style="margin-top:8px">Your exam mark stays with Ms Nesma. XP counts finishing the exam; the score part appears only when she shows your result.</div>' +
+       '<div class="muted" style="margin-top:8px">Your marks stay with Ms Nesma. XP counts finishing your work; the score part is added from her records and never shows a mark on this page.</div>' +
        '</details></div>';
 
   h += '<div class="note">This is a preview. Nothing on this page changes your marks or your record.</div>';
