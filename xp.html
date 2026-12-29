@@ -349,7 +349,7 @@ function renderDash(student, stats, points, list){
        '<div style="text-align:right"><div style="font-weight:800;color:var(--p)">' + fmtMin(stats.focusMinutes) + '</div>' +
        '<div class="muted">+' + stats.focusXP + ' XP</div></div></div></div>';
 
-  h += '<div class="card"><div style="font-weight:800">Next up</div>' +
+  h += '<div class="card"><div style="font-weight:800">Ways to earn XP</div>' +
        '<div class="goal">Finish your next homework <b>+' + RULES.hwDone + ' XP</b> <span class="muted">(score adds up to +50)</span></div>' +
        '<div class="goal">Hand it in on time <b>+' + RULES.onTime + ' XP</b></div>' +
        '<div class="goal">Beat your own average <b>+' + RULES.progressBonus + ' XP</b> <span class="muted">' + (stats.progress ? '(you: ' + (stats.progress>0?'+':'') + stats.progress + ' points)' : '') + '</span></div>' +
