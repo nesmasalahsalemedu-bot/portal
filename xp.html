@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Progress — Nesma's Math Corner</title>
+<style>
+  :root{
+    --p:#6C3AA6; --p2:#8E5BC8; --bg:#F6F3FB; --ink:#241B35; --mut:#6E6480;
+    --ok:#1E9E6A; --bad:#D94A4A; --gold:#C48A00; --line:#E7E0F2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+  .wrap{max-width:560px;margin:0 auto;padding:0 14px 40px}
+  header{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:16px 14px;border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(108,58,166,.22)}
+  header .inner{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  header h1{margin:0;font-size:19px;font-weight:700}
+  header .sub{font-size:12.5px;opacity:.92}
+  header a.back{color:#fff;text-decoration:none;background:rgba(255,255,255,.16);border-radius:11px;padding:8px 12px;font-size:13px;font-weight:700}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 8px rgba(36,27,53,.04)}
+  .muted{color:var(--mut);font-size:13.5px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:13px;font-size:16px;font-weight:700;background:var(--p);color:#fff;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none}
+  .btn.ghost{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+  .pill{display:inline-block;background:#F3EDFB;color:var(--p);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:700}
+  .pill.gold{background:#FFF6E0;color:#8A5B00}
+  .av{width:56px;height:56px;border-radius:50%;background:#F3EDFB;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--p);font-size:20px;flex:0 0 auto;overflow:hidden}
+  .av img{width:100%;height:100%;object-fit:cover}
+  .name{font-weight:800;font-size:19px;line-height:1.25}
+  .lvlcard{background:linear-gradient(180deg,#F7F1FF,#fff);border:1px solid #E4D8F7}
+  .ring{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;position:relative}
+  .ring .in{width:94px;height:94px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 1px var(--line)}
+  .ring .lv{font-size:11px;letter-spacing:.08em;color:var(--mut);font-weight:800;text-transform:uppercase}
+  .ring .num{font-size:30px;font-weight:800;color:var(--p);line-height:1}
+  .lvtitle{text-align:center;font-weight:800;font-size:17px;margin:2px 0 2px}
+  .bar{height:12px;border-radius:999px;background:#EFE8F9;overflow:hidden;margin:10px 0 6px}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#8E5BC8,#6C3AA6)}
+  .chips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+  .chip .k{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+  .chip .v{font-size:22px;font-weight:800;line-height:1.25}
+  .chip .n{font-size:12px;color:var(--mut)}
+  .chip.xp{border-color:#D9C9F2}
+  .chip.coin{border-color:#F0DFAF;background:linear-gradient(180deg,#FFFBF0,#fff)}
+  .chip.streak{border-color:#F7D5C8;background:linear-gradient(180deg,#FFF7F3,#fff)}
+  .chart{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:10px}
+  .chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+  .chart .b{width:100%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#8E5BC8,#6C3AA6);min-height:4px}
+  .chart .l{font-size:10.5px;color:var(--mut);font-weight:700}
+  .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .bd{text-align:center;border-radius:14px;padding:10px 4px;background:#FAF7FE;border:1px solid var(--line)}
+  .bd .e{font-size:22px;line-height:1.2;filter:none}
+  .bd .t{font-size:10.5px;font-weight:800;line-height:1.25;margin-top:2px}
+  .bd.lock{opacity:.42;background:#F7F5FA}
+  .bd.lock .e{filter:grayscale(1)}
+  .bd .h{font-size:9.5px;color:var(--mut);line-height:1.2;margin-top:2px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line)}
+  th{color:var(--mut);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  td.r{text-align:right;font-weight:800;color:var(--p);white-space:nowrap}
+  .note{background:#FFF9E8;border:1px solid #F0DFAF;border-radius:14px;padding:12px;font-size:13px;color:#6B5200;margin:12px 0}
+  .demo{background:#6C3AA6;color:#fff;border-radius:0 0 14px 14px;padding:8px 14px;font-size:12.5px;font-weight:700;text-align:center}
+  .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
+  .foot a{color:var(--p);font-weight:700;text-decoration:none}
+  details{margin-top:6px}
+  summary{cursor:pointer;font-weight:700;color:var(--p);font-size:14px}
+  .goal{border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+  .goal:first-of-type{border-top:0}
+  .goal b{color:var(--p)}
+  .loading{padding:26px 0;text-align:center;color:var(--mut);font-size:14px}
+  @media (max-width:360px){ .chips{grid-template-columns:1fr} .badges{grid-template-columns:repeat(3,1fr)} }
+</style>
+</head>
+<body>
+<header><div class="inner">
+  <div><h1>My Progress</h1><div class="sub" id="sub">Nesma's Math Corner</div></div>
+  <a class="back" href="./index.html">Back</a>
+</div></header>
+<div id="demobar"></div>
+<div class="wrap" id="app"><div class="loading">Loading your progress…</div></div>
+
+<script>
+/* ------------------------------------------------------------------
+   My Progress — XP / Level / Coins / Streak layer for Nesma's Math Corner.
+   Everything here is computed in the browser from the student's own
+   records (homework, exams, solving time). It reads only. It changes
+   no mark, no score and no sheet.
+   ------------------------------------------------------------------ */
+var API_URL = 'https://script.google.com/macros/s/AKfycbwlrfV-b24hO4EjE9ClxEYrmrGGEGOLx55IFqnyQTveU9SyfGEsemCvXAkUqP08PsQgHQ/exec';
+
+function apiJsonp(fn, args){
+  return new Promise(function(res, rej){
+    window.__jpn = window.__jpn || 0;
+    var cb = "_cb" + (++window.__jpn);
+    var s = document.createElement('script');
+    var done = false;
+    window[cb] = function(d){ done = true; cleanup(); res(d); };
+    function cleanup(){ try{ delete window[cb]; }catch(e){ window[cb]=undefined; } if(s.parentNode) s.parentNode.removeChild(s); }
+    s.onerror = function(){ if(done) return; cleanup(); rej(new Error('network')); };
+    s.src = API_URL + '?action=' + encodeURIComponent(fn) + '&args=' + encodeURIComponent(JSON.stringify(args)) + '&callback=' + cb + '&_=' + Date.now();
+    document.head.appendChild(s);
+    setTimeout(function(){ if(done) return; cleanup(); rej(new Error('timeout')); }, 45000);
+  });
+}
+function api(fn){
+  var args = Array.prototype.slice.call(arguments, 1);
+  return fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:fn, args:args}), redirect:'follow'})
+    .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.text(); })
+    .then(function(t){ try{ return JSON.parse(t); }catch(e){ return apiJsonp(fn, args); } })
+    .catch(function(){ return apiJsonp(fn, args); });
+}
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ---------------- the rules (one place, easy to change) ---------------- */
+var RULES = {
+  hwDone: 20, hwScoreFactor: 0.5,      // homework: finish + up to 50 for the score
+  examDone: 30, examScoreFactor: 0.7,  // exam: finish + up to 70 for the score
+  onTime: 10,                          // handed in before the deadline
+  progressBonus: 15,                   // last 3 scores average >= first 3 + 10 points
+  streak3: 10, streak7: 25,            // one-off streak bonuses
+  focusPer10Min: 1, focusCap: 40,      // time on task, capped so it cannot be farmed
+  coinsHw: 2, coinsExam: 3, coinsPerfect: 2
+};
+var TITLES = ['Rookie','Explorer','Problem Solver','Number Ninja','Pattern Hunter','Math Master','Corner Legend','Legend+'];
+var FLOORS = [0, 100, 300, 650, 1200, 2000, 3200, 4800];   // XP needed to reach level 1, 2, 3 ...
+function levelFloor(n){ return (n >= 1 && n <= FLOORS.length) ? FLOORS[n-1] : FLOORS[FLOORS.length-1] + (n - FLOORS.length) * 1800; }
+
+function levelInfo(xp){
+  var lv = 1;
+  while(levelFloor(lv+1) <= xp && lv < 40) lv++;
+  var cur = levelFloor(lv), nxt = levelFloor(lv+1);
+  return {
+    level: lv,
+    title: TITLES[lv-1] || TITLES[TITLES.length-1],
+    into: xp - cur,
+    span: nxt - cur,
+    toNext: nxt - xp,
+    nextAt: nxt,
+    pct: Math.max(0, Math.min(100, Math.round((xp - cur) / (nxt - cur) * 100)))
+  };
+}
+
+/* Arabic ("1:29:14 م 2026/12/13") or ISO dates, both to a local day number */
+function parseDate(s){
+  s = String(s == null ? '' : s).trim();
+  if(!s) return null;
+  var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(m) return new Date(+m[1], +m[2]-1, +m[3]);
+  m = s.match(/^(\d{1,2}):(\d{2}):?(\d{2})?\s*(\S+)\s+(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+  if(m){
+    var h = (+m[1]) % 12;
+    if(m[4] === 'م') h += 12;
+    return new Date(+m[5], +m[6]-1, +m[7], h, +m[2], m[3] ? +m[3] : 0);
+  }
+  var d = new Date(s);
+  return isNaN(d.getTime()) ? null : d;
+}
+function dayNum(d){ return Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 86400000); }
+
+/* core: assignments (from apiMyAssignments) + focus minutes -> XP, level, badges */
+function computeXP(list, focusMinutes, today){
+  today = today || new Date();
+  var xp = 0, coins = 0, done = 0, perfect = 0, examStar = 0, onTime = 0;
+  var scored = [];        // {day, xp, pct} for the chart + progress bonus
+  var days = {};          // day -> any activity
+  var perItem = [];
+
+  (list || []).forEach(function(a){
+    if(!a || !a.done) return;
+    done++;
+    var kind = String(a.kind || '');
+    var exam = kind.indexOf('exam') === 0;
+    var d = parseDate(a.ts);
+    var itemXP = exam ? RULES.examDone : RULES.hwDone;
+    var itemCoins = exam ? RULES.coinsExam : RULES.coinsHw;
+    var pct = (a.resultHidden || a.percent == null || a.percent === '') ? null : Number(a.percent);
+    if(pct != null && !isNaN(pct)){
+      itemXP += Math.round(pct * (exam ? RULES.examScoreFactor : RULES.hwScoreFactor));
+      if(pct >= 100){ perfect++; itemCoins += RULES.coinsPerfect; }
+      if(exam && pct >= 90) examStar++;
+    }
+    if(a.due && !a.late){ itemXP += RULES.onTime; onTime++; }
+    xp += itemXP; coins += itemCoins;
+    if(d){ days[dayNum(d)] = 1; scored.push({day: dayNum(d), xp: itemXP, pct: pct, date: d}); }
+    perItem.push({id: a.id, title: a.title, kind: kind, xp: itemXP, pct: pct, date: d});
+  });
+
+  /* progress bonus: recent work better than early work */
+  var sorted = scored.slice().sort(function(x,y){ return x.day - y.day; });
+  var withPct = sorted.filter(function(s){ return s.pct != null; });
+  var progress = 0;
+  if(withPct.length >= 4){
+    var k = Math.min(3, Math.floor(withPct.length/2));
+    var firstAvg = withPct.slice(0,k).reduce(function(t,s){ return t + s.pct; },0)/k;
+    var lastAvg = withPct.slice(-k).reduce(function(t,s){ return t + s.pct; },0)/k;
+    progress = Math.round(lastAvg - firstAvg);
+    if(progress >= 10) xp += RULES.progressBonus;
+  }
+
+  /* streaks over days with any submission */
+  var dayList = Object.keys(days).map(Number).sort(function(a,b){ return a-b; });
+  var best = 0, run = 0, prev = null;
+  dayList.forEach(function(d){
+    run = (prev !== null && d - prev === 1) ? run + 1 : 1;
+    if(run > best) best = run;
+    prev = d;
+  });
+  var cur = 0;
+  if(dayList.length){
+    var td = dayNum(today);
+    var last = dayList[dayList.length-1];
+    if(td - last <= 1){                       // today or yesterday: still alive
+      cur = 1;
+      for(var i = dayList.length-1; i > 0; i--){
+        if(dayList[i] - dayList[i-1] === 1) cur++; else break;
+      }
+    }
+  }
+  var streakBonus = 0;
+  if(best >= 7) streakBonus = RULES.streak7; else if(best >= 3) streakBonus = RULES.streak3;
+  xp += streakBonus;
+
+  /* focus: minutes on task, capped */
+  var focus = Math.max(0, Math.min(RULES.focusCap, Math.round((focusMinutes || 0) / 10) * RULES.focusPer10Min));
+  xp += focus;
+
+  xp = Math.round(xp);
+  var lv = levelInfo(xp);
+  var badges = {
+    first:  done >= 1,
+    perfect: perfect >= 1,
+    comeback: progress >= 15,
+    roll3:  best >= 3,
+    week7:  best >= 7,
+    unitstar: examStar >= 1,
+    worker: done >= 10,
+    level5: lv.level >= 5
+  };
+  return {
+    xp: xp, coins: coins, level: lv, done: done, perfect: perfect, examStar: examStar,
+    onTime: onTime, streak: cur, bestStreak: best, progress: progress,
+    streakBonus: streakBonus, focusXP: focus, focusMinutes: Math.round(focusMinutes||0),
+    badges: badges, items: perItem, days: dayList
+  };
+}
+
+/* last N 7-day buckets of XP, for the chart */
+function weekly(stats, weeks, today){
+  today = today || new Date();
+  var end = dayNum(today);
+  var out = [];
+  for(var i = weeks-1; i >= 0; i--){
+    var hi = end - i*7, lo = hi - 6;
+    var sum = 0;
+    stats.items.forEach(function(it){
+      if(!it.date) return;
+      var d = dayNum(it.date);
+      if(d >= lo && d <= hi) sum += it.xp;
+    });
+    var hiDate = new Date((hi + 0.5) * 86400000);
+    var lab = ('0' + hiDate.getDate()).slice(-2) + '/' + ('0' + (hiDate.getMonth() + 1)).slice(-2);
+    out.push({label: i === 0 ? 'now' : lab, xp: sum});
+  }
+  return out;
+}
+
+var BADGE_DEFS = [
+  {k:'first',   e:'🚀', t:'First Step',   h:'Hand in your first task'},
+  {k:'perfect', e:'💯', t:'Perfect',      h:'Get 100% on a task'},
+  {k:'comeback',e:'📈', t:'Comeback',     h:'Lift your average by 15'},
+  {k:'roll3',   e:'🔥', t:'On a Roll',    h:'3 days in a row'},
+  {k:'week7',   e:'🏅', t:'Week Warrior', h:'7 days in a row'},
+  {k:'unitstar',e:'⭐', t:'Unit Star',    h:'90%+ on an exam'},
+  {k:'worker',  e:'🧱', t:'Hard Worker',  h:'Hand in 10 tasks'},
+  {k:'level5',  e:'👑', t:'Level 5',      h:'Reach Level 5'}
+];
+
+/* ---------------- rendering ---------------- */
+function chip(cls, k, v, n){
+  return '<div class="chip ' + cls + '"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="n">' + n + '</div></div>';
+}
+function renderDash(student, stats, points, list){
+  var lv = stats.level;
+  var wk = weekly(stats, 6);
+  var maxWk = Math.max.apply(null, wk.map(function(w){ return w.xp; }).concat([1]));
+  var ring = 'conic-gradient(#6C3AA6 ' + (lv.pct*3.6) + 'deg, #EFE8F9 0deg)';
+
+  var h = '';
+  h += '<div class="card"><div class="row">' +
+        '<div style="display:flex;align-items:center;gap:12px">' +
+          '<div class="av">' + esc(String(student.name||'?').charAt(0)) + '</div>' +
+          '<div><div class="name">' + esc(student.name) + '</div>' +
+          '<div class="muted">' + esc(student.gradeLabel || '') + (student.trackLabel ? ' · ' + esc(student.trackLabel) : '') + '</div>' +
+          '<div style="margin-top:6px"><span class="pill">Grade 6 trial</span></div></div>' +
+        '</div></div></div>';
+
+  h += '<div class="card lvlcard">' +
+        '<div class="ring" style="background:' + ring + '"><div class="in"><div><div class="lv">Level</div><div class="num">' + lv.level + '</div></div></div></div>' +
+        '<div class="lvtitle">' + esc(lv.title) + '</div>' +
+        '<div class="muted" style="text-align:center">' + stats.xp.toLocaleString() + ' XP in total</div>' +
+        '<div class="bar"><i style="width:' + lv.pct + '%"></i></div>' +
+        '<div class="row"><div class="muted">' + lv.into + ' / ' + lv.span + ' XP this level</div>' +
+        '<div class="muted"><b style="color:var(--p)">' + lv.toNext + ' XP</b> to Level ' + (lv.level+1) + '</div></div>' +
+       '</div>';
+
+  h += '<div class="chips">' +
+        chip('xp', 'XP', stats.xp.toLocaleString(), 'Never spent — it grows') +
+        chip('coin', 'Coins', stats.coins, 'Spendable (shop soon)') +
+        chip('', 'Points', (points || 0).toLocaleString(), 'From Ms Nesma\'s points') +
+        chip('streak', 'Streak', stats.streak + (stats.streak === 1 ? ' day' : ' days'), 'Best: ' + stats.bestStreak + (stats.bestStreak === 1 ? ' day' : ' days')) +
+       '</div>';
+
+  var next = (list || []).filter(function(a){ return a && !a.done; })[0];
+  if(next){
+    var isExam = String(next.kind || '').indexOf('exam') === 0;
+    h += '<div class="card" style="border-color:#C9A227;background:linear-gradient(180deg,#FFF9E8,#fff)">' +
+         '<div class="row"><div><div style="font-weight:800">Next up</div>' +
+         '<div class="muted">' + esc(next.title) + '</div></div>' +
+         '<span class="pill gold">+ ' + (isExam ? RULES.examDone : RULES.hwDone) + ' XP</span></div></div>';
+  } else if(stats.streak === 0){
+    h += '<div class="card" style="border-color:#C9A227;background:linear-gradient(180deg,#FFF9E8,#fff)">' +
+         '<div class="row"><div><div style="font-weight:800">Start a new streak</div>' +
+         '<div class="muted">Nothing is waiting for you right now — come back when Ms Nesma adds the next task.</div></div>' +
+         '<span class="pill gold">+ ' + RULES.streak3 + ' XP</span></div></div>';
+  }
+
+  h += '<div class="card"><div style="font-weight:800;margin-bottom:2px">Your last 6 weeks</div>' +
+       '<div class="muted">XP from homework and exams</div><div class="chart">';
+  wk.forEach(function(w){
+    var pct = Math.max(4, Math.round(w.xp / maxWk * 100));
+    h += '<div class="col"><div class="muted" style="font-size:10.5px;font-weight:800">' + (w.xp ? w.xp : '') + '</div>' +
+         '<div class="b" style="height:' + pct + '%"></div><div class="l">' + w.label + '</div></div>';
+  });
+  h += '</div></div>';
+
+  h += '<div class="card"><div style="font-weight:800">Badges</div>' +
+       '<div class="muted">' + Object.keys(stats.badges).filter(function(k){ return stats.badges[k]; }).length + ' of ' + BADGE_DEFS.length + ' unlocked</div>' +
+       '<div class="badges">';
+  BADGE_DEFS.forEach(function(b){
+    var on = !!stats.badges[b.k];
+    h += '<div class="bd' + (on ? '' : ' lock') + '"><div class="e">' + b.e + '</div><div class="t">' + b.t + '</div>' +
+         '<div class="h">' + (on ? 'Unlocked' : b.h) + '</div></div>';
+  });
+  h += '</div></div>';
+
+  h += '<div class="card"><div class="row"><div><div style="font-weight:800">Time on task</div>' +
+       '<div class="muted">Counting time you actually spend solving</div></div>' +
+       '<div style="text-align:right"><div style="font-weight:800;color:var(--p)">' + fmtMin(stats.focusMinutes) + '</div>' +
+       '<div class="muted">+' + stats.focusXP + ' XP</div></div></div></div>';
+
+  h += '<div class="card"><div style="font-weight:800">Next up</div>' +
+       '<div class="goal">Finish your next homework <b>+' + RULES.hwDone + ' XP</b> <span class="muted">(score adds up to +50)</span></div>' +
+       '<div class="goal">Hand it in on time <b>+' + RULES.onTime + ' XP</b></div>' +
+       '<div class="goal">Beat your own average <b>+' + RULES.progressBonus + ' XP</b> <span class="muted">' + (stats.progress ? '(you: ' + (stats.progress>0?'+':'') + stats.progress + ' points)' : '') + '</span></div>' +
+       '<div class="goal">3 days in a row <b>+' + RULES.streak3 + ' XP</b>, 7 days <b>+' + RULES.streak7 + ' XP</b></div></div>';
+
+  h += '<div class="card"><details><summary>How XP works</summary>' +
+       '<table><tr><th>What you do</th><th style="text-align:right">XP</th></tr>' +
+       '<tr><td>Hand in a homework</td><td class="r">+' + RULES.hwDone + '</td></tr>' +
+       '<tr><td>Homework score</td><td class="r">up to +50</td></tr>' +
+       '<tr><td>Hand in an exam</td><td class="r">+' + RULES.examDone + '</td></tr>' +
+       '<tr><td>Exam score</td><td class="r">up to +70</td></tr>' +
+       '<tr><td>On time</td><td class="r">+' + RULES.onTime + '</td></tr>' +
+       '<tr><td>Better than your own start</td><td class="r">+' + RULES.progressBonus + '</td></tr>' +
+       '<tr><td>Streak of 3 / 7 days</td><td class="r">+' + RULES.streak3 + ' / +' + RULES.streak7 + '</td></tr>' +
+       '<tr><td>Time on task</td><td class="r">up to +' + RULES.focusCap + '</td></tr></table>' +
+       '<div class="muted" style="margin-top:10px">Levels: ' + [1,2,3,4,5,6,7].map(function(n){ return n + ' at ' + levelFloor(n).toLocaleString(); }).join(' · ') + ' XP</div>' +
+       '<div class="muted" style="margin-top:8px">Your exam mark stays with Ms Nesma. XP counts finishing the exam; the score part appears only when she shows your result.</div>' +
+       '</details></div>';
+
+  h += '<div class="note">This is a preview. Nothing on this page changes your marks or your record.</div>';
+  h += '<div class="foot"><a href="./index.html">Back to my homework</a></div>';
+  return h;
+}
+function fmtMin(m){
+  m = Math.round(m || 0);
+  if(m < 60) return m + ' min';
+  var hh = Math.floor(m/60), mm = m % 60;
+  return hh + 'h' + (mm ? ' ' + mm + 'm' : '');
+}
+
+/* ---------------- data ---------------- */
+function getLocal(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function studentLocal(){ try{ return JSON.parse(localStorage.getItem('np_student') || 'null'); }catch(e){ return null; } }
+
+function timeCacheKey(sid){ return 'xp_time_' + sid; }
+function readTimeCache(sid){
+  try{
+    var o = JSON.parse(localStorage.getItem(timeCacheKey(sid)) || 'null');
+    if(!o) return null;
+    if(o.day !== new Date().toDateString()) return null;   // refresh once a day
+    return o;
+  }catch(e){ return null; }
+}
+function writeTimeCache(sid, obj){ try{ localStorage.setItem(timeCacheKey(sid), JSON.stringify(obj)); }catch(e){} }
+
+/* minutes: sum of solving times the platform recorded, for the most recent items */
+function minutesFromText(t){
+  t = String(t || '');
+  var m = t.match(/(\d+)\s*[:٫.]\s*(\d{2})/);
+  if(m) return (+m[1]) + (+m[2])/60;
+  m = t.match(/(\d+)\s*(?:دقيقة|دقائق|min|mins|minute)/i);
+  if(m) return +m[1];
+  m = t.match(/(\d+)\s*(?:ساعة|ساعات|hour|hours|h)\b/i);
+  if(m) return +m[1] * 60;
+  return 0;
+}
+
+function demoData(){
+  var today = new Date();
+  function ago(n){ var d = new Date(today.getTime() - n*86400000); return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2) + 'T18:00:00'; }
+  var list = [
+    {id:'d1', title:'Homework 1 — Unit 3', kind:'homework', done:true, percent:63, ts:ago(26), due:ago(24), late:false},
+    {id:'d2', title:'Homework 2 — Unit 3', kind:'homework', done:true, percent:77, ts:ago(19), due:ago(18), late:false},
+    {id:'d3', title:'Exam — Unit 3', kind:'exam', done:true, percent:null, resultHidden:true, ts:ago(12), due:ago(11), late:false},
+    {id:'d4', title:'Homework 3 — Unit 4', kind:'homework', done:true, percent:93, ts:ago(5), due:ago(4), late:false},
+    {id:'d5', title:'Homework 4 — Unit 4', kind:'homework', done:true, percent:97, ts:ago(1), due:ago(0), late:false},
+    {id:'d6', title:'Exam — Unit 4', kind:'exam', done:false, percent:null}
+  ];
+  return {student:{name:'Sample Student', gradeLabel:'Grade 6', trackLabel:'National'}, list:list, points:1420, focus:96, demo:true};
+}
+
+function showMsg(html){ document.getElementById('app').innerHTML = html; }
+
+function load(){
+  var q = location.search || '';
+  if(/[?&]demo=1/.test(q)){
+    document.getElementById('demobar').innerHTML = '<div class="demo">Demo preview — sample data, not a real student</div>';
+    var d = demoData();
+    var st = computeXP(d.list, d.focus, new Date());
+    showMsg(renderDash(d.student, st, d.points, d.list));
+    return;
+  }
+  var token = getLocal('np_token'), student = studentLocal();
+  if(!token || !student){
+    showMsg('<div class="card"><div style="font-weight:800;font-size:17px">Log in first</div>' +
+      '<div class="muted" style="margin-top:6px">Your XP page uses your own login. Log in on the home page, then come back here.</div>' +
+      '<div style="height:12px"></div><a class="btn" href="./index.html">Go to login</a>' +
+      '<div style="height:10px"></div><a class="btn ghost" href="./xp.html?demo=1">See a preview with sample data</a></div>');
+    return;
+  }
+  document.getElementById('sub').textContent = student.name + ' · ' + (student.gradeLabel || '');
+  var grade = String(student.grade || student.gradeKey || '');
+  if(grade && grade !== 'G6'){
+    showMsg('<div class="card"><div style="font-weight:800;font-size:17px">Not open yet for your grade</div>' +
+      '<div class="muted" style="margin-top:6px">The XP page is running for Grade 6 first. Your turn comes next.</div>' +
+      '<div style="height:12px"></div><a class="btn" href="./index.html">Back to my homework</a>' +
+      '<div style="height:10px"></div><a class="btn ghost" href="./xp.html?demo=1">See what it looks like</a></div>');
+    return;
+  }
+  Promise.all([
+    api('apiMyAssignments', token),
+    api('apiMyStars', token).catch(function(){ return null; })
+  ]).then(function(res){
+    var r = res[0];
+    if(!r || !r.ok){
+      try{ localStorage.removeItem('np_token'); }catch(e){}
+      showMsg('<div class="card"><div style="font-weight:800">Your session ended</div><div class="muted" style="margin-top:6px">Log in again to see your XP.</div><div style="height:12px"></div><a class="btn" href="./index.html">Go to login</a></div>');
+      return;
+    }
+    var list = (r.list || []).slice();
+    var sid = String(student.id || student.name || '');
+    var cache = readTimeCache(sid);
+    if(cache && typeof cache.minutes === 'number'){
+      finish(list, r.points, cache.minutes);
+    } else {
+      fetchTimes(token, list).then(function(minutes){
+        writeTimeCache(sid, {day:new Date().toDateString(), minutes:minutes});
+        finish(list, r.points, minutes);
+      }).catch(function(){ finish(list, r.points, 0); });
+    }
+    function finish(list, points, minutes){
+      var stats = computeXP(list, minutes, new Date());
+      showMsg(renderDash(student, stats, points, list));
+    }
+  }).catch(function(){
+    showMsg('<div class="card"><div style="font-weight:800">Could not load your progress</div>' +
+      '<div class="muted" style="margin-top:6px">Check your connection and try again.</div>' +
+      '<div style="height:12px"></div><a class="btn" href="./xp.html">Try again</a></div>');
+  });
+}
+
+/* solving time comes from the result of each submission — capped at the 10 most recent */
+function fetchTimes(token, list){
+  var done = list.filter(function(a){ return a.done && a.submissionId; })
+                 .sort(function(a,b){ return (parseDate(b.ts)||0) - (parseDate(a.ts)||0); })
+                 .slice(0, 10);
+  if(!done.length) return Promise.resolve(0);
+  return Promise.all(done.map(function(a){
+    return api('apiResult', token, a.submissionId).then(function(r){
+      if(!r || !r.ok || r.hidden) return 0;
+      return minutesFromText(r.time);
+    }).catch(function(){ return 0; });
+  })).then(function(arr){
+    return arr.reduce(function(t,x){ return t + x; }, 0);
+  });
+}
+
+load();
+</script>
+</body>
+</html>
