@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit Conversions - EST Math Grade 11 - Mrs Nesma</title>
+<style>
+:root{--p:#5b2a86;--p2:#7b3fa8;--p3:#9b5cc4;--bg:#faf7fd;--line:#e6dcf2;--ok:#2f9e5f;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#241b2e;font-size:16px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.hero{background:linear-gradient(150deg,#5b2a86 0%,#7b3fa8 60%,#9b5cc4 100%);color:#fff;border-radius:16px;padding:22px 20px;margin-bottom:16px}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.hero h1{margin:8px 0 6px;font-size:24px;line-height:1.25}
+.hero p{margin:0;font-size:14px;opacity:.95}
+.hero .meta{margin-top:10px;font-size:12px;opacity:.85}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px;margin-bottom:12px}
+.intro{background:#f4ecfc;border:1px solid var(--line)}
+.intro h2{margin:0 0 8px;font-size:16px;color:var(--p)}
+.intro ul{margin:0;padding-left:20px;font-size:14px}
+.intro li{margin-bottom:4px}
+.bar{position:sticky;top:0;z-index:9;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;box-shadow:0 2px 8px rgba(91,42,134,.06)}
+.bar .t{color:var(--p)}
+.bar .warn{color:var(--bad)}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.q .top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--p3);font-weight:700;margin-bottom:8px}
+.q .stem{font-size:16px;font-weight:600;margin-bottom:12px}
+.q .box{background:#f4ecfc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px;margin-bottom:12px;text-align:center}
+.q .box div{padding:2px 0}
+.opt{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-size:15px}
+.opt:hover{background:#faf5ff}
+.opt input{margin:0;accent-color:var(--p);width:18px;height:18px;flex:0 0 auto}
+.opt.sel{border-color:var(--p2);background:#f6eefc}
+.opt .l{font-weight:700;color:var(--p);flex:0 0 auto}
+.num{display:flex;gap:10px;align-items:center;font-size:15px}
+.num input{flex:1;min-width:0;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit}
+.num .u{color:#6b5b7b;font-size:14px;flex:0 0 auto}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2;font-size:.95em}
+.fr .n{border-bottom:1.4px solid currentColor;padding:0 4px 1px}
+.fr .d{padding:1px 4px 0}
+button.main{width:100%;background:var(--p);color:#fff;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:700;margin-top:6px}
+button.main:disabled{opacity:.5}
+.res{display:none}
+.score{text-align:center;background:linear-gradient(150deg,#5b2a86,#9b5cc4);color:#fff;border-radius:16px;padding:24px 18px;margin-bottom:14px}
+.score .n{font-size:44px;font-weight:800;line-height:1}
+.score .d{font-size:14px;opacity:.9;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--p);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td.r,th.r{text-align:right}
+.weak{color:var(--bad);font-weight:700}
+.foot{text-align:center;font-size:12px;color:#8a7a99;margin-top:24px}
+.namebox{display:flex;gap:8px;margin-bottom:10px}
+.namebox input{flex:1;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px}
+.hide{display:none!important}
+.rev .row{border-bottom:1px solid var(--line);padding:10px 0}
+.rev .row:last-child{border-bottom:0}
+.rev .tag{font-weight:700;font-size:13px}
+.rev .ok{color:var(--ok)}
+.rev .bad{color:var(--bad)}
+.rev .sm{font-size:13px;color:#6b5b7b}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="kick">EST Math &middot; Grade 11 &middot; Lesson 24</div>
+    <h1>Unit Conversions</h1>
+    <p>20 questions &middot; 45 minutes &middot; 20 marks</p>
+    <div class="meta">Mrs Nesma &middot; 01001373799</div>
+  </div>
+
+  <div id="start">
+    <div class="card intro">
+      <h2>Before you start</h2>
+      <ul>
+        <li>Write your name exactly as Mrs Nesma knows it.</li>
+        <li>One answer per question. You can change an answer before you submit.</li>
+        <li>You have 45 minutes. The timer starts when you press Start.</li>
+        <li>Questions 1 and 20 are typed answers: write the number only.</li>
+        <li>When you submit you will see your score and which skills need work.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="namebox"><input id="nm" placeholder="Your name" autocomplete="off"></div>
+      <button class="main" id="go">Start the exam</button>
+    </div>
+  </div>
+
+  <div id="exam" class="hide">
+    <div class="bar"><span class="t" id="clock">45:00 left</span><span id="prog">0 / 20 answered</span></div>
+    <div id="qs"></div>
+    <button class="main" id="sub">Submit my answers</button>
+    <div class="foot">Nesma's Math Corner &mdash; Math made simple, step by step</div>
+  </div>
+
+  <div id="done" class="res">
+    <div class="score"><div class="n" id="sn">0 / 20</div><div class="d" id="sd"></div></div>
+    <div class="card"><h2 style="margin:0 0 10px;font-size:16px;color:#5b2a86">By skill</h2><table id="tt"></table></div>
+    <div class="card" id="weakbox"></div>
+    <div class="card rev"><h2 style="margin:0 0 4px;font-size:16px;color:#5b2a86">Question by question</h2><div id="rv"></div></div>
+    <div class="foot">Nesma's Math Corner &mdash; Math made simple, step by step &middot; Mrs Nesma &middot; 01001373799</div>
+  </div>
+</div>
+
+<script src="exam-timing.js"></script>
+<script>
+var QS = [{"n": 1, "skill": "Time", "topic": "Time", "type": "num", "text": "If <i>h</i> hours and 30 minutes is equal to 450 minutes, what is the value of <i>h</i> ?", "explain": "450 &minus; 30 = 420 minutes; 420 &divide; 60 = 7 hours.", "ans": 7, "tol": 0.001, "prompt": "<i>h</i> =", "unit": ""}, {"n": 2, "skill": "Time", "topic": "Time", "type": "mcq", "text": "Lani spent 15% of her 8-hour workday in meetings. How many minutes of her workday did she spend in meetings?", "explain": "15% of 8 hours = 0.15 &times; 8 = 1.2 hours = 72 minutes.", "opts": ["1.2", "15", "48", "72"], "ans": "D"}, {"n": 3, "skill": "Mass", "topic": "Mass", "type": "mcq", "text": "To make a bakery's signature chocolate muffins, a baker needs 2.5 ounces of chocolate for each muffin. How many pounds of chocolate are needed to make 48 signature chocolate muffins? (1 pound = 16 ounces)", "explain": "2.5 &times; 48 = 120 ounces; 120 &divide; 16 = 7.5 pounds.", "opts": ["7.5", "10", "50.5", "120"], "ans": "A"}, {"n": 4, "skill": "Mass", "topic": "Mass", "type": "mcq", "text": "A hospital stores one type of medicine in 2-decagram containers. Based on the information given in the box above, how many 1-milligram doses are there in one 2-decagram container?", "explain": "2 &times; 10 = 20 grams; 20 &times; 1,000 = 20,000 milligrams.", "box": ["1 decagram = 10 grams", "1,000 milligrams = 1 gram"], "opts": ["0.002", "200", "2,000", "20,000"], "ans": "D"}, {"n": 5, "skill": "Length", "topic": "Length", "type": "mcq", "text": "A 15-foot wire and a 5-foot wire were each cut completely into 10-inch pieces. How many <u>more</u> 10-inch pieces resulted from the 15-foot wire than from the 5-foot wire? (12 inches = 1 foot)", "explain": "15 &times; 12 = 180 in &rarr; 18 pieces; 5 &times; 12 = 60 in &rarr; 6 pieces; 18 &minus; 6 = 12.", "opts": ["6", "9", "12", "18"], "ans": "C"}, {"n": 6, "skill": "Rate", "topic": "Rate", "type": "mcq", "text": "A bucket contains 5 gallons of water. The water in the bucket weighs 42 pounds. One gallon of diluted bleach is mixed with the water, and then the total weight of the liquid in the bucket is 50.52 pounds. What is the weight per gallon of the liquid in the bucket after the diluted bleach is added?", "explain": "Total volume 5 + 1 = 6 gallons; 50.52 &divide; 6 = 8.42 pounds per gallon.", "opts": ["0.10 pounds/gallon", "0.12 pounds/gallon", "8.42 pounds/gallon", "8.50 pounds/gallon"], "ans": "C"}, {"n": 7, "skill": "Volume", "topic": "Volume", "type": "mcq", "text": "A landscape-supply company sells mulch at a rate of $30 per cubic yard. What price does the company charge for 54 cubic feet of mulch? (1 yard = 3 feet)", "explain": "1 cubic yard = 27 cubic feet; 54 &divide; 27 = 2 cubic yards; 2 &times; $30 = $60.", "opts": ["$54", "$60", "$810", "$1,620"], "ans": "B"}, {"n": 8, "skill": "Rate", "topic": "Rate", "type": "mcq", "text": "Watts and horsepower are both units of measure of power. They are directly proportional to each other, and 15 horsepower is equivalent to 11,190 watts. If a motorcycle's engine produces 195 horsepower, how many watts is this equivalent to, rounded to the nearest watt?", "explain": "195 &divide; 15 = 13; 13 &times; 11,190 = 145,470 watts.", "opts": ["4", "145,470", "2,182,050", "32,730,750"], "ans": "B"}, {"n": 9, "skill": "Time", "topic": "Time", "type": "mcq", "text": "Which of the following equations could be used to solve for the number of seconds, <i>s</i>, equivalent in duration to <i>y</i> years?", "explain": "1 year = 365 &times; 24 &times; 60 &times; 60 = 31,536,000 seconds, so <i>s</i> = 31,536,000<i>y</i>.", "opts": ["<i>s</i> = 31,536,000<i>y</i>", "<i>s</i> = <span class=\"fr\"><span class=\"n\">54,750</span><span class=\"d\"><i>y</i></span></span>", "<i>s</i> = <span class=\"fr\"><span class=\"n\"><i>y</i></span><span class=\"d\">54,750</span></span>", "<i>s</i> = <span class=\"fr\"><span class=\"n\"><i>y</i></span><span class=\"d\">31,536,000</span></span>"], "ans": "A"}, {"n": 10, "skill": "Mass", "topic": "Mass", "type": "mcq", "text": "If a 3-pound pizza is sliced in half and each half is sliced into thirds, what is the weight, in ounces, of each of the slices? (1 pound = 16 ounces)", "explain": "3 &times; 16 = 48 ounces; 48 &divide; 6 slices = 8 ounces per slice.", "opts": ["4", "6", "8", "16"], "ans": "C"}, {"n": 11, "skill": "Mass", "topic": "Mass", "type": "mcq", "text": "The load capacity of a certain washing machine is 12 pounds. What is the approximate load capacity of the same washing machine, in kilograms? (1 kilogram = 2.2046 pounds)", "explain": "12 &divide; 2.2046 = 5.4431&hellip; &rarr; 5.4 kilograms.", "opts": ["2.2", "5.4", "9.8", "26.5"], "ans": "B"}, {"n": 12, "skill": "Speed", "topic": "Speed", "type": "mcq", "text": "<i>Voyager 1</i> is a space launched by NASA to observe the outer solar system. If <i>Voyager 1</i> is currently traveling at a rate of 17.032 kilometers per second, how fast is it traveling, in <u>miles per hour</u>, rounded to the nearest 100 miles per hour? (1 mile is approximately 1.61 kilometers)", "explain": "17.032 &times; 3,600 = 61,315.2 km/h; 61,315.2 &divide; 1.61 = 38,084.6 mph &rarr; 38,100.", "opts": ["600", "1,600", "38,100", "98,700"], "ans": "C"}, {"n": 13, "skill": "Pressure", "topic": "Pressure", "type": "mcq", "text": "During a storm, the atmospheric pressure in a certain location fell at a constant rate of 3.4 millibars (mb) per hour over a 24-hour time period. Which of the following is closest to the total drop in atmospheric pressure, in <u>millimeters of mercury</u> (mm Hg), over the course of 5 hours during the 24-hour time period? (Note: 1,013 mb = 760 mm Hg)", "explain": "Drop in 5 hours = 3.4 &times; 5 = 17 mb; 17 &times; 760 &divide; 1,013 = 12.75 &rarr; 12.8 mm Hg.", "opts": ["2.6", "12.8", "17", "22.7"], "ans": "B"}, {"n": 14, "skill": "Rate", "topic": "Rate", "type": "mcq", "text": "The cost of using a telephone in a hotel meeting room is $0.20 per minute. Which of the following equations represents the total cost <i>c</i>, in dollars, for <i>h</i> hours of phone use?", "explain": "<i>h</i> hours = 60<i>h</i> minutes, so <i>c</i> = 0.20 &times; 60<i>h</i>.", "opts": ["<i>c</i> = 0.20(60<i>h</i>)", "<i>c</i> = 0.20<i>h</i> + 60", "<i>c</i> = <span class=\"fr\"><span class=\"n\">60<i>h</i></span><span class=\"d\">0.20</span></span>", "<i>c</i> = <span class=\"fr\"><span class=\"n\">0.20<i>h</i></span><span class=\"d\">60</span></span>"], "ans": "A"}, {"n": 15, "skill": "Length", "topic": "Length", "type": "mcq", "text": "A certain package requires 3 centimeters of tape to be closed securely. What is the maximum number of packages of this type that can be secured with 6 meters of tape? (1 meter = 100 cm)", "explain": "6 &times; 100 = 600 cm; 600 &divide; 3 = 200 packages.", "opts": ["100", "150", "200", "300"], "ans": "C"}, {"n": 16, "skill": "Torque", "topic": "Torque", "type": "mcq", "text": "Torque, a twisting force that may cause rotation, can be measured using units of foot-pounds or of newton-meters. Specification require a certain bolt be tightened to a torque of 150 foot-pounds. What is the torque specification rounded to the nearest whole newton-meter? (Note: 1 newton-meter is approximately 0.738 foot-pound.)", "explain": "150 &divide; 0.738 = 203.25&hellip; &rarr; 203 newton-meters.", "opts": ["111 newton-meters", "149 newton-meters", "151 newton-meters", "203 newton-meters"], "ans": "D"}, {"n": 17, "skill": "Length", "topic": "Length", "type": "mcq", "text": "In the 1908 Olympic Games, the Olympic marathon was lengthened from 40 kilometers to approximately 42 kilometers. Of the following, which is closest to the increase in the distance of the Olympic marathon, in miles? (1 mile is approximately 1.6 kilometers.)", "explain": "Increase = 2 km; 2 &divide; 1.6 = 1.25 miles.", "opts": ["1.00", "1.25", "1.50", "1.75"], "ans": "B"}, {"n": 18, "skill": "Capacity", "topic": "Capacity", "type": "mcq", "text": "A greenhouse owner purchases fertilizer in 60-gallon drums. The fertilizer is mixed with water to make several batches of solution. Each batch of solution is made by mixing 3 quarts of fertilizer with water. What is the maximum number of batches of solution that can be made from one 60-gallon drum of fertilizer? (1 gallon = 4 quarts)", "explain": "60 &times; 4 = 240 quarts; 240 &divide; 3 = 80 batches.", "opts": ["45", "60", "80", "180"], "ans": "C"}, {"n": 19, "skill": "Mass", "topic": "Mass", "type": "mcq", "text": "The pood is an obsolete unit of mass once used in Russia. One pood is equivalent to 40 funt. A zolotnik is equivalent to <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">96</span></span> of a funt. Which of the following equations would allow you to solve for the number of zolotniks, <i>z</i>, equivalent to <i>p</i> poods?", "explain": "<i>p</i> &times; 40 = 40<i>p</i> funt; 40<i>p</i> &times; 96 = 3,840<i>p</i> zolotniks.", "opts": ["<i>z</i> = <span class=\"fr\"><span class=\"n\">5<i>p</i></span><span class=\"d\">12</span></span>", "<i>z</i> = <span class=\"fr\"><span class=\"n\">12<i>p</i></span><span class=\"d\">5</span></span>", "<i>z</i> = <span class=\"fr\"><span class=\"n\"><i>p</i></span><span class=\"d\">3840</span></span>", "<i>z</i> = 3840<i>p</i>"], "ans": "D"}, {"n": 20, "skill": "Mass", "topic": "Mass", "type": "num", "text": "In 1854, during the California gold rush, each ounce of gold was worth $20, and the largest known mass of gold found in California was worth $62,400 in that year. What was the weight, in pounds, of this mass of gold? (16 ounces = 1 pound)", "explain": "62,400 &divide; 20 = 3,120 ounces; 3,120 &divide; 16 = 195 pounds.", "ans": 195, "tol": 0.001, "prompt": "Weight =", "unit": "pounds"}];
+
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbzxCv8TH1QaYBv2abG-soUzkHpi0vwVpivH-ftfxt19uN815L-vwe8pAuW1hOlhM0XB/exec";
+var L = ['A','B','C','D'];
+var topics = [];
+QS.forEach(function(q){ if(topics.indexOf(q.skill)<0) topics.push(q.skill); });
+var answers = {}, startedAt = null, timer = null, left = 45*60;
+
+function fmt(s){ var m=Math.floor(s/60), x=s%60; return m+":"+(x<10?"0":"")+x; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+document.getElementById('go').onclick = function(){
+  var nm = document.getElementById('nm').value.trim();
+  if(nm.length < 3){ alert('Please write your name first.'); return; }
+  startedAt = new Date();
+  document.getElementById('start').classList.add('hide');
+  document.getElementById('exam').classList.remove('hide');
+  build();
+  if (window.ExamTiming) window.ExamTiming.start({ target: 135, exam: 'Unit Conversions - Lesson 24' });
+  timer = setInterval(function(){
+    left--;
+    var c = document.getElementById('clock');
+    c.textContent = fmt(Math.max(left,0)) + ' left';
+    if(left <= 300) c.classList.add('warn');
+    if(left <= 0){ clearInterval(timer); submit(); }
+  }, 1000);
+  window.scrollTo(0,0);
+};
+
+function build(){
+  var h = '';
+  QS.forEach(function(q,i){
+    h += '<div class="q" id="q'+i+'" data-q="'+i+'"><div class="top"><span>Question '+q.n+'</span><span>'+esc(q.skill)+'</span></div>';
+    if(q.box) h += '<div class="box">'+q.box.map(function(b){return '<div>'+b+'</div>';}).join('')+'</div>';
+    h += '<div class="stem">'+q.text+'</div>';
+    if(q.type === 'mcq'){
+      q.opts.forEach(function(o,k){
+        h += '<label class="opt" id="o'+i+'_'+k+'" onclick="pick('+i+','+k+')"><input type="radio" name="q'+i+'" value="'+L[k]+'"><span><b class="l">'+L[k]+'.</b> '+o+'</span></label>';
+      });
+    } else {
+      h += '<div class="num"><span>'+q.prompt+'</span><input id="n'+i+'" inputmode="decimal" autocomplete="off" placeholder="your answer" oninput="typed('+i+')"><span class="u">'+q.unit+'</span></div>';
+    }
+    h += '</div>';
+  });
+  document.getElementById('qs').innerHTML = h;
+}
+
+function pick(i,k){
+  answers[i] = L[k];
+  if (window.ExamTiming) window.ExamTiming.answer(i);
+  for(var j=0;j<4;j++){ var el=document.getElementById('o'+i+'_'+j); if(el) el.classList.toggle('sel', j===k); }
+  prog();
+}
+function typed(i){
+  var v = document.getElementById('n'+i).value.trim();
+  if(v) answers[i] = v; else delete answers[i];
+  if (window.ExamTiming) window.ExamTiming.answer(i);
+  prog();
+}
+function prog(){ document.getElementById('prog').textContent = Object.keys(answers).length + ' / ' + QS.length + ' answered'; }
+
+document.getElementById('sub').onclick = function(){
+  var n = Object.keys(answers).length;
+  if(n < QS.length && !confirm('You answered ' + n + ' of ' + QS.length + '. Submit anyway?')) return;
+  submit();
+};
+
+function isRight(q, given){
+  if(given == null) return false;
+  if(q.type === 'mcq') return String(given) === q.ans;
+  var x = parseFloat(String(given).replace(/,/g,'').replace(/[^0-9.\-]/g,''));
+  if(isNaN(x)) return false;
+  return Math.abs(x - q.ans) <= (q.tol || 0.001);
+}
+function keyText(q){
+  if(q.type === 'mcq') return q.ans;
+  return String(q.ans) + (q.unit ? ' ' + q.unit : '');
+}
+
+function submit(){
+  if(timer) clearInterval(timer);
+  document.getElementById('sub').disabled = true;
+  var per = {}, score = 0;
+  topics.forEach(function(t){ per[t] = {c:0, n:0}; });
+  QS.forEach(function(q,i){
+    var ok = isRight(q, answers[i]);
+    per[q.skill].n++; if(ok) per[q.skill].c++;
+    if(ok) score++;
+  });
+  var weakest = null;
+  topics.forEach(function(t){ var r = per[t].c/per[t].n; if(weakest===null || r < weakest.r) weakest = {t:t, r:r}; });
+
+  document.getElementById('sn').textContent = score + ' / ' + QS.length;
+  var pct = Math.round(100*score/QS.length);
+  document.getElementById('sd').textContent = pct + '%  -  ' + (pct>=80?'Excellent':pct>=60?'Good, keep going':'Needs another pass');
+
+  var tt = '<tr><th>Skill</th><th class="r">Correct</th><th class="r">Out of</th></tr>';
+  topics.forEach(function(t){ tt += '<tr><td>'+esc(t)+'</td><td class="r">'+per[t].c+'</td><td class="r">'+per[t].n+'</td></tr>'; });
+  document.getElementById('tt').innerHTML = tt;
+
+  var wt = weakest.t + ' (' + per[weakest.t].c + ' / ' + per[weakest.t].n + ')';
+  document.getElementById('weakbox').innerHTML = '<h2 style="margin:0 0 8px;font-size:16px;color:#5b2a86">Start here next</h2>'
+    + '<p style="margin:0">Your weakest skill is <span class="weak">'+esc(wt)+'</span>. Read that part of the sheet again, then redo those questions.</p>'
+    + '<p style="margin:8px 0 0;font-size:13px;color:#6b5b7b">Your result has been sent to Mrs Nesma.</p>';
+
+  var rows = '';
+  QS.forEach(function(q,i){
+    var given = answers[i] == null ? 'no answer' : answers[i];
+    var ok = isRight(q, answers[i]);
+    rows += '<div class="row"><div><b>' + q.n + '.</b> ' + q.text + '</div>'
+      + '<div class="tag ' + (ok?'ok':'bad') + '">' + (ok?'&#10003; correct':'&#10007; wrong') + '</div>'
+      + (ok ? '' : '<div class="sm">Your answer: ' + esc(given) + ' &middot; Correct: ' + esc(keyText(q)) + '</div>'
+                 + (q.explain ? '<div class="sm">' + q.explain + '</div>' : ''))
+      + '</div>';
+  });
+  document.getElementById('rv').innerHTML = rows;
+
+  document.getElementById('exam').classList.add('hide');
+  document.getElementById('done').style.display = 'block';
+  window.scrollTo(0,0);
+
+  var payload = {
+    name: document.getElementById('nm').value.trim(),
+    score: score, total: QS.length,
+    duration: Math.round((Date.now() - startedAt.getTime())/1000),
+    perTopic: per,
+    answers: QS.map(function(q,i){ return answers[i] || '-'; }).join(','),
+    weakest: weakest.t,
+    exam: (window.ExamTiming ? window.ExamTiming.exam : 'Unit Conversions - Lesson 24'),
+    target: (window.ExamTiming ? window.ExamTiming.target : 135),
+    timings: (window.ExamTiming ? window.ExamTiming.collect(QS, answers) : [])
+  };
+  try{
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run.saveResult(payload);
+      return;
+    }
+  }catch(e){}
+  try{
+    var sink = document.getElementById('sink');
+    if(!sink){ sink = document.createElement('iframe'); sink.name='sink'; sink.id='sink'; sink.style.display='none'; document.body.appendChild(sink); }
+    var f = document.createElement('form');
+    f.method = 'POST'; f.action = ENDPOINT; f.target = 'sink'; f.style.display='none';
+    var inp = document.createElement('input');
+    inp.type = 'hidden'; inp.name = 'payload'; inp.value = JSON.stringify(payload);
+    f.appendChild(inp); document.body.appendChild(f); f.submit();
+  }catch(e){}
+}
+
+</script>
+</body>
+</html>
