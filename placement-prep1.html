@@ -61,10 +61,14 @@ button.main:disabled{opacity:.5}
   </div>
 
   <div id="done" class="card done">
-    <div class="ic">&#10003;</div>
-    <h2>Submitted</h2>
+    <div class="ic" id="doneic">&#10003;</div>
+    <h2 id="donetitle">Submitted</h2>
     <p id="donename">Your answers</p>
-    <p id="donemsg">have been sent to Mrs Nesma. She has your result.</p>
+    <p id="donemsg">have been saved and sent to Mrs Nesma. She has your result.</p>
+    <div id="retrybox" style="display:none;margin-top:14px">
+      <button class="main" id="retrybtn" type="button">Try again</button>
+      <p style="font-size:13px;color:#6b5b7b;margin-top:8px">Your answers are still here. Nothing to retype.</p>
+    </div>
   </div>
 
   <div class="foot">Nesma's Math Corner &mdash; Math made simple, step by step &middot; Mrs Nesma &middot; 01001373799</div>
@@ -79,10 +83,11 @@ var ENDPOINT = "https://script.google.com/macros/s/AKfycbzxCv8TH1QaYBv2abG-soUzk
 var KEY = QS.map(function(q){ try { return parseInt(atob(q.k).replace('k',''),10); } catch(e){ return -1; } });
 var topics = [];
 QS.forEach(function(q){ var s = q.skill || 'General'; if(topics.indexOf(s)<0) topics.push(s); });
-var answers = {}, startedAt = new Date(), timer = null, left = 45*60, sent = false;
+var answers = {}, startedAt = null, timer = null, left = 45*60, busy = false;
 
 function fmt(s){ var m=Math.floor(s/60), x=s%60; return m+":"+(x<10?"0":"")+x; }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function store(){ try { localStorage.setItem('place_p1_ans', JSON.stringify(answers)); } catch(e){} }
 
 function build(){
   var h = '';
@@ -90,22 +95,30 @@ function build(){
     h += '<div class="q" id="q'+i+'" data-q="'+i+'"><div class="top"><span>Question '+q.n+'</span><span>'+esc(q.skill||'')+'</span></div>';
     h += '<div class="stem">'+q.text+'</div>';
     q.opts.forEach(function(o,k){
-      h += '<label class="opt" id="o'+i+'_'+k+'" onclick="pick('+i+','+k+')"><input type="radio" name="q'+i+'" value="'+L[k]+'"><span><b class="l">'+L[k]+'.</b> '+o+'</span></label>';
+      var sel = (answers[i] === L[k]) ? ' sel' : '';
+      var chk = (answers[i] === L[k]) ? ' checked' : '';
+      h += '<label class="opt'+sel+'" id="o'+i+'_'+k+'" onclick="pick('+i+','+k+')"><input type="radio" name="q'+i+'" value="'+L[k]+'"'+chk+'><span><b class="l">'+L[k]+'.</b> '+o+'</span></label>';
     });
     h += '</div>';
   });
   document.getElementById('qs').innerHTML = h;
+  prog();
 }
 
 function pick(i,k){
   answers[i] = L[k];
+  store();
   if (window.ExamTiming) window.ExamTiming.answer(i);
   for(var j=0;j<4;j++){ var el=document.getElementById('o'+i+'_'+j); if(el) el.classList.toggle('sel', j===k); }
-  document.getElementById('prog').textContent = Object.keys(answers).length + ' / ' + QS.length + ' answered';
+  prog();
 }
 
+function prog(){ document.getElementById('prog').textContent = Object.keys(answers).length + ' / ' + QS.length + ' answered'; }
+
 function start(){
+  restore();
   build();
+  startedAt = new Date();
   if (window.ExamTiming) window.ExamTiming.start({ target: 108, exam: 'Math Placement Test - Prep 1' });
   timer = setInterval(function(){
     left--;
@@ -116,35 +129,26 @@ function start(){
   }, 1000);
 }
 
-function submit(auto){
-  if(sent) return;
-  if(!auto){
-    var n = Object.keys(answers).length;
-    if(n < QS.length && !confirm('You answered ' + n + ' of ' + QS.length + '. Submit anyway?')) return;
-  }
-  sent = true;
-  if(timer) clearInterval(timer);
-  document.getElementById('sub').disabled = true;
+function restore(){
+  try {
+    var s = localStorage.getItem('place_p1_ans');
+    if(s){ var o = JSON.parse(s); if(o && typeof o === 'object') answers = o; }
+  } catch(e){}
+}
+
+function payload(){
   var per = {}, score = 0;
   topics.forEach(function(t){ per[t] = {c:0, n:0}; });
   QS.forEach(function(q,i){
     var ok = answers[i] && (L.indexOf(answers[i]) === KEY[i]);
-    var s = q.skill || 'General';
-    per[s].n++; if(ok) per[s].c++;
+    var sk = q.skill || 'General';
+    per[sk].n++; if(ok) per[sk].c++;
     if(ok) score++;
   });
   var weakest = null;
   topics.forEach(function(t){ var r = per[t].c/per[t].n; if(weakest===null || r < weakest.r) weakest = {t:t, r:r}; });
   var nm = (document.getElementById('nm').value || '').trim();
-
-  document.getElementById('exam').classList.add('hide');
-  var d = document.getElementById('done');
-  d.style.display = 'block';
-  document.getElementById('donename').textContent = nm ? (nm + ', your answers') : 'Your answers';
-  window.scrollTo(0,0);
-  try { localStorage.setItem('place_p1_done', '1'); } catch(e){}
-
-  var payload = {
+  return {
     name: nm || 'Prep 1 placement',
     score: score, total: QS.length,
     duration: Math.round((Date.now() - startedAt.getTime())/1000),
@@ -155,18 +159,86 @@ function submit(auto){
     target: (window.ExamTiming ? window.ExamTiming.target : 108),
     timings: (window.ExamTiming ? window.ExamTiming.collect(QS, answers) : [])
   };
-  try{
-    var sink = document.getElementById('sink');
-    if(!sink){ sink = document.createElement('iframe'); sink.name='sink'; sink.id='sink'; sink.style.display='none'; document.body.appendChild(sink); }
-    var f = document.createElement('form');
-    f.method = 'POST'; f.action = ENDPOINT; f.target = 'sink'; f.style.display='none';
-    var inp = document.createElement('input');
-    inp.type = 'hidden'; inp.name = 'payload'; inp.value = JSON.stringify(payload);
-    f.appendChild(inp); document.body.appendChild(f); f.submit();
-  }catch(e){}
+}
+
+/* Sends the result and reads the server's answer. True only when the server
+   says it saved it. No optimistic success, ever. */
+function send(){
+  var body = JSON.stringify(payload());
+  return fetch(ENDPOINT, {
+    method: 'POST',
+    mode: 'cors',
+    cache: 'no-store',
+    headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+    body: body
+  }).then(function(r){
+    return r.text();
+  }).then(function(t){
+    var j = null;
+    try { j = JSON.parse(t); } catch(e){ return false; }
+    return !!(j && j.ok === true);
+  }).catch(function(){ return false; });
+}
+
+function showSaving(){
+  document.getElementById('exam').classList.add('hide');
+  var d = document.getElementById('done');
+  d.style.display = 'block';
+  document.getElementById('doneic').innerHTML = '&#8987;';
+  document.getElementById('donetitle').textContent = 'Saving your answers';
+  document.getElementById('donename').textContent = 'Please keep this page open';
+  document.getElementById('donemsg').textContent = 'Wait for the word Submitted. It only appears when the save is confirmed.';
+  document.getElementById('retrybox').style.display = 'none';
+  window.scrollTo(0,0);
+}
+
+function showSent(){
+  var nm = (document.getElementById('nm').value || '').trim();
+  document.getElementById('doneic').innerHTML = '&#10003;';
+  document.getElementById('donetitle').textContent = 'Submitted';
+  document.getElementById('donename').textContent = nm ? (nm + ', your answers') : 'Your answers';
+  document.getElementById('donemsg').textContent = 'have been saved and sent to Mrs Nesma. She has your result.';
+  document.getElementById('retrybox').style.display = 'none';
+  try { localStorage.setItem('place_p1_done', '1'); localStorage.removeItem('place_p1_ans'); } catch(e){}
+}
+
+function showRetry(){
+  document.getElementById('doneic').innerHTML = '&#9888;';
+  document.getElementById('donetitle').textContent = 'Not saved yet';
+  document.getElementById('donename').textContent = 'Your answers are kept on this page';
+  document.getElementById('donemsg').textContent = 'The save did not go through. Check the internet and press the button below. Nothing is lost.';
+  document.getElementById('retrybox').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+function submit(auto){
+  if(busy) return;
+  if(!auto){
+    var n = Object.keys(answers).length;
+    if(n < QS.length && !confirm('You answered ' + n + ' of ' + QS.length + '. Submit anyway?')) return;
+  }
+  busy = true;
+  if(timer) clearInterval(timer);
+  document.getElementById('sub').disabled = true;
+  showSaving();
+  send().then(function(ok){
+    busy = false;
+    if(ok){ showSent(); } else { showRetry(); }
+  });
+}
+
+function retrySend(){
+  if(busy) return;
+  busy = true;
+  showSaving();
+  send().then(function(ok){
+    busy = false;
+    if(ok){ showSent(); } else { showRetry(); }
+  });
 }
 
 document.getElementById('sub').onclick = function(){ submit(false); };
+document.getElementById('retrybtn').onclick = function(){ retrySend(); };
 
 (function(){
   var again = /(\?|&)again=1/.test(location.search);
@@ -177,8 +249,11 @@ document.getElementById('sub').onclick = function(){ submit(false); };
     document.getElementById('exam').classList.add('hide');
     var d = document.getElementById('done');
     d.style.display = 'block';
+    document.getElementById('doneic').innerHTML = '&#10003;';
+    document.getElementById('donetitle').textContent = 'Submitted';
     document.getElementById('donename').textContent = 'You already submitted this test';
     document.getElementById('donemsg').textContent = 'Only one attempt is allowed. Mrs Nesma has your result.';
+    document.getElementById('retrybox').style.display = 'none';
     return;
   }
   start();
