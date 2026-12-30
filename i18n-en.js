@@ -3,6 +3,7 @@
    without changing any app logic. Names, titles and questions stay as written. */
 (function(){
   var D = {
+  "، وهتلاقيه هنا وفي واجباتك.": ". You'll find it here and in Homework.",
   "رياضيات": "Math",
   "ساينس": "Science",
   "الجبر والتحليل": "Algebra and Factorization",
@@ -318,7 +319,7 @@
 "دقيقة": "min",
 "ساعة و": "hour and",
 "مرة": "time",
-"فاضل": "left",
+"فاضل": "Time left:",
 "شوف نتيجتك": "See your result",
 "شوف شهادتك": "See your certificate",
 "الشهادة": "Certificate",
@@ -622,5 +623,22 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+
+  /* English-only numbers and times — the Arabic UI keeps its own wording */
+  try{
+    window.leftLabel = function(sec){
+      sec = Math.max(0, Math.round(sec));
+      var m = Math.floor(sec / 60), s = sec % 60;
+      if(m >= 60) return Math.floor(m / 60) + ' h ' + (m % 60) + ' min';
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    };
+    window.hm = function(ms){
+      try{
+        var d = new Date(ms), h = d.getHours(), m = d.getMinutes();
+        var ap = h < 12 ? 'AM' : 'PM', h12 = h % 12; if(!h12) h12 = 12;
+        return h12 + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
+      }catch(e){ return ''; }
+    };
+  }catch(e){}
 })();
 
