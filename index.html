@@ -92,6 +92,18 @@
 
 <script>
 var S = { token: localStorage.getItem('np_token') || '', student: JSON.parse(localStorage.getItem('np_student') || 'null'), assign: null, answers: {}, admin: localStorage.getItem('np_admin') || '' };
+/* keep the student's work safe: warn before leaving an open homework or exam */
+window.addEventListener('beforeunload', function(e){
+  try{
+    if(S && S.assign && !S.submitting && document.querySelector('input[type="radio"]')){
+      e.preventDefault(); e.returnValue = ''; return '';
+    }
+  }catch(err){}
+});
+window.addEventListener('pagehide', function(){
+  try{ if(S && S.assign && typeof saveAns === 'function') saveAns(); }catch(err){}
+});
+
 
 var API_URL = 'https://script.google.com/macros/s/AKfycbwlrfV-b24hO4EjE9ClxEYrmrGGEGOLx55IFqnyQTveU9SyfGEsemCvXAkUqP08PsQgHQ/exec';
 function apiJsonp(fn, args){
