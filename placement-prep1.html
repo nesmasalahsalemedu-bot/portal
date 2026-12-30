@@ -169,8 +169,10 @@ function submit(auto){
 document.getElementById('sub').onclick = function(){ submit(false); };
 
 (function(){
+  var again = /(\?|&)again=1/.test(location.search);
   var already = false;
   try { already = localStorage.getItem('place_p1_done') === '1'; } catch(e){}
+  if(again) already = false;
   if(already){
     document.getElementById('exam').classList.add('hide');
     var d = document.getElementById('done');
