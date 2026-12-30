@@ -24,9 +24,12 @@ body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,
 .card h3{margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--p3)}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
 td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-td:first-child{color:var(--ink);font-weight:600;width:52%}
+td:first-child{font-weight:600;width:56%}
 td:last-child{text-align:right;color:#3b2d4d}
 tr:last-child td{border-bottom:0}
+.mult{color:var(--ok);font-weight:700}
+.div{color:#a4562b;font-weight:700}
+.also{font-size:13.5px;color:var(--mut);margin:10px 0 0}
 .hint{background:#f4ecfc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0 0}
 .ex{background:#fbf9fe;border:1px solid var(--line);border-left:3px solid var(--p2);border-radius:10px;padding:12px;margin-top:12px}
 .ex .t{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--p3);font-weight:700;margin-bottom:6px}
@@ -40,20 +43,23 @@ tr:last-child td{border-bottom:0}
 .method ol{margin:0;padding-left:20px;font-size:14.5px}
 .method li{margin-bottom:5px}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2;font-size:.95em}
-.fr .n{border-bottom:1.4px solid currentColor;padding:0 4px 1px}
-.fr .d{padding:1px 4px 0}
+.fr .n{border-bottom:1.6px solid currentColor;padding:0 5px 1px}
+.fr .d{padding:1px 5px 0}
+.calc{display:flex;align-items:center;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:14px 2px;font-size:15px;line-height:1.35}
+.calc .fr{font-size:15px;margin:0}
+.calc .op{color:var(--p3);font-weight:700;flex:0 0 auto;font-size:17px}
+.cut{text-decoration:line-through;text-decoration-thickness:2px;color:var(--bad)}
+.steplabel{font-size:12.5px;font-weight:700;color:var(--p3);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 0}
 .cta{display:block;text-align:center;background:var(--p);color:#fff;text-decoration:none;border-radius:12px;padding:15px;font-size:16px;font-weight:700;margin:6px 0 0}
 .foot{text-align:center;font-size:12px;color:#8a7a99;margin-top:24px}
-.top{position:sticky;top:0;z-index:9;background:rgba(250,247,253,.96);padding:8px 0;margin-bottom:6px}
-.top a{font-size:13px;color:var(--p);font-weight:600;text-decoration:none}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hero">
     <div class="kick">EST Math &middot; Grade 11 &middot; Lesson 24</div>
-    <h1>Unit Conversions: all the factors</h1>
-    <p>9 families &middot; the factor for each &middot; one worked example</p>
+    <h1>Unit Conversions: every pair</h1>
+    <p>9 families &middot; from unit to unit &middot; exactly what to multiply or divide by</p>
     <div class="meta">Mrs Nesma &middot; 01001373799</div>
   </div>
 <div class="chips">
@@ -68,82 +74,137 @@ tr:last-child td{border-bottom:0}
 <a href="#torque">Torque</a>
 </div>
   <div class="method">
-    <h2>Two ways to convert, and they are the same idea</h2>
+    <h2>The fraction method, drawn</h2>
+    <p>Write the given quantity as a fraction: the number and its unit on top, and 1 on the bottom. Put the conversion factor beside it as another fraction, with the unit you want to lose <b>opposite</b> it, so one is on top and the other is on the bottom. They then cancel. It does not matter whether the factor comes right after the quantity or in the next step, as long as the units cross out. Then multiply straight across.</p>
+
+    <div class="steplabel">Step 1: one factor</div>
+    <div class="calc">
+      <span class="fr "><span class="n">1.2 h</span><span class="d">1</span></span>
+      <span class="op">&times;</span>
+      <span class="fr "><span class="n">60 min</span><span class="d">1 <span class='cut'>h</span></span></span>
+      <span class="op">=</span>
+      <span class="fr "><span class="n">72 min</span><span class="d">1</span></span>
+    </div>
+    <p class="also">The <b>h</b> on top cancels the <b>h</b> on the bottom, so minutes are the only unit left.</p>
+
+    <div class="steplabel">Step 2: two factors, one after the other</div>
+    <div class="calc">
+      <span class="fr "><span class="n">17.032 km</span><span class="d">1 <span class='cut'>s</span></span></span>
+      <span class="op">&times;</span>
+      <span class="fr "><span class="n">3,600 <span class='cut'>s</span></span><span class="d">1 h</span></span>
+      <span class="op">&times;</span>
+      <span class="fr "><span class="n">1 mi</span><span class="d">1.61 <span class='cut'>km</span></span></span>
+      <span class="op">=</span>
+      <span class="fr "><span class="n">38,084.6 mi</span><span class="d">1 h</span></span>
+    </div>
+    <p class="also">Seconds cancel, kilometers cancel, and what is left is miles per hour. Round at the very end: 38,100.</p>
+  </div>
+  <div class="method">
+    <h2>The ratio box, if the book's way suits you better</h2>
     <ol>
-      <li><b>The ratio box.</b> Two columns, one for each quantity. Put the pair you know in the first row and the unknown, <i>x</i>, in the second. The unit at the top of a column must be the unit at the bottom of the same column, so convert one row first. Then cross multiply: <i>x</i> = (one diagonal multiplied) &divide; (the number left over).</li>
-      <li><b>Multiply by a conversion factor.</b> Write the factor as a fraction with the unit you want to lose on the bottom, so it cancels: 5 hours &times; (60 minutes / 1 hour) = 300 minutes. Chain as many factors as the question needs.</li>
+      <li>Two columns, one for each quantity. Put the pair you know in the first row and the unknown, <i>x</i>, in the second.</li>
+      <li>The unit at the top of a column must be the unit at the bottom of the same column, so convert one row first.</li>
+      <li>Cross multiply: <i>x</i> = (one diagonal multiplied) &divide; (the number left over).</li>
     </ol>
-    <p style="margin-top:10px;margin-bottom:0"><b>Round only at the end</b>, and round to the place the question asks for.</p>
   </div>
 <div class="card" id="time">
   <h2>Time</h2>
   <div class="tag">seconds, minutes, hours, days, years</div>
   <table>
-    <tr><td>1 minute</td><td>60 seconds</td></tr>
-    <tr><td>1 hour</td><td>60 minutes = 3,600 seconds</td></tr>
-    <tr><td>1 day</td><td>24 hours</td></tr>
-    <tr><td>1 year</td><td>365 days = 31,536,000 seconds</td></tr>
+    <tr><td>hours &rarr; minutes</td><td><span class="mult">multiply</span> by 60</td></tr>
+    <tr><td>minutes &rarr; hours</td><td><span class="div">divide</span> by 60</td></tr>
+    <tr><td>minutes &rarr; seconds</td><td><span class="mult">multiply</span> by 60</td></tr>
+    <tr><td>seconds &rarr; minutes</td><td><span class="div">divide</span> by 60</td></tr>
+    <tr><td>hours &rarr; seconds</td><td><span class="mult">multiply</span> by 3,600</td></tr>
+    <tr><td>seconds &rarr; hours</td><td><span class="div">divide</span> by 3,600</td></tr>
+    <tr><td>days &rarr; hours</td><td><span class="mult">multiply</span> by 24</td></tr>
+    <tr><td>hours &rarr; days</td><td><span class="div">divide</span> by 24</td></tr>
+    <tr><td>years &rarr; days</td><td><span class="mult">multiply</span> by 365</td></tr>
+    <tr><td>days &rarr; years</td><td><span class="div">divide</span> by 365</td></tr>
+    <tr><td>years &rarr; seconds</td><td><span class="mult">multiply</span> by 31,536,000</td></tr>
+    <tr><td>seconds &rarr; years</td><td><span class="div">divide</span> by 31,536,000</td></tr>
   </table>
-  <div class="hint">Going to a bigger unit (seconds to hours), divide. Going to a smaller unit (hours to minutes), multiply.</div>
+  <div class="also">1 year = 365 &times; 24 &times; 60 &times; 60 = 31,536,000 seconds</div>
+  <div class="hint">To a smaller unit, multiply. To a bigger unit, divide.</div>
   <div class="ex"><div class="t">Worked example &middot; Question 2</div>
     <div class="q">Lani spent 15% of her 8-hour workday in meetings. How many minutes is that?</div><ol>
       <li>15% of 8 hours = 0.15 &times; 8 = 1.2 hours</li>
-      <li>1.2 hours &times; 60 = <b>72 minutes</b></li>
+      <li>1.2 hours &rarr; minutes: 1.2 &times; 60 = <b>72 minutes</b></li>
     </ol>
-    <div class="note">Question 9 is the same family with letters: 1 year = 31,536,000 seconds, so <i>s</i> = 31,536,000<i>y</i>.</div>
+    <div class="note">Question 9 is the same family with letters: <i>s</i> = 31,536,000<i>y</i>.</div>
   </div>
 </div>
 <div class="card" id="mass">
   <h2>Mass</h2>
-  <div class="tag">ounces, pounds, grams, kilograms</div>
+  <div class="tag">milligrams, grams, decagrams, kilograms, ounces, pounds</div>
   <table>
-    <tr><td>1 pound</td><td>16 ounces</td></tr>
-    <tr><td>1 kilogram</td><td>2.2046 pounds</td></tr>
-    <tr><td>1 decagram</td><td>10 grams</td></tr>
-    <tr><td>1 gram</td><td>1,000 milligrams</td></tr>
-    <tr><td>1 pood</td><td>40 funt</td></tr>
-    <tr><td>1 funt</td><td>96 zolotniks</td></tr>
+    <tr><td>kilograms &rarr; grams</td><td><span class="mult">multiply</span> by 1,000</td></tr>
+    <tr><td>grams &rarr; kilograms</td><td><span class="div">divide</span> by 1,000</td></tr>
+    <tr><td>grams &rarr; milligrams</td><td><span class="mult">multiply</span> by 1,000</td></tr>
+    <tr><td>milligrams &rarr; grams</td><td><span class="div">divide</span> by 1,000</td></tr>
+    <tr><td>decagrams &rarr; grams</td><td><span class="mult">multiply</span> by 10</td></tr>
+    <tr><td>grams &rarr; decagrams</td><td><span class="div">divide</span> by 10</td></tr>
+    <tr><td>pounds &rarr; ounces</td><td><span class="mult">multiply</span> by 16</td></tr>
+    <tr><td>ounces &rarr; pounds</td><td><span class="div">divide</span> by 16</td></tr>
+    <tr><td>kilograms &rarr; pounds</td><td><span class="mult">multiply</span> by 2.2046</td></tr>
+    <tr><td>pounds &rarr; kilograms</td><td><span class="div">divide</span> by 2.2046</td></tr>
+    <tr><td>poods &rarr; funt</td><td><span class="mult">multiply</span> by 40</td></tr>
+    <tr><td>funt &rarr; poods</td><td><span class="div">divide</span> by 40</td></tr>
+    <tr><td>funt &rarr; zolotniks</td><td><span class="mult">multiply</span> by 96</td></tr>
+    <tr><td>zolotniks &rarr; funt</td><td><span class="div">divide</span> by 96</td></tr>
   </table>
-  <div class="hint">Write the factor so the unit you want to lose is on the bottom, then it cancels.</div>
+  <div class="also">1 kilogram = 1,000 grams, so a decagram is 10 grams and a milligram is one thousandth of a gram</div>
+  <div class="hint">Write the factor so the unit you want to lose sits on the bottom, then it cancels.</div>
   <div class="ex"><div class="t">Worked example &middot; Question 3</div>
     <div class="q">A baker needs 2.5 ounces of chocolate per muffin. How many pounds for 48 muffins?</div><ol>
       <li>2.5 &times; 48 = 120 ounces in total</li>
-      <li>120 &divide; 16 = <b>7.5 pounds</b></li>
+      <li>120 ounces &rarr; pounds: 120 &divide; 16 = <b>7.5 pounds</b></li>
     </ol>
-    <div class="note">Questions 4, 10, 11, 19 and 20 are all mass, with different factors.</div>
+    <div class="note">Questions 4, 10, 11, 19 and 20 are all mass, with different pairs.</div>
   </div>
 </div>
 <div class="card" id="length">
   <h2>Length</h2>
-  <div class="tag">inches, feet, yards, meters, kilometers, miles</div>
+  <div class="tag">millimeters, centimeters, meters, kilometers, inches, feet, yards, miles</div>
   <table>
-    <tr><td>1 foot</td><td>12 inches</td></tr>
-    <tr><td>1 yard</td><td>3 feet</td></tr>
-    <tr><td>1 meter</td><td>100 centimeters</td></tr>
-    <tr><td>1 kilometer</td><td>1,000 meters</td></tr>
-    <tr><td>1 mile</td><td>&asymp; 1.6 kilometers</td></tr>
+    <tr><td>meters &rarr; centimeters</td><td><span class="mult">multiply</span> by 100</td></tr>
+    <tr><td>centimeters &rarr; meters</td><td><span class="div">divide</span> by 100</td></tr>
+    <tr><td>kilometers &rarr; meters</td><td><span class="mult">multiply</span> by 1,000</td></tr>
+    <tr><td>meters &rarr; kilometers</td><td><span class="div">divide</span> by 1,000</td></tr>
+    <tr><td>centimeters &rarr; millimeters</td><td><span class="mult">multiply</span> by 10</td></tr>
+    <tr><td>millimeters &rarr; centimeters</td><td><span class="div">divide</span> by 10</td></tr>
+    <tr><td>feet &rarr; inches</td><td><span class="mult">multiply</span> by 12</td></tr>
+    <tr><td>inches &rarr; feet</td><td><span class="div">divide</span> by 12</td></tr>
+    <tr><td>yards &rarr; feet</td><td><span class="mult">multiply</span> by 3</td></tr>
+    <tr><td>feet &rarr; yards</td><td><span class="div">divide</span> by 3</td></tr>
+    <tr><td>miles &rarr; kilometers</td><td><span class="mult">multiply</span> by 1.6</td></tr>
+    <tr><td>kilometers &rarr; miles</td><td><span class="div">divide</span> by 1.6</td></tr>
   </table>
+  <div class="also">The speed question uses 1 mile = 1.61 kilometers, which is the same pair to two decimals</div>
   <div class="hint">Match the units first, then count. A wire in feet cut into inches has to be turned into inches before you divide.</div>
   <div class="ex"><div class="t">Worked example &middot; Question 5</div>
     <div class="q">A 15-foot wire and a 5-foot wire are each cut into 10-inch pieces. How many more pieces from the 15-foot wire?</div><ol>
-      <li>15 &times; 12 = 180 inches &rarr; 180 &divide; 10 = 18 pieces</li>
-      <li>5 &times; 12 = 60 inches &rarr; 60 &divide; 10 = 6 pieces</li>
+      <li>15 feet &rarr; inches: 15 &times; 12 = 180 inches &rarr; 180 &divide; 10 = 18 pieces</li>
+      <li>5 feet &rarr; inches: 5 &times; 12 = 60 inches &rarr; 60 &divide; 10 = 6 pieces</li>
       <li>18 &minus; 6 = <b>12 more pieces</b></li>
     </ol>
-    <div class="note">Question 17 asks for kilometers turned into miles: 2 &divide; 1.6 = 1.25.</div>
+    <div class="note">Question 17 asks kilometers to miles: 2 &divide; 1.6 = 1.25.</div>
   </div>
 </div>
 <div class="card" id="volume">
   <h2>Volume</h2>
-  <div class="tag">cubic feet, cubic yards</div>
+  <div class="tag">cubic inches, cubic feet, cubic yards</div>
   <table>
-    <tr><td>1 yard</td><td>3 feet</td></tr>
-    <tr><td>1 cubic yard</td><td>3 &times; 3 &times; 3 = 27 cubic feet</td></tr>
+    <tr><td>cubic yards &rarr; cubic feet</td><td><span class="mult">multiply</span> by 27</td></tr>
+    <tr><td>cubic feet &rarr; cubic yards</td><td><span class="div">divide</span> by 27</td></tr>
+    <tr><td>cubic feet &rarr; cubic inches</td><td><span class="mult">multiply</span> by 1,728</td></tr>
+    <tr><td>cubic inches &rarr; cubic feet</td><td><span class="div">divide</span> by 1,728</td></tr>
   </table>
-  <div class="hint">A cubic unit is a length factor cubed. Never use 3 for a volume, always cube it.</div>
+  <div class="also">1 cubic yard = 3 &times; 3 &times; 3 = 27 cubic feet. A cubic unit cubes the length factor.</div>
+  <div class="hint">Never use 3 for a volume. Cube the length factor first, then multiply or divide by that.</div>
   <div class="ex"><div class="t">Worked example &middot; Question 7</div>
     <div class="q">Mulch costs $30 per cubic yard. What does 54 cubic feet cost?</div><ol>
-      <li>54 &divide; 27 = 2 cubic yards</li>
+      <li>54 cubic feet &rarr; cubic yards: 54 &divide; 27 = 2 cubic yards</li>
       <li>2 &times; $30 = <b>$60</b></li>
     </ol>
     <div class="note">The trap is dividing by 3 instead of 27, which gives $540.</div>
@@ -151,30 +212,41 @@ tr:last-child td{border-bottom:0}
 </div>
 <div class="card" id="capacity">
   <h2>Capacity</h2>
-  <div class="tag">fluid ounces, quarts, gallons</div>
+  <div class="tag">milliliters, liters, fluid ounces, pints, quarts, gallons</div>
   <table>
-    <tr><td>1 gallon</td><td>4 quarts</td></tr>
-    <tr><td>1 gallon</td><td>128 fluid ounces</td></tr>
-    <tr><td>1 quart</td><td>2 pints</td></tr>
+    <tr><td>gallons &rarr; quarts</td><td><span class="mult">multiply</span> by 4</td></tr>
+    <tr><td>quarts &rarr; gallons</td><td><span class="div">divide</span> by 4</td></tr>
+    <tr><td>quarts &rarr; pints</td><td><span class="mult">multiply</span> by 2</td></tr>
+    <tr><td>pints &rarr; quarts</td><td><span class="div">divide</span> by 2</td></tr>
+    <tr><td>gallons &rarr; fluid ounces</td><td><span class="mult">multiply</span> by 128</td></tr>
+    <tr><td>fluid ounces &rarr; gallons</td><td><span class="div">divide</span> by 128</td></tr>
+    <tr><td>liters &rarr; milliliters</td><td><span class="mult">multiply</span> by 1,000</td></tr>
+    <tr><td>milliliters &rarr; liters</td><td><span class="div">divide</span> by 1,000</td></tr>
+    <tr><td>gallons &rarr; liters</td><td><span class="mult">multiply</span> by 3.785</td></tr>
+    <tr><td>liters &rarr; gallons</td><td><span class="div">divide</span> by 3.785</td></tr>
   </table>
+  <div class="also">1 gallon = 4 quarts = 128 fluid ounces, and 1 gallon is about 3.785 liters</div>
   <div class="hint">Gallons to quarts is a multiply. Quarts to batches is a divide. Do them in that order.</div>
   <div class="ex"><div class="t">Worked example &middot; Question 18</div>
     <div class="q">Fertilizer comes in 60-gallon drums. Each batch uses 3 quarts. How many batches from one drum?</div><ol>
-      <li>60 &times; 4 = 240 quarts</li>
+      <li>60 gallons &rarr; quarts: 60 &times; 4 = 240 quarts</li>
       <li>240 &divide; 3 = <b>80 batches</b></li>
     </ol>
-    <div class="note">Question 6 is capacity mixed with weight: total the gallons first, then divide the weight by them.</div>
+    <div class="note">Question 6 mixes capacity with weight: total the gallons first, then divide the weight by them.</div>
   </div>
 </div>
 <div class="card" id="rate">
   <h2>Rate</h2>
-  <div class="tag">per hour, per gallon, per minute, price per unit</div>
+  <div class="tag">per minute, per hour, per gallon, price per unit</div>
   <table>
-    <tr><td>Rate</td><td>amount &divide; the unit it is per</td></tr>
-    <tr><td>15 horsepower</td><td>11,190 watts</td></tr>
-    <tr><td>$0.20 per minute</td><td><i>c</i> = 0.20 &times; 60<i>h</i> for <i>h</i> hours</td></tr>
+    <tr><td>price per minute &rarr; price per hour</td><td><span class="mult">multiply</span> by 60</td></tr>
+    <tr><td>price per hour &rarr; price per minute</td><td><span class="div">divide</span> by 60</td></tr>
+    <tr><td>amount per hour &rarr; amount per minute</td><td><span class="div">divide</span> by 60</td></tr>
+    <tr><td>horsepower &rarr; watts</td><td><span class="mult">multiply</span> by 746</td></tr>
+    <tr><td>watts &rarr; horsepower</td><td><span class="div">divide</span> by 746</td></tr>
   </table>
-  <div class="hint">Read what the rate is per. If the question asks per hour and the rate is per minute, convert the time before you use the rate.</div>
+  <div class="also">The lesson gives 15 horsepower = 11,190 watts, which is 746 watts per horsepower. A rate is always amount &divide; the unit it is per.</div>
+  <div class="hint">Read what the rate is per. If the question asks per hour and the rate is per minute, convert the time first.</div>
   <div class="ex"><div class="t">Worked example &middot; Question 6</div>
     <div class="q">5 gallons of water weigh 42 pounds. One gallon of bleach is added and the total is 50.52 pounds. What is the weight per gallon now?</div><ol>
       <li>Total liquid = 5 + 1 = 6 gallons</li>
@@ -185,30 +257,34 @@ tr:last-child td{border-bottom:0}
 </div>
 <div class="card" id="speed">
   <h2>Speed</h2>
-  <div class="tag">km per second, km per hour, miles per hour</div>
+  <div class="tag">meters per second, kilometers per hour, miles per hour</div>
   <table>
-    <tr><td>1 hour</td><td>3,600 seconds</td></tr>
-    <tr><td>1 mile</td><td>&asymp; 1.61 kilometers</td></tr>
-    <tr><td>Speed</td><td>distance &divide; time</td></tr>
-    <tr><td>km per second &rarr; km per hour</td><td>multiply by 3,600</td></tr>
-    <tr><td>km per hour &rarr; miles per hour</td><td>divide by 1.61</td></tr>
+    <tr><td>kilometers per second &rarr; kilometers per hour</td><td><span class="mult">multiply</span> by 3,600</td></tr>
+    <tr><td>kilometers per hour &rarr; kilometers per second</td><td><span class="div">divide</span> by 3,600</td></tr>
+    <tr><td>meters per second &rarr; kilometers per hour</td><td><span class="mult">multiply</span> by 3.6</td></tr>
+    <tr><td>kilometers per hour &rarr; meters per second</td><td><span class="div">divide</span> by 3.6</td></tr>
+    <tr><td>miles per hour &rarr; kilometers per hour</td><td><span class="mult">multiply</span> by 1.61</td></tr>
+    <tr><td>kilometers per hour &rarr; miles per hour</td><td><span class="div">divide</span> by 1.61</td></tr>
   </table>
-  <div class="hint">Chain the factors in the direction the question asks, and round only at the very end.</div>
+  <div class="also">Speed = distance &divide; time. 1 hour = 3,600 seconds, and 1 mile is about 1.61 kilometers.</div>
+  <div class="hint">Chain the pairs in the direction the question asks, and round only at the very end.</div>
   <div class="ex"><div class="t">Worked example &middot; Question 12</div>
     <div class="q">Voyager 1 travels 17.032 kilometers per second. How fast is that in miles per hour, to the nearest 100?</div><ol>
       <li>17.032 &times; 3,600 = 61,315.2 kilometers per hour</li>
       <li>61,315.2 &divide; 1.61 = 38,084.6 miles per hour</li>
       <li>Rounded to the nearest 100: <b>38,100</b></li>
     </ol>
-    <div class="note">Two conversions in one question. Do them one at a time and keep the numbers until the last step.</div>
+    <div class="note">Two pairs in one question. Do them one at a time and keep the decimals until the last step.</div>
   </div>
 </div>
 <div class="card" id="pressure">
   <h2>Pressure</h2>
   <div class="tag">millibars, millimeters of mercury</div>
   <table>
-    <tr><td>1,013 millibars</td><td>760 millimeters of mercury (mm Hg)</td></tr>
+    <tr><td>millibars &rarr; millimeters of mercury</td><td><span class="mult">multiply</span> by 760, then divide by 1,013 (about &times; 0.75)</td></tr>
+    <tr><td>millimeters of mercury &rarr; millibars</td><td><span class="mult">multiply</span> by 1,013, then divide by 760 (about &times; 1.33)</td></tr>
   </table>
+  <div class="also">1,013 millibars = 760 millimeters of mercury</div>
   <div class="hint">Find the change first (rate &times; hours), then change the unit.</div>
   <div class="ex"><div class="t">Worked example &middot; Question 13</div>
     <div class="q">Pressure falls 3.4 millibars per hour. What is the drop over 5 hours, in mm Hg?</div><ol>
@@ -223,9 +299,11 @@ tr:last-child td{border-bottom:0}
   <h2>Torque</h2>
   <div class="tag">foot-pounds, newton-meters</div>
   <table>
-    <tr><td>1 newton-meter</td><td>&asymp; 0.738 foot-pounds</td></tr>
+    <tr><td>newton-meters &rarr; foot-pounds</td><td><span class="mult">multiply</span> by 0.738</td></tr>
+    <tr><td>foot-pounds &rarr; newton-meters</td><td><span class="div">divide</span> by 0.738</td></tr>
   </table>
-  <div class="hint">The factor is given as newton-meters to foot-pounds, so going the other way you divide by 0.738.</div>
+  <div class="also">1 newton-meter is about 0.738 foot-pounds</div>
+  <div class="hint">The factor is written newton-meters to foot-pounds, so the other way you divide by 0.738.</div>
   <div class="ex"><div class="t">Worked example &middot; Question 16</div>
     <div class="q">A bolt needs 150 foot-pounds. What is that in newton-meters, to the nearest whole number?</div><ol>
       <li>150 &divide; 0.738 = 203.25</li>
@@ -237,7 +315,7 @@ tr:last-child td{border-bottom:0}
   <div class="card">
     <h2>Four things that cost marks</h2>
     <table>
-      <tr><td>Wrong direction</td><td>to a smaller unit multiply, to a bigger unit divide</td></tr>
+      <tr><td>Wrong direction</td><td>to a smaller unit <span class="mult">multiply</span>, to a bigger unit <span class="div">divide</span></td></tr>
       <tr><td>Volume</td><td>cube the length factor: 1 cubic yard = 27 cubic feet, not 3</td></tr>
       <tr><td>Rounding early</td><td>keep the decimals and round once, at the end</td></tr>
       <tr><td>Stopping too soon</td><td>a rate question usually needs two steps: total first, then divide</td></tr>
