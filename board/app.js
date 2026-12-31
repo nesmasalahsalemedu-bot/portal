@@ -165,6 +165,28 @@
   function handleMsg(msg) {
     if (msg.t === 'init') {
       var serverEls = (msg.doc && msg.doc.els) || [];
+      if (S.wasConnected) {
+        /* reconnect after a drop: keep what was drawn offline and push it */
+        var have = {};
+        for (var si = 0; si < serverEls.length; si++) have[serverEls[si].id] = 1;
+        var missing = [];
+        for (var li = 0; li < S.doc.els.length; li++) {
+          if (!have[S.doc.els[li].id]) missing.push(S.doc.els[li]);
+        }
+        S.doc = msg.doc || { v: 1, els: [] };
+        if (missing.length) {
+          for (var mi = 0; mi < missing.length; mi++) S.doc.els.push(missing[mi]);
+          sendOps([{ k: 'add', els: missing }]);
+          toast('رجع الاتصال — اتزامنت ' + missing.length + ' حاجة اترسمت وانت مش متصلة');
+        }
+        saveLocal();
+        S.peers = msg.peers || [];
+        renderPresence();
+        S.dirty = true;
+        updateEmptyHint();
+        return;
+      }
+      S.wasConnected = true;
       var local = readLocal();
       if (serverEls.length === 0 && local && local.els.length) {
         S.doc = local;
