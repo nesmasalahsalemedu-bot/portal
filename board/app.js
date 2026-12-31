@@ -1719,7 +1719,7 @@
     setStatus: setStatus, updateEmptyHint: updateEmptyHint,
     setCursor: setCursor, setTool: setTool, saveLocal: saveLocal,
     stripInternal: stripInternal, renderPresence: renderPresence,
-    cardFromCanvas: cardFromCanvas, toast: toast, fitView: fitView
+    cardFromCanvas: cardFromCanvas, toast: toast, fitView: fitView, importPDF: importPDF, doSplit: doSplit, askSplit: askSplit
   };
 
   /* ---------- boot ---------- */
