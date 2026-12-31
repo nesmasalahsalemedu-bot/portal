@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#561B9B">
+<title>Nesma's Math Corner — بورد الشرح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header id="topbar">
+  <div class="brand">
+    <span class="mark">∑</span>
+    <span class="name">Nesma's Math Corner</span>
+    <span class="tag">بورد الشرح</span>
+  </div>
+
+  <div id="statusPill" class="status off" title="حالة الاتصال">
+    <span class="dot"></span><span class="label">بيتصل…</span>
+  </div>
+
+  <div id="presence"></div>
+
+  <div class="topActions">
+    <button id="newBoardBtn" class="ghost" title="بورد جديد فاضي">بورد جديد</button>
+    <button id="shareBtn" class="primary" title="لينك المشاركة مع الطالب">مشاركة</button>
+    <button id="menuBtn" class="ghost icon" title="تصدير وحفظ">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="stage">
+
+  <aside id="toolbar">
+    <div class="modeSwitch">
+      <button data-mode="board" class="active">بورد</button>
+      <button data-mode="geo">هندسة</button>
+    </div>
+
+    <div id="panelBoard" class="panel">
+      <div class="group tools2">
+        <button class="tool" data-tool="select" title="تحديد وتحريك">
+          <svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.4L9.5 21z"/></svg><span>تحديد</span>
+        </button>
+        <button class="tool active" data-tool="pen" title="رسم حر">
+          <svg viewBox="0 0 24 24"><path d="M3 21l1-4.2L15.6 5.2l3.2 3.2L7.2 20z"/><path d="M14.4 6.4l3.2 3.2"/></svg><span>رسم</span>
+        </button>
+        <button class="tool" data-tool="marker" title="قلم تظليل">
+          <svg viewBox="0 0 24 24"><path d="M4 20l2.5-6.5L16 4l4 4-9.5 9.5z" stroke-width="4"/></svg><span>تظليل</span>
+        </button>
+        <button class="tool" data-tool="eraser" title="ممحاة">
+          <svg viewBox="0 0 24 24"><path d="M7 20h12"/><path d="M4.5 15.5l7-7a2 2 0 013 0l3 3a2 2 0 010 3l-4.5 4.5H8z"/></svg><span>ممحاة</span>
+        </button>
+      </div>
+
+      <div class="group tools2">
+        <button class="tool" data-tool="rect" title="مستطيل">
+          <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1.5"/></svg><span>مستطيل</span>
+        </button>
+        <button class="tool" data-tool="ellipse" title="دايرة">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg><span>دايرة</span>
+        </button>
+        <button class="tool" data-tool="line" title="خط">
+          <svg viewBox="0 0 24 24"><path d="M4 19L20 5"/></svg><span>خط</span>
+        </button>
+        <button class="tool" data-tool="arrow" title="سهم">
+          <svg viewBox="0 0 24 24"><path d="M4 19L20 5"/><path d="M12 5h8v8"/></svg><span>سهم</span>
+        </button>
+      </div>
+
+      <div class="group tools2">
+        <button class="tool" data-tool="text" title="كتابة نص">
+          <svg viewBox="0 0 24 24"><path d="M5 6h14"/><path d="M12 6v13"/></svg><span>نص</span>
+        </button>
+        <button class="tool" data-tool="sticky" title="استيكي نوت">
+          <svg viewBox="0 0 24 24"><path d="M5 4h14v10l-6 6H5z"/><path d="M19 14h-6v6"/></svg><span>استيكي</span>
+        </button>
+        <button class="tool" data-tool="image" title="فتح PDF أو صورة">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><span>PDF</span>
+        </button>
+        <button class="tool" data-tool="crop" title="قصّ سؤال من الصفحة">
+          <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 6H18v9.8"/><path d="M6 8.2V18h9.8"/></svg><span>قصّ سؤال</span>
+        </button>
+      </div>
+
+      <div class="group">
+        <div class="label">اللون</div>
+        <div id="palette" class="palette"></div>
+        <div class="label">السُمك</div>
+        <div id="widths" class="widths"></div>
+      </div>
+
+    </div>
+
+    <div id="panelGeo" class="panel" hidden>
+      <p class="geoTitle">مسطرة وفرجار</p>
+
+      <div class="geoGrid">
+        <button class="gtool" data-gtool="select" title="تحديد وتحريك">
+          <svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.4L9.5 21z"/></svg>
+        </button>
+        <button class="gtool active" data-gtool="segment" title="قطعة مستقيمة">
+          <svg viewBox="0 0 24 24"><path d="M5 19L19 5"/><circle cx="5" cy="19" r="1.7"/><circle cx="19" cy="5" r="1.7"/></svg>
+        </button>
+        <button class="gtool" data-gtool="line" title="خط مستقيم">
+          <svg viewBox="0 0 24 24"><path d="M3 21L21 3"/><path d="M3 21l2.5-.7M21 3l-2.5.7"/></svg>
+        </button>
+        <button class="gtool" data-gtool="triangle" title="مثلث">
+          <svg viewBox="0 0 24 24"><path d="M12 4L21 19H3z"/></svg>
+        </button>
+        <button class="gtool" data-gtool="rect" title="مربع / مستطيل">
+          <svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="11" rx="1"/></svg>
+        </button>
+        <button class="gtool" data-gtool="polygon" title="مضلع (اضغطي على كل رأس)">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 6-3 10H7L4 9z"/></svg>
+        </button>
+        <button class="gtool" data-gtool="circle" title="دايرة (مركز ونصف قطر)">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><path d="M12 12l5.7-5.7" stroke-dasharray="2 2"/></svg>
+        </button>
+        <button class="gtool" data-gtool="length" title="قياس طول">
+          <svg viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M4 9v6M20 9v6"/><path d="M4 17h16" stroke-dasharray="2 2"/></svg>
+        </button>
+        <button class="gtool" data-gtool="angle" title="قياس زاوية">
+          <svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M4 19L17 6"/><path d="M12 19a8 8 0 00-2.3-5.7"/></svg>
+        </button>
+        <button class="gtool" data-gtool="label" title="ملصق حرف (A B C)">
+          <svg viewBox="0 0 24 24"><path d="M5 20L12 4l7 16"/><path d="M8 14h8"/></svg>
+        </button>
+        <button class="gtool" data-gtool="eraser" title="ممحاة">
+          <svg viewBox="0 0 24 24"><path d="M7 20h12"/><path d="M4.5 15.5l7-7a2 2 0 013 0l3 3a2 2 0 010 3l-4.5 4.5H8z"/></svg>
+        </button>
+      </div>
+
+      <div class="group toggles">
+        <button id="snapToggle" class="toggle on">التصاق بالشبكة</button>
+        <button id="labelToggle" class="toggle on">ملصقات الرؤوس</button>
+      </div>
+
+      <p class="geoHint">قطعة أو خط بنقطتين. مثلث بثلاث نقط. للمضلع دبل كليك تخلّصيه.</p>
+    </div>
+
+    <div class="group row zoomRow">
+      <button id="undoBtn" class="tool mini" title="تراجع">
+        <svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h9a5 5 0 010 10h-3"/></svg>
+      </button>
+      <button id="redoBtn" class="tool mini" title="إعادة">
+        <svg viewBox="0 0 24 24"><path d="M15 7l5 5-5 5"/><path d="M20 12h-9a5 5 0 000 10h3"/></svg>
+      </button>
+      <button id="zoomOut" class="tool mini" title="تصغير">−</button>
+      <button id="zoomReset" class="tool mini zoomLabel" title="تكبير 100%">100%</button>
+      <button id="zoomIn" class="tool mini" title="تكبير">+</button>
+    </div>
+  </aside>
+
+  <div id="canvasWrap">
+    <canvas id="board"></canvas>
+    <div id="emptyHint">
+      <div class="welcome">
+        <span class="wmark">∑</span>
+        <strong>بورد الشرح جاهز</strong>
+        <p>ارسمي بالماوس، أو افتحي سؤال من كتاب PDF وحلّيها فوقه.</p>
+        <div class="wname">
+          <input id="welcomeName" placeholder="اسمك اللي الطالب يشوفه" maxlength="24">
+          <button id="welcomeStart" class="primary">ابدأي</button>
+        </div>
+        <div class="wsteps">
+          <span><b>١</b> ارسمي</span>
+          <span><b>٢</b> افتحي PDF</span>
+          <span><b>٣</b> شاركي اللينك</span>
+        </div>
+      </div>
+    </div>
+    <div id="netBanner" hidden>مش متصل بالسيرفر — الشغل بيتحفظ على جهازك، وهنحاول تاني.</div>
+  </div>
+</div>
+
+<div id="textEditorWrap" hidden><textarea id="textEditor" spellcheck="false"></textarea></div>
+
+<div id="shareModal" class="modal" hidden>
+  <div class="sheet">
+    <h2>مشاركة البورد</h2>
+    <p>ابعت اللينك ده للطالب. أول ما يفتحه هيبقى معاك على نفس البورد، وتشوفوا رسم بعض في نفس اللحظة.</p>
+    <div class="linkRow">
+      <input id="shareLink" readonly>
+      <button id="copyLink" class="primary">نسخ</button>
+    </div>
+    <div class="row2">
+      <label class="small">اسمك اللي الطالب يشوفه</label>
+      <input id="nameInput" placeholder="ميس نسمة">
+    </div>
+    <p class="hintSmall">البورد بيتحفظ تلقائيًا على السيرفر، وتقدري ترجعي له في أي وقت من نفس اللينك.</p>
+    <div class="modalActions"><button id="closeShare" class="ghost">تمام</button></div>
+  </div>
+</div>
+
+<div id="menuModal" class="modal" hidden>
+  <div class="sheet">
+    <h2>حفظ وتصدير</h2>
+    <button id="exportPng" class="menuItem">تنزيل صورة PNG</button>
+    <button id="exportPdf" class="menuItem">تنزيل PDF</button>
+    <button id="exportGeo" class="menuItem">تصدير الشكل الهندسي لوحده</button>
+    <button id="exportJson" class="menuItem">حفظ نسخة من البورد (ملف)</button>
+    <button id="importJson" class="menuItem">فتح نسخة محفوظة (ملف)</button>
+    <button id="clearBoard" class="menuItem danger">تفريغ البورد للكل</button>
+    <div class="modalActions"><button id="closeMenu" class="ghost">تمام</button></div>
+  </div>
+</div>
+
+<div id="splitModal" class="modal" hidden>
+  <div class="sheet">
+    <h2>فصل الأسئلة</h2>
+    <p id="splitMsg">الصفحة فيها أسئلة مرقّمة. أطلّع كل سؤال كارت لوحده وتحته مساحة للحل؟</p>
+    <div class="modalActions">
+      <button id="splitYes" class="primary">أيوه، افصليهم</button>
+      <button id="splitNo" class="ghost">سيبها صفحة كاملة</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<input id="fileInput" type="file" accept="application/pdf,image/*,.json" multiple hidden>
+<input id="jsonInput" type="file" accept=".json,application/json" hidden>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="geo.js"></script>
+</body>
+</html>

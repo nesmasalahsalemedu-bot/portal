@@ -1,0 +1,214 @@
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  background:#EDE8F5;color:#1F1235;overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+[hidden]{display:none!important}
+svg{display:block}
+
+/* ---------- top bar ---------- */
+#topbar{
+  height:62px;display:flex;align-items:center;gap:14px;padding:0 16px;
+  background:#561B9B;color:#fff;box-shadow:0 2px 14px rgba(60,20,110,.28);
+  position:relative;z-index:30;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .mark{
+  width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.17);
+  display:grid;place-items:center;font-size:20px;font-weight:800;flex:none;
+}
+.brand .name{font-weight:800;font-size:17px;white-space:nowrap}
+.brand .tag{
+  font-size:11px;font-weight:700;background:rgba(255,255,255,.18);
+  padding:3px 9px;border-radius:999px;white-space:nowrap;
+}
+.status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;
+  background:rgba(255,255,255,.14);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.status .dot{width:8px;height:8px;border-radius:50%;background:#B9A7D4}
+.status.on .dot{background:#39D98A;box-shadow:0 0 0 3px rgba(57,217,138,.25)}
+.status.off .dot{background:#F4B740}
+.status.local .dot{background:#F4B740}
+
+#presence{display:flex;align-items:center;gap:6px;margin-inline-start:auto;overflow:hidden}
+.peer{
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:#fff;border:2px solid rgba(255,255,255,.75);
+  flex:none;position:relative;
+}
+.peer.me{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.peer .tip{
+  position:absolute;top:38px;right:50%;transform:translateX(50%);
+  background:#2A1147;color:#fff;font-size:11px;font-weight:700;padding:3px 8px;
+  border-radius:7px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;
+}
+.peer:hover .tip{opacity:1}
+
+.topActions{display:flex;align-items:center;gap:8px}
+.topActions button{font-size:13px;font-weight:700;padding:8px 14px;border-radius:11px}
+.primary{background:#fff;color:#561B9B}
+.primary:hover{background:#F3ECFF}
+.ghost{background:rgba(255,255,255,.14);color:#fff}
+.ghost:hover{background:rgba(255,255,255,.24)}
+.ghost.icon{padding:8px 10px;display:grid;place-items:center}
+
+/* ---------- stage ---------- */
+#stage{display:flex;height:calc(100% - 62px)}
+
+#toolbar{
+  width:96px;flex:none;background:#fff;border-inline-start:1px solid #E4DCF0;
+  padding:8px 7px 18px;display:flex;flex-direction:column;gap:7px;
+  overflow-y:auto;overflow-x:hidden;
+  box-shadow:-2px 0 12px rgba(80,40,140,.06);z-index:10;
+}
+#toolbar::-webkit-scrollbar{width:6px}
+#toolbar::-webkit-scrollbar-thumb{background:#D9CEEA;border-radius:6px}
+
+.modeSwitch{display:flex;background:#F3EEFB;border-radius:11px;padding:3px;gap:2px}
+.modeSwitch button{
+  flex:1;font-size:12px;font-weight:800;padding:6px 0;border-radius:9px;color:#6B5A8C;
+}
+.modeSwitch button.active{background:#561B9B;color:#fff;box-shadow:0 2px 8px rgba(86,27,155,.28)}
+
+.panel{display:flex;flex-direction:column;gap:10px}
+.group{display:flex;flex-direction:column;gap:6px}
+.group.row{flex-direction:row;justify-content:center;gap:4px}
+.group+.group{border-top:1px solid #EFE9F7;padding-top:7px}
+.label{font-size:10px;font-weight:700;color:#8A7BA6;text-align:center;margin-top:2px}
+
+.tools2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.tool{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  padding:5px 1px;border-radius:9px;color:#4A3A66;font-size:9.5px;font-weight:700;
+  transition:background .12s,color .12s;line-height:1.2;
+}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.tool:hover{background:#F5F0FC}
+.tool.active{background:#561B9B;color:#fff}
+.tool.mini{flex:1;padding:6px 0;font-size:14px;font-weight:800}
+.tool.zoomLabel{font-size:11px}
+
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;justify-items:center}
+.swatch{width:17px;height:17px;border-radius:50%;border:2px solid #fff;
+  box-shadow:0 0 0 1px #D9CEEA;transition:transform .1s}
+.swatch:hover{transform:scale(1.1)}
+.swatch.active{box-shadow:0 0 0 2px #561B9B;transform:scale(1.12)}
+
+.widths{display:flex;justify-content:center;gap:5px}
+.wbtn{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+  box-shadow:0 0 0 1px #D9CEEA;background:#fff}
+.wbtn i{display:block;background:#4A3A66;border-radius:50%}
+.wbtn.active{box-shadow:0 0 0 2px #561B9B}
+
+/* ---------- geometry panel ---------- */
+.geoTitle{
+  margin:0;text-align:center;font-size:11px;font-weight:800;color:#561B9B;
+  background:#F3EEFB;border-radius:9px;padding:5px 0;
+}
+.geoGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.gtool{
+  height:38px;border-radius:10px;display:grid;place-items:center;color:#4A3A66;
+  background:#FAF7FF;box-shadow:0 0 0 1px #EDE5F8;transition:background .12s,color .12s;
+}
+.gtool svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+.gtool:hover{background:#F1E9FC}
+.gtool.active{background:#561B9B;color:#fff;box-shadow:0 2px 8px rgba(86,27,155,.3)}
+
+.stepper{display:flex;align-items:center;justify-content:center;gap:6px}
+.stepper button{width:24px;height:24px;border-radius:8px;background:#F3EEFB;color:#561B9B;
+  font-size:15px;font-weight:800;display:grid;place-items:center}
+.stepper button:hover{background:#E9DDFB}
+.stepper span{min-width:20px;text-align:center;font-size:13px;font-weight:800;color:#3B2A5A}
+
+.toggles{display:flex;flex-direction:column;gap:5px}
+.toggle{font-size:10px;font-weight:800;padding:7px 4px;border-radius:9px;
+  background:#F3EEFB;color:#8A7BA6;text-align:center}
+.toggle.on{background:#E7F7EE;color:#127A46}
+.geoHint{margin:0;font-size:10px;line-height:1.5;color:#9C8FB5;text-align:center}
+#toolbar{padding-bottom:18px}
+
+/* ---------- canvas ---------- */
+#canvasWrap{position:relative;flex:1;overflow:hidden;background:#fff}
+#board{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;display:block}
+#board.panning{cursor:grabbing}
+#board.moving{cursor:move}
+
+#emptyHint{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;padding:20px}
+.welcome{
+  background:#fff;border:1px solid #EDE5F8;border-radius:20px;padding:26px 30px;max-width:430px;
+  box-shadow:0 18px 50px rgba(70,30,130,.10);text-align:center;display:flex;
+  flex-direction:column;align-items:center;gap:8px;
+}
+.welcome .wmark{
+  width:46px;height:46px;border-radius:14px;background:#F3EEFB;color:#561B9B;
+  display:grid;place-items:center;font-size:22px;font-weight:800;margin-bottom:2px;
+}
+.welcome strong{font-size:17px;color:#2A1147}
+.welcome p{margin:0;font-size:13px;line-height:1.7;color:#6B5A8C}
+.wsteps{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.wsteps span{font-size:11px;font-weight:700;color:#5C4B7A;background:#F7F3FD;
+  padding:5px 10px;border-radius:999px}
+.wsteps b{color:#561B9B;margin-inline-end:4px}
+
+#netBanner{
+  position:absolute;bottom:12px;right:50%;transform:translateX(50%);
+  background:#FFF3D6;color:#7A5A00;border:1px solid #F0D99B;
+  font-size:12px;font-weight:700;padding:7px 14px;border-radius:10px;z-index:5;
+}
+
+/* ---------- text editor ---------- */
+#textEditorWrap{position:fixed;z-index:60}
+#textEditor{
+  border:2px solid #561B9B;border-radius:8px;background:#fff;color:#1F1235;
+  padding:4px 6px;outline:none;resize:none;overflow:hidden;
+  font-family:'Cairo',sans-serif;line-height:1.35;box-shadow:0 6px 24px rgba(60,20,110,.18);
+  min-width:80px;min-height:34px;
+}
+
+/* ---------- modals ---------- */
+.modal{position:fixed;inset:0;background:rgba(35,12,64,.45);display:grid;place-items:center;z-index:80;padding:16px}
+.sheet{background:#fff;border-radius:18px;padding:22px;width:min(460px,100%);
+  box-shadow:0 24px 60px rgba(40,10,80,.3);display:flex;flex-direction:column;gap:12px}
+.sheet h2{margin:0;font-size:18px;color:#561B9B}
+.sheet p{margin:0;font-size:13px;color:#5C4B7A;line-height:1.6}
+.linkRow{display:flex;gap:8px}
+.linkRow input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid #D9CEEA;
+  font-family:inherit;font-size:13px;color:#3B2A5A;background:#FAF7FF;direction:ltr;text-align:left}
+.linkRow button{padding:10px 16px;border-radius:10px;background:#561B9B;color:#fff;font-weight:700;font-size:13px}
+.row2{display:flex;flex-direction:column;gap:5px}
+.row2 .small{font-size:11px;font-weight:700;color:#8A7BA6}
+.row2 input{padding:10px 12px;border-radius:10px;border:1px solid #D9CEEA;font-family:inherit;font-size:14px}
+.hintSmall{font-size:11px!important;color:#8A7BA6!important}
+.modalActions{display:flex;justify-content:flex-start;margin-top:4px}
+.modalActions .ghost{background:#F1EBFA;color:#561B9B;padding:9px 18px;border-radius:10px;font-weight:700;font-size:13px}
+.menuItem{text-align:right;padding:13px 14px;border-radius:12px;background:#F7F3FD;color:#3B2A5A;
+  font-size:14px;font-weight:700}
+.menuItem:hover{background:#EFE6FC}
+.menuItem.danger{background:#FFF0F0;color:#B42318}
+
+@media (max-width:720px){
+  .brand .name{font-size:14px}
+  .brand .tag{display:none}
+  #toolbar{width:78px}
+  .topActions button{padding:7px 10px;font-size:12px}
+  .welcome{padding:20px}
+}
+
+/* ---------- toast ---------- */
+#toast{
+  position:fixed;bottom:26px;right:50%;transform:translateX(50%);
+  background:#2A1147;color:#fff;font-size:13px;font-weight:700;
+  padding:10px 18px;border-radius:12px;z-index:90;
+  box-shadow:0 12px 32px rgba(40,10,80,.35);max-width:80vw;text-align:center;
+}
+.modalActions{gap:8px}
+.modalActions .primary{padding:9px 18px;border-radius:10px;font-weight:700;font-size:13px;background:#561B9B;color:#fff}
+
+.wname{display:flex;gap:6px;width:100%;margin-top:4px}
+.wname input{flex:1;min-width:0;padding:8px 10px;border-radius:9px;border:1px solid #D9CEEA;
+  font-family:inherit;font-size:13px;text-align:center;background:#FAF7FF}
+.wname button{padding:8px 16px;border-radius:9px;background:#561B9B;color:#fff;font-weight:700;font-size:13px}
