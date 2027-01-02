@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General Revision - Prep 2 - Mrs Nesma</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--p:#5b2a86;--p2:#7b3fa8;--p3:#9b5cc4;--bg:#faf7fd;--line:#e6dcf2;--ok:#2f9e5f;--bad:#c0392b;--ink:#241b2e;--mut:#6b5b7b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);font-size:16px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.hero{background:linear-gradient(150deg,#5b2a86 0%,#7b3fa8 60%,#9b5cc4 100%);color:#fff;border-radius:16px;padding:22px 20px;margin-bottom:14px}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.hero h1{margin:8px 0 6px;font-size:23px;line-height:1.25}
+.hero p{margin:0;font-size:14px;opacity:.95}
+.hero .meta{margin-top:10px;font-size:12px;opacity:.85}
+.bar{position:sticky;top:0;z-index:9;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(91,42,134,.08)}
+.bar .row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:600;gap:8px}
+.bar .t{color:var(--p)}
+.bar input{width:100%;margin-top:8px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit}
+.bar input:focus{outline:none;border-color:var(--p2)}
+.sec{background:#efe7f9;color:var(--p);border-radius:12px;padding:10px 14px;font-weight:800;font-size:15px;margin:18px 0 10px}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.q .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--p3);font-weight:700;margin-bottom:8px}
+.q .stem{font-size:16px;margin-bottom:12px}
+.q .stem b.n{color:var(--p)}
+.opt{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-size:15.5px}
+.opt:hover{background:#faf5ff}
+.opt input{margin:0;accent-color:var(--p);width:18px;height:18px;flex:0 0 auto}
+.opt.sel{border-color:var(--p2);background:#f6eefc}
+.opt.good{border-color:var(--ok);background:#eaf7f0}
+.opt.bad{border-color:var(--bad);background:#fdeeee}
+.opt .l{font-weight:700;color:var(--p);flex:0 0 auto}
+.fb{font-size:14px;font-weight:700;margin-top:2px}
+.fb.ok{color:var(--ok)}
+.fb.no{color:var(--bad)}
+figure{margin:10px 0 12px;text-align:center}
+figure img{max-width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:15.5px;resize:vertical;min-height:64px;background:#fff;color:var(--ink)}
+textarea:focus{outline:none;border-color:var(--p2)}
+.photo{margin-top:10px}
+.addph{display:flex;align-items:center;justify-content:center;gap:8px;border:1.6px dashed var(--p3);border-radius:12px;padding:11px;color:var(--p);font-weight:700;font-size:14.5px;cursor:pointer;background:#fbf8ff}
+.addph:active{background:#f3ecfb}
+.addph .ic{font-size:18px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.thumb{position:relative;width:78px;height:78px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .x{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.62);color:#fff;border:0;border-radius:50%;width:22px;height:22px;font-size:13px;line-height:22px;text-align:center;padding:0;cursor:pointer}
+.up{font-size:13px;margin-top:6px;color:var(--mut)}
+.up.ok{color:var(--ok);font-weight:700}
+.up.no{color:var(--bad);font-weight:700}
+button.main{width:100%;background:var(--p);color:#fff;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:700;margin-top:6px;font-family:inherit}
+button.main:disabled{opacity:.5}
+button.mini{background:#fff;color:var(--p);border:1.5px solid var(--p);border-radius:9px;padding:6px 10px;font-size:13px;font-weight:700;font-family:inherit;margin-top:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.done{display:none;text-align:center}
+.done .ic{font-size:42px}
+.done h2{margin:8px 0 6px;font-size:20px;color:var(--p)}
+.done p{margin:0;color:var(--mut);font-size:14.5px}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+table.freq{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:15px;text-align:center}
+table.freq td,table.freq th{border:1px solid #cbb8e6;padding:7px 4px}
+table.freq th{background:#e8f2e8;font-weight:700}
+table.freq td.h{background:#e8f2e8;font-weight:700;text-align:left;padding-left:10px}
+.frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 3px}
+.frac .num{display:block;padding:0 4px 2px;border-bottom:1.5px solid var(--ink)}
+.frac .den{display:block;padding:2px 4px 0}
+sup{font-size:.72em}
+.foot{text-align:center;font-size:12px;color:#8a7a99;margin-top:24px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="kick">Nesma's Math Corner &middot; Prep 2 &middot; General Revision</div>
+    <h1>General Revision &mdash; Pages 60 &amp; 61</h1>
+    <p>3 multiple choice + 24 written questions &middot; target time 60 minutes</p>
+    <div class="meta">Mrs Nesma &middot; 01001373799</div>
+  </div>
+
+  <div id="exam">
+    <div class="bar">
+      <div class="row"><span class="t" id="clock">0:00</span><span id="prog">0 / 27 answered</span></div>
+      <input id="nm" placeholder="Write your full name here" autocomplete="off" spellcheck="false">
+    </div>
+
+    <div class="sec">First: choose the correct answer</div>
+    <div id="mcq"></div>
+
+    <div class="sec">Second: answer the following questions</div>
+    <div id="essay1"></div>
+
+    <div class="sec">Factorize the following completely</div>
+    <div id="essay2"></div>
+
+    <div class="sec">More questions</div>
+    <div id="essay3"></div>
+
+    <button class="main" id="sub">Send my answers to Mrs Nesma</button>
+    <div class="note">You can type your answer, or solve it on paper, take a photo and add it to the question. Photos are uploaded one by one, so you can see each one arrive.</div>
+    <div class="foot">Nesma's Math Corner &mdash; Math made simple, step by step</div>
+  </div>
+
+  <div id="done" class="card done">
+    <div class="ic" id="doneic">&#10003;</div>
+    <h2 id="donetitle">Submitted</h2>
+    <p id="donename">Your answers</p>
+    <p id="donemsg">and your photos have reached Mrs Nesma.</p>
+    <div id="retrybox" style="display:none;margin-top:14px">
+      <button class="main" id="retrybtn" type="button">Send again</button>
+      <p style="font-size:13px;color:#6b5b7b;margin-top:8px">Your answers are still here. Nothing to retype.</p>
+    </div>
+  </div>
+
+  <div class="foot">Nesma's Math Corner &middot; Mrs Nesma &middot; 01001373799</div>
+</div>
+
+<script>
+var API_URL = 'https://script.google.com/macros/s/AKfycbwlrfV-b24hO4EjE9ClxEYrmrGGEGOLx55IFqnyQTveU9SyfGEsemCvXAkUqP08PsQgHQ/exec';
+
+/* ---------- the three multiple choice questions (page 60) ---------- */
+var MCQ = [
+  { n:1, text:'Which of the following numbers is an irrational number lies between 3 and 4 ?',
+    opts:['\u221A11','3.5','\u221B12','\u221A7'], key:0 },
+  { n:2, text:'The sum of the measures of the exterior angles of a convex hexagon = .........\u00B0',
+    opts:['900','720','540','360'], key:3 },
+  { n:3, text:'What is the value of 4\u00B2 + 4\u00B2 + 4\u00B2 + 4\u00B2 ?',
+    opts:['4\u00B2','4\u2078','4\u00B3','4\u00B9\u2076'], key:2 }
+];
+
+/* ---------- the written questions, numbered exactly like the book ---------- */
+var ESSAY = [
+  { n:1, part:1, html:'Using the number line, represent the two intervals X = [\u22122, 5] , Y ]\u22124, 2] then find:<br>1) X \u222A Y &nbsp;&nbsp; 2) X \u2229 Y &nbsp;&nbsp; 3) X \u2212 Y' },
+  { n:2, part:1, html:'Find the solution set of the following equations in R:<br>1) x\u00B2 + x = 20 &nbsp;&nbsp; 2) x\u00B3 = 36x' },
+  { n:3, part:1, html:'If the polynomial ( x\u00B2 + 14x + k ) is a perfect square, then what is the value of K ?' },
+  { n:4, part:1, html:'ABC is a triangle in which m(\u2220A) = 80\u00B0 , m(\u2220C) = 50\u00B0 , then \u0394ABC is a/an ...................... triangle' },
+  { n:5, part:1, html:'What is the multiplicative inverse of \u221A5 \u2212 2 ?' },
+  { n:6, part:1, html:'If x\u00B2 \u2212 y\u00B2 = 8 , x \u2212 y = 2 , what is the arithmetic mean of the two numbers x and y ?' },
+  { n:7, part:1, html:'If the upper bound of a set is 18 and its center is 16 , then what is its lower bound?' },
+  { n:8, part:1, html:'In the opposite figure, what is the value of x ?', fig:'rev2-fig8.jpg', figAlt:'Triangle ABC with G on AC and H on AB, GH = 3x cm, CB = 12 cm' },
+  { n:9, part:1, html:'In the opposite figure: ABCDEF is a regular hexagon, EDGM is a parallelogram.<br>Find with proof: m(\u2220FEM)', fig:'rev2-fig9.jpg', figAlt:'Regular hexagon ABCDEF with parallelogram EDGM' },
+  { n:10, part:1, html:'Simplify to its simplest form:<br>\u221A72 + \u221B54 \u2212 \u221A50 \u2212 \u221B16' },
+
+  { n:11, part:2, html:'x\u00B2 + 7x \u2212 8' },
+  { n:12, part:2, html:'a\u2074 + 27a' },
+  { n:13, part:2, html:'36ab \u2212 24ab\u00B2 \u2212 18a\u00B2b' },
+  { n:14, part:2, html:'3x\u00B2 + 8x + 4' },
+  { n:15, part:2, html:'<span class="frac"><span class="num">1</span><span class="den">3</span></span> a\u00B2 \u2212 3' },
+  { n:16, part:2, html:'49 \u2212 (x + y)\u00B2' },
+  { n:17, part:2, html:'m\u00B2 + 25n\u00B2 + 10mn \u2212 36' },
+  { n:18, part:2, html:'z\u2074 + 64' },
+
+  { n:19, part:3, html:'If: a + b = 2 , <span class="frac"><span class="num">1</span><span class="den">2</span></span> ab = 10 and a\u00B2 + b\u00B2 = 21 , find the numerical value of the expression: a\u00B3 + b\u00B3' },
+  { n:20, part:3, html:'In the opposite figure: AB = AC , m(\u2220D) = 50\u00B0 , m(\u2220CAD) = 20\u00B0<br>Find: m(\u2220BAD)', fig:'rev2-fig20.jpg', figAlt:'Triangle with AB = AC, angle D = 50 degrees, angle CAD = 20 degrees' },
+  { n:21, part:3, html:'Determine the type of the triangle according to its sides, if its side\u2019s lengths are 4 cm , 20 cm and 21 cm' },
+  { n:22, part:3, html:'Simplify the following expression to its simplest form :<br><span class="frac"><span class="num">(\u221A5)<sup>2n+3</sup></span><span class="den">(\u221A2)<sup>1\u2212n</sup> \u00D7 (\u221A10)<sup>n+1</sup></span></span> , then find the value of the result at n = 0' },
+  { n:23, part:3, html:'Find the arithmetic mean for the following frequency distribution:<table class="freq"><tr><th>Sets</th><td>5 -</td><td>15 -</td><td>25 -</td><td>35 -</td><td>45 -</td><td>sum<br>50</td></tr><tr><td class="h">Frequency</td><td>7</td><td>10</td><td>12</td><td>13</td><td>8</td><td></td></tr></table>' },
+  { n:24, part:3, html:'In the opposite figure:<br>Find with proof, the length of DC', fig:'rev2-fig24.jpg', figAlt:'Right triangle ABC with AB = 20 cm, AD = 25 cm, AC = 52 cm, D on BC' }
+];
+
+var L = ['a','b','c','d'];
+var S = { name:'', sid:'', mcq:{}, first:{}, essay:{}, photos:{}, started:null };
+var timer = null, busy = false;
+
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function newSid(){ return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+function store(){
+  try {
+    localStorage.setItem('rev2_draft', JSON.stringify({
+      name:S.name, sid:S.sid, mcq:S.mcq, first:S.first, essay:S.essay, photos:S.photos
+    }));
+  } catch(e){}
+}
+function restore(){
+  try {
+    var o = JSON.parse(localStorage.getItem('rev2_draft') || 'null');
+    if (o && typeof o === 'object') {
+      S.name = o.name || ''; S.sid = o.sid || ''; S.mcq = o.mcq || {};
+      S.first = o.first || {}; S.essay = o.essay || {}; S.photos = o.photos || {};
+    }
+  } catch(e){}
+  if (!S.sid) S.sid = newSid();
+}
+
+/* ---------------- rendering ---------------- */
+function buildMcq(){
+  var h = '';
+  MCQ.forEach(function(q,i){
+    h += '<div class="q" id="mq'+i+'"><div class="top"><span>Question ('+(i+1)+')</span><span>Multiple choice</span></div>';
+    h += '<div class="stem">'+esc(q.text)+'</div>';
+    q.opts.forEach(function(o,k){
+      h += '<label class="opt" id="mo'+i+'_'+k+'" onclick="pickMcq('+i+','+k+')">'+
+           '<input type="radio" name="mq'+i+'" value="'+L[k]+'"><span><b class="l">('+L[k]+')</b> '+esc(o)+'</span></label>';
+    });
+    h += '<div class="fb" id="mf'+i+'"></div></div>';
+  });
+  el('mcq').innerHTML = h;
+  MCQ.forEach(function(q,i){
+    if (S.mcq[i] != null) paintMcq(i, S.mcq[i]);
+  });
+}
+
+function paintMcq(i, k){
+  for (var j=0;j<4;j++){
+    var e = el('mo'+i+'_'+j); if(!e) continue;
+    e.className = 'opt' + (j===k ? ' sel' : '');
+    var inp = e.getElementsByTagName('input')[0];
+    if (inp) inp.checked = (j===k);
+  }
+  var fb = el('mf'+i);
+  if (!fb) return;
+  if (k === MCQ[i].key) { fb.className='fb ok'; fb.textContent='\u2713 Correct'; el('mo'+i+'_'+k).className='opt good'; }
+  else { fb.className='fb no'; fb.textContent='\u2717 Not quite - think again and choose another answer'; el('mo'+i+'_'+k).className='opt bad'; }
+}
+
+function pickMcq(i,k){
+  if (S.first[i] == null) S.first[i] = k;   /* the first answer is what Mrs Nesma sees */
+  S.mcq[i] = k;
+  paintMcq(i,k);
+  store(); prog();
+}
+
+function buildEssay(){
+  ESSAY.forEach(function(q){
+    var host = el('essay' + q.part);
+    var h = '<div class="q" id="eq'+q.n+'"><div class="top"><span>Question '+q.n+'</span><span>Written</span></div>';
+    h += '<div class="stem"><b class="n">'+q.n+')</b> ' + q.html + '</div>';
+    if (q.fig) h += '<figure><img src="'+q.fig+'" alt="'+esc(q.figAlt||'')+'" loading="lazy"></figure>';
+    h += '<textarea id="ta'+q.n+'" placeholder="Type your answer here (optional if you send a photo)"></textarea>';
+    h += '<div class="photo"><div class="addph" onclick="pickPhoto('+q.n+')"><span class="ic">&#128247;</span> Solve it on paper and add a photo</div>';
+    h += '<input type="file" id="pf'+q.n+'" accept="image/*" style="display:none" onchange="photoPicked('+q.n+', this)">';
+    h += '<div class="thumbs" id="th'+q.n+'"></div><div class="up" id="up'+q.n+'"></div></div></div>';
+    host.insertAdjacentHTML('beforeend', h);
+  });
+  ESSAY.forEach(function(q){
+    if (S.essay[q.n]) el('ta'+q.n).value = S.essay[q.n];
+    paintThumbs(q.n);
+  });
+}
+
+function paintThumbs(qn){
+  var list = S.photos[qn] || [];
+  var box = el('th'+qn); if(!box) return;
+  var h = '';
+  list.forEach(function(p, i){
+    h += '<div class="thumb"><img src="'+esc(p.url)+'" alt=""><button class="x" onclick="dropPhoto('+qn+','+i+')" title="remove">&times;</button></div>';
+  });
+  box.innerHTML = h;
+}
+
+function dropPhoto(qn,i){
+  var list = S.photos[qn] || [];
+  list.splice(i,1); S.photos[qn] = list;
+  paintThumbs(qn); store(); prog();
+}
+
+function pickPhoto(qn){
+  var f = el('pf'+qn); if (f) f.click();
+}
+
+function photoPicked(qn, inp){
+  var f = inp.files && inp.files[0];
+  inp.value = '';
+  if (!f) return;
+  if (!/^image\//.test(f.type || '')) { setMsg(qn,'Please choose a photo (JPG or PNG).', 'no'); return; }
+  var nm = (el('nm').value || '').trim();
+  if (!nm) { setMsg(qn,'Write your name at the top first, then add photos.', 'no'); el('nm').focus(); return; }
+  S.name = nm;
+  setMsg(qn,'Preparing the photo...', '');
+  var rd = new FileReader();
+  rd.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var maxSide = 1400;
+        var w = img.width, h = img.height;
+        var r = Math.min(1, maxSide / Math.max(w, h));
+        var cv = document.createElement('canvas');
+        cv.width = Math.round(w * r); cv.height = Math.round(h * r);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        var out = cv.toDataURL('image/jpeg', 0.72);
+        uploadPhoto(qn, out);
+      } catch(e) { setMsg(qn,'This photo could not be read. Try another one.', 'no'); }
+    };
+    img.onerror = function(){ setMsg(qn,'This photo could not be read. Try another one.', 'no'); };
+    img.src = rd.result;
+  };
+  rd.onerror = function(){ setMsg(qn,'This file could not be read.', 'no'); };
+  rd.readAsDataURL(f);
+}
+
+function setMsg(qn, txt, cls){
+  var m = el('up'+qn); if (!m) return;
+  m.className = 'up' + (cls ? ' ' + cls : '');
+  m.textContent = txt;
+}
+
+function uploadPhoto(qn, dataUrl){
+  setMsg(qn,'Uploading...', '');
+  var idx = (S.photos[qn] || []).length + 1;
+  post('apiRev2Upload', [{ name: S.name || ((el('nm').value||'').trim()), sid: S.sid, q: qn, n: idx, dataUrl: dataUrl }])
+  .then(function(r){
+    if (r && r.ok && r.url){
+      S.photos[qn] = (S.photos[qn] || []).concat([{ id:r.id, url:r.url, name:r.name }]);
+      paintThumbs(qn); store(); prog();
+      setMsg(qn,'\u2713 Photo added (' + S.photos[qn].length + ')', 'ok');
+    } else {
+      setMsg(qn,'Upload failed' + (r && r.error ? ' (' + r.error + ')' : '') + ' - tap the camera again to retry.', 'no');
+    }
+  })
+  .catch(function(){ setMsg(qn,'Upload failed - check the internet and tap the camera again.', 'no'); });
+}
+
+function post(action, args){
+  return fetch(API_URL, {
+    method:'POST', mode:'cors', cache:'no-store',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body: JSON.stringify({ action: action, args: args }),
+    redirect:'follow'
+  }).then(function(r){ return r.text(); })
+   .then(function(t){ try { return JSON.parse(t); } catch(e){ return { ok:false, error:'bad response' }; } });
+}
+
+function answeredCount(){
+  var n = 0;
+  MCQ.forEach(function(q,i){ if (S.mcq[i] != null) n++; });
+  ESSAY.forEach(function(q){
+    var t = (el('ta'+q.n) ? el('ta'+q.n).value : '').trim();
+    if (t || (S.photos[q.n] && S.photos[q.n].length)) n++;
+  });
+  return n;
+}
+function prog(){
+  var total = MCQ.length + ESSAY.length;
+  var p = el('prog'); if (p) p.textContent = answeredCount() + ' / ' + total + ' answered';
+}
+
+function fmt(s){ var m = Math.floor(s/60), x = s%60; return m + ':' + (x<10?'0':'') + x; }
+function startClock(){
+  S.started = Date.now();
+  timer = setInterval(function(){
+    var c = el('clock');
+    if (c) c.textContent = fmt(Math.round((Date.now()-S.started)/1000));
+  }, 1000);
+}
+
+function payload(){
+  var mcq = MCQ.map(function(q,i){
+    var pick = S.mcq[i], first = (S.first[i] == null ? pick : S.first[i]);
+    var txt = (pick == null) ? 'blank' : (L[pick] + ') ' + q.opts[pick]);
+    var right = (pick === q.key) ? 'correct' : 'wrong';
+    var extra = (first != null && first !== pick) ? ' (first answer: ' + L[first] + ')' : '';
+    return '(' + (i+1) + ') ' + txt + extra + ' [' + right + ']';
+  }).join(' | ');
+  var score = 0;
+  MCQ.forEach(function(q,i){ if (S.mcq[i] === q.key) score++; });
+
+  var essayLines = [], blank = [], photoTotal = 0;
+  ESSAY.forEach(function(q){
+    var t = (el('ta'+q.n) ? el('ta'+q.n).value : '').trim();
+    var ph = (S.photos[q.n] || []).length;
+    photoTotal += ph;
+    if (t || ph) essayLines.push(q.n + ') ' + (t || '(photo only)') + (ph ? '  [' + ph + ' photo]' : ''));
+    else blank.push(q.n);
+  });
+  var nm = (el('nm').value || '').trim();
+  return {
+    name: nm,
+    sid: S.sid,
+    score: score,
+    total: MCQ.length,
+    mcq: mcq,
+    essay: essayLines.join('\n'),
+    photos: photoTotal,
+    note: 'duration ' + fmt(Math.round((Date.now()-(S.started||Date.now()))/1000)) +
+          ' | answered ' + answeredCount() + '/27' +
+          (blank.length ? ' | blank: ' + blank.join(',') : ' | all answered')
+  };
+}
+
+function showSaving(){
+  el('exam').classList.add('hide');
+  var d = el('done'); d.style.display = 'block';
+  el('doneic').innerHTML = '&#8987;';
+  el('donetitle').textContent = 'Sending your answers';
+  el('donename').textContent = 'Please keep this page open';
+  el('donemsg').textContent = 'The word Submitted only appears when the send is confirmed.';
+  el('retrybox').style.display = 'none';
+  window.scrollTo(0,0);
+}
+function showSent(){
+  var nm = (el('nm').value || '').trim();
+  el('doneic').innerHTML = '&#10003;';
+  el('donetitle').textContent = 'Submitted';
+  el('donename').textContent = nm ? (nm + ', your answers') : 'Your answers';
+  el('donemsg').textContent = 'and your photos have reached Mrs Nesma.';
+  el('retrybox').style.display = 'none';
+  window.scrollTo(0,0);
+  try { localStorage.removeItem('rev2_draft'); } catch(e){}
+}
+function showRetry(){
+  el('doneic').innerHTML = '&#9888;';
+  el('donetitle').textContent = 'Not sent yet';
+  el('donename').textContent = 'Your answers and photos are still here';
+  el('donemsg').textContent = 'The send did not go through. Check the internet and press Send again. Nothing is lost.';
+  el('retrybox').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+function submit(){
+  if (busy) return;
+  var nm = (el('nm').value || '').trim();
+  if (!nm) { alert('Write your name first.'); el('nm').focus(); return; }
+  var up = document.querySelectorAll('.up');
+  var uploading = false;
+  for (var i=0;i<up.length;i++) if (/Uploading/.test(up[i].textContent)) uploading = true;
+  if (uploading) { alert('A photo is still uploading. Wait a moment, then press send.'); return; }
+  if (answeredCount() < 3) { alert('Answer at least a few questions before sending.'); return; }
+  if (!confirm('Send your answers to Mrs Nesma now?')) return;
+  busy = true;
+  el('sub').disabled = true;
+  showSaving();
+  post('apiRev2Submit', [payload()]).then(function(r){
+    busy = false; el('sub').disabled = false;
+    if (r && r.ok) showSent(); else showRetry();
+  }).catch(function(){ busy = false; el('sub').disabled = false; showRetry(); });
+}
+
+/* ---------------- start ---------------- */
+restore();
+buildMcq();
+buildEssay();
+if (el('nm')) el('nm').value = S.name || '';
+el('nm').addEventListener('input', function(){ S.name = el('nm').value; store(); });
+document.querySelectorAll('textarea').forEach(function(t){
+  t.addEventListener('input', function(){
+    S.essay[parseInt(t.id.replace('ta',''),10)] = t.value; store(); prog();
+  });
+});
+el('sub').onclick = submit;
+el('retrybtn').onclick = submit;
+startClock();
+prog();
+</script>
+</body>
+</html>

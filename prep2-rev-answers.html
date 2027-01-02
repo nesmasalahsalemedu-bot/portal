@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General Revision answers - Mrs Nesma</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--p:#5b2a86;--p2:#7b3fa8;--line:#e6dcf2;--ok:#2f9e5f;--bad:#c0392b;--ink:#241b2e;--mut:#6b5b7b}
+*{box-sizing:border-box}
+body{margin:0;background:#faf7fd;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:10px 0 4px;color:var(--p)}
+.sub{color:var(--mut);font-size:13px;margin-bottom:14px}
+input{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit}
+button{width:100%;background:var(--p);color:#fff;border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:700;margin-top:10px;font-family:inherit}
+button.small{width:auto;padding:7px 12px;font-size:13px;margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.nm{color:var(--p);font-size:16px}
+.ts{color:var(--mut);font-weight:600;font-size:12.5px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;white-space:pre-wrap;background:#faf7fd;border-radius:8px;padding:8px;margin-top:6px;word-break:break-word}
+a{color:var(--p2)}
+.badge{display:inline-block;background:#efe7f9;color:var(--p);border-radius:8px;padding:2px 8px;font-size:12.5px;font-weight:700;margin-inline-start:6px}
+.err{color:var(--bad);font-weight:700;margin-top:10px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>General Revision &mdash; Prep 2 (pages 60 &amp; 61)</h1>
+  <div class="sub">Everything students sent: name, time, the multiple choice answers, the written answers and the folder with their photos.</div>
+
+  <div id="gate">
+    <div class="card">
+      <label style="font-weight:700;color:var(--mut);font-size:13px">Teacher password</label>
+      <input id="pass" type="password" placeholder="كلمة سر المنصة" autocomplete="current-password">
+      <button id="go">Open the answers</button>
+      <div id="gateerr" class="err"></div>
+    </div>
+  </div>
+
+  <div id="list" class="hide"></div>
+</div>
+
+<script>
+var API_URL = 'https://script.google.com/macros/s/AKfycbwlrfV-b24hO4EjE9ClxEYrmrGGEGOLx55IFqnyQTveU9SyfGEsemCvXAkUqP08PsQgHQ/exec';
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function post(action,args){
+  return fetch(API_URL,{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:action,args:args}),redirect:'follow'})
+    .then(function(r){return r.text();}).then(function(t){ try{return JSON.parse(t);}catch(e){ return {ok:false,error:'bad response'}; } });
+}
+function ts(v){
+  if (!v) return '';
+  if (typeof v === 'string') return v;
+  try { var d = new Date(v); return d.toLocaleString('en-GB'); } catch(e){ return String(v); }
+}
+function render(rows, sheetUrl){
+  var h = '<div class="card"><b>' + rows.length + '</b> submission(s).';
+  if (sheetUrl) h += ' The sheet: <a href="' + esc(sheetUrl) + '" target="_blank" rel="noopener">open in Google Sheets</a>';
+  h += '</div>';
+  if (!rows.length) h += '<div class="card">Nothing yet.</div>';
+  rows.slice().reverse().forEach(function(r){
+    h += '<div class="card">';
+    h += '<div class="row"><span class="nm">' + esc(r.name) + '<span class="badge">' + esc(r.score) + ' / ' + esc(r.total) + '</span></span><span class="ts">' + esc(ts(r.ts)) + '</span></div>';
+    h += '<div style="margin-top:6px;font-size:13px"><b>Multiple choice:</b> ' + esc(r.mcq) + '</div>';
+    if (r.essay) h += '<div class="mono">' + esc(r.essay) + '</div>';
+    h += '<div style="margin-top:8px;font-size:13px">Photos: <b>' + esc(r.photos) + '</b> &middot; ';
+    h += (r.folder ? '<a href="' + esc(r.folder) + '" target="_blank" rel="noopener">open the photo folder</a>' : 'no folder');
+    h += '</div>';
+    if (r.note) h += '<div class="ts" style="margin-top:4px">' + esc(r.note) + '</div>';
+    h += '</div>';
+  });
+  document.getElementById('list').innerHTML = h;
+  document.getElementById('list').classList.remove('hide');
+  document.getElementById('gate').classList.add('hide');
+}
+function load(){
+  var p = document.getElementById('pass').value;
+  document.getElementById('gateerr').textContent = '';
+  post('apiRev2List',[p]).then(function(r){
+    if (r && r.ok) { try { localStorage.setItem('rev2_pass', p); } catch(e){} render(r.rows||[], r.sheet); }
+    else document.getElementById('gateerr').textContent = (r && r.error) || 'Could not open. Check the password.';
+  }).catch(function(){ document.getElementById('gateerr').textContent = 'Connection problem. Try again.'; });
+}
+document.getElementById('go').onclick = load;
+document.getElementById('pass').addEventListener('keydown', function(e){ if (e.key === 'Enter') load(); });
+try { var saved = localStorage.getItem('rev2_pass'); if (saved) { document.getElementById('pass').value = saved; load(); } } catch(e){}
+</script>
+</body>
+</html>
